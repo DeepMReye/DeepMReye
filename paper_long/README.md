@@ -54,3 +54,34 @@ Repository housekeeping before the next release: `main` has moved on without us 
 November: keras 3, Python 3.13, ruff, Python 3.9 and 3.10 dropped, tag v0.5.0).
 `deepmreye-unsupervised` last merged `main` on 14 October and its CI still tests on Python 3.9.
 Expect conflicts in `pyproject.toml` and `.github/` on the next merge.
+
+## Getting back on track
+
+1. **Code.** Clone `git@github.com:deepmreye/deepmreye.git` and check out `pytorch_unsup`. It has
+   the research scripts, `FINDINGS.md` and both papers. `deepmreye-unsupervised` is the user-facing
+   package and carries no paper. Edit the papers only on `pytorch_unsup`: on the author's machine,
+   other branches have ignored copies of `paper/` and `paper_long/`, and a checkout of
+   `pytorch_unsup` overwrites them.
+2. **Environment.** Run `uv venv && uv pip install -e ".[test]"`. `[tool.uv]` in `pyproject.toml`
+   carries the scipy override that macOS 27 needs. Building the papers needs pdflatex and bibtex.
+   The published-CNN baseline (`scripts/eval_dme1.py`) runs its predict stage in a second,
+   TensorFlow venv (`.venv-tf`); its docstring says how to set that up.
+3. **Papers, no data needed.** `paper_long/build.sh` builds the report. To redraw its figures and
+   tables from `data/`, run `.venv/bin/python paper_long/scripts/figures.py` and then `tables.py`.
+   `paper/build.sh` builds the abstract.
+4. **Data.**
+   - The corpus and the nine labelled datasets are in the public HuggingFace dataset
+     `DeepMReye/eyeballs` (82 GB, of which the `dsL*` folders are 20 GB). The commands resolve
+     `--data-dir`, then `$DEEPMREYE_DATA`, then `./data`, and otherwise download.
+   - The published basis and decoder are in `DeepMReye/deepmreye-unsupervised`.
+   - The author's `labeled_data/` (49 GB) holds the six DeepMReye datasets: the per-participant
+     `.npz` sources plus one `.h5` per dataset. The same participants are on HuggingFace as
+     `dsL01`-`dsL06`, so it needs no separate backup.
+   - **`results/` (8.7 GB) exists only on the author's machine** until it is uploaded.
+     `FINDINGS.md` has every number, and `README.md` lists which script regenerates which file.
+     The expensive parts to regenerate are `corpus_bases/` (20 draws), `lrcca_variants/` (a full
+     corpus pass), `dme1/` (the CNN's predictions) and `subtr/`. `archive/` (superseded snapshots)
+     and `labeled_cache.npz` (a cache) are not worth keeping.
+5. **Before quoting a number**, check out `deepmreye-unsupervised` and run
+   `python -m deepmreye evaluate --check`. It must reproduce sub-TR 0.7712 (+-1 TR) and 0.7412
+   (no context).

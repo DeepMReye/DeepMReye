@@ -8,12 +8,12 @@ controls said, and which directions are closed. Those two files are the whole
 documentation set, deliberately: an earlier version of this repo carried six
 markdown files totalling 6700 lines, most of it about code that no longer
 exists. (`slurm/README.md` covers the cluster split; it is not about the
-method. `paper/` and `docs/` are **gitignored and local to the author's
-checkout** -- the COSYNE abstract, its figure, the snapshot of the figure's
-input JSON, and a provenance note on which claims it makes. If they are present
-in your working tree, `paper/README.md` and `docs/COSYNE_FRAMING.md` are worth
-reading before touching a headline number; if they are absent, nothing in the
-method depends on them.)
+method. `paper/` is the COSYNE abstract, frozen as submitted (not accepted);
+`paper_long/` is the long-form report, where the full paper starts; `docs/` holds
+their provenance note and literature reviews. Read `paper/README.md` and
+`docs/COSYNE_FRAMING.md` before touching a headline number, and
+`paper_long/README.md` ("Next: the full paper", "Getting back on track") before
+resuming the paper. Nothing in the method depends on them.)
 
 **`results/` is gitignored.** Every number quoted anywhere is in `FINDINGS.md`,
 and `README.md` lists which script regenerates which JSON. Do not go looking for
