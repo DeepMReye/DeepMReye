@@ -1,0 +1,13 @@
+\textbf{ours}: cross-orbit basis, $k=32$, $\pm$1 TR & corpus & .771 & .721 & .835 & .777 \\
+ours, no temporal context & corpus & .741 & .700 & .838 & .777 \\
+corpus PCA, $k=64$, $\pm$1 TR & corpus & .754 & .705 & .822 & .753 \\
+corpus PCA, best of 96 settings ($k=64$, $\pm$2 TR) & corpus & .761 & .704 & .824 & .753 \\
+PCA of the labelled scans, $k=64$, $\pm$1 TR & labelled scans & .766 & .719 & .831 & .771 \\
+\midrule
+ridge on voxels, 2$\times$2$\times$2, $\pm$1 TR & -- & .747 & .686 & .784 & .739 \\
+ridge on voxels, 3$\times$3$\times$3, $\pm$1 TR & -- & .741 & .687 & .788 & .739 \\
+ridge on voxels, 2$\times$2$\times$2, no context & -- & .740 & .673 & .806 & .756 \\
+ridge on voxels, 3$\times$3$\times$3, no context & -- & .722 & .672 & .823 & .751 \\
+PLS-64 on voxels, then ridge & -- & .752 & .692 & .792 & .746 \\
+MLP on voxels & -- & .739 & .680 & .771 & .732 \\
+stride-4 voxels (233), $\pm$1 TR & -- & .729 & .663 & .760 & .706 \\

@@ -185,11 +185,9 @@ cython_debug/
 #.idea/
 .DS_Store
 
-# Author-local material, not tracked: the COSYNE abstract, the long-form report,
-# the paper's provenance notes and literature reviews, and the writing guide.
-paper/
-paper_long/
-docs/
+# The COSYNE abstract (paper/), the long-form report (paper_long/) and their notes
+# (docs/) are tracked; each paper folder's own .gitignore keeps its build output out.
+# The writing guide stays author-local.
 writing_instructions.md
 
 # TensorFlow-only env for the DeepMReye 1.0 baseline (scripts/eval_dme1.py).

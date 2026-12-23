@@ -1,0 +1,10 @@
+# Only the abstract as submitted is tracked. Earlier drafts (prev_*/), figure
+# variants and LaTeX build output stay in the author's copy.
+/*
+!/.gitignore
+!/README.md
+!/build.sh
+!/main.tex
+!/main.pdf
+!/figure_cosyne.pdf
+!/data/

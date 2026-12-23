@@ -1,0 +1,114 @@
+{
+ "folds": [
+  "dsL07_deepmreye_calib",
+  "dsL08_studyforrest_movie",
+  "dsL11_backtothefuture"
+ ],
+ "weights": [
+  "datasets_1to6.h5"
+ ],
+ "arms": {
+  "DeepMReye 1.0 (['datasets_1to6.h5'])": {
+   "subtr": 0.6245425504347306,
+   "1tr": 0.8051572374900278,
+   "per_fold": {
+    "dsL07_deepmreye_calib": {
+     "subtr": 0.7282760741427035,
+     "1tr": 0.8118752034651329
+    },
+    "dsL08_studyforrest_movie": {
+     "subtr": 0.09657259697053626,
+     "1tr": 0.1272168748571399
+    },
+    "dsL11_backtothefuture": {
+     "subtr": 0.6245425504347306,
+     "1tr": 0.8051572374900278
+    }
+   }
+  },
+  "lr-cca:32+lags1 @ N=2000": {
+   "subtr": 0.6712057895447372,
+   "1tr": 0.8374952703465628,
+   "per_fold": {
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.743792775592697,
+     "1tr": 0.8374952703465628
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.28282397268462056,
+     "1tr": 0.34838197345194655
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6712057895447372,
+     "1tr": 0.8481813672480252
+    }
+   }
+  },
+  "corpus-pca:64 @ N=2000": {
+   "subtr": 0.6525305623264639,
+   "1tr": 0.8154264901910637,
+   "per_fold": {
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7184231011204192,
+     "1tr": 0.8154264901910637
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.1793970081342395,
+     "1tr": 0.2420899069349965
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6525305623264639,
+     "1tr": 0.851224917777772
+    }
+   }
+  },
+  "raw+lags1 (stride-4 voxels)": {
+   "subtr": 0.5976792188761435,
+   "1tr": 0.740827689073985,
+   "per_fold": {
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7112495966905431,
+     "1tr": 0.7843092916106741
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.1267751870402395,
+     "1tr": 0.15394127035190835
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.5976792188761435,
+     "1tr": 0.740827689073985
+    }
+   }
+  },
+  "fold-pca:64+lags1 (supervised)": {
+   "subtr": 0.6662910275138224,
+   "1tr": 0.830785512883795,
+   "per_fold": {
+    "dsL07_deepmreye_calib": {
+     "n": null,
+     "subtr": 0.7658217306010726,
+     "1tr": 0.8312165289173872
+    },
+    "dsL08_studyforrest_movie": {
+     "n": null,
+     "subtr": 0.19453998092391928,
+     "1tr": 0.2505482526970415
+    },
+    "dsL11_backtothefuture": {
+     "n": null,
+     "subtr": 0.6662910275138224,
+     "1tr": 0.830785512883795
+    }
+   }
+  }
+ }
+}

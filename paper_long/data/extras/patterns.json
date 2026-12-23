@@ -1,0 +1,145 @@
+{
+ "participants": {
+  "dsL01_guided_fixations": [
+   "sub-NDAREG561ML5",
+   "sub-NDAREK575JNM",
+   "sub-NDARFU916UZY",
+   "sub-NDARFW578RU9",
+   "sub-NDARHD507TEF",
+   "sub-NDARKV807EMJ",
+   "sub-NDARWK104FLX",
+   "sub-NDARXE193CZ1"
+  ],
+  "dsL02_pursuit": [
+   "AS_18_08_14",
+   "AW_26_11_14",
+   "AX_19_11_14",
+   "DK_05_12_14",
+   "FM_02_08_14",
+   "IS_19_11_14",
+   "MN_03_09_14",
+   "TK_17_12_14"
+  ],
+  "dsL03_pursuit": [
+   "S10_ET",
+   "S13_ET",
+   "S26_ET",
+   "S27_ET",
+   "S29_ET",
+   "S31_ET",
+   "S33_ET",
+   "S36_ET"
+  ],
+  "dsL04_pursuit": [
+   "10_D81X",
+   "14_UX8M",
+   "16_6V9K",
+   "24_PDW2",
+   "25_0KCM",
+   "35_L7PT",
+   "37_SH9J",
+   "42_OVLN"
+  ],
+  "dsL05_free_viewing": [
+   "S23",
+   "S26",
+   "S29",
+   "S31",
+   "S41",
+   "S52",
+   "S54",
+   "S59"
+  ],
+  "dsL06_sequences": [
+   "S4_0004_TR1250_2MM",
+   "S4_0005_TR1800_2MM",
+   "S4_0006_TR2500_2MM",
+   "S4_0007_TR1250_2_5MM",
+   "S4_0008_TR1800_2_5MM",
+   "S4_0009_TR2500_2_5MM"
+  ],
+  "dsL07_deepmreye_calib": [
+   "sub-02",
+   "sub-04",
+   "sub-06",
+   "sub-07",
+   "sub-08",
+   "sub-09",
+   "sub-11",
+   "sub-14"
+  ],
+  "dsL08_studyforrest_movie": [
+   "sub-01",
+   "sub-03",
+   "sub-04",
+   "sub-09",
+   "sub-10",
+   "sub-15",
+   "sub-16",
+   "sub-20"
+  ],
+  "dsL11_backtothefuture": [
+   "sub-08",
+   "sub-09",
+   "sub-18",
+   "sub-19",
+   "sub-22",
+   "sub-35",
+   "sub-37",
+   "sub-38"
+  ]
+ },
+ "datasets": [
+  "dsL01_guided_fixations",
+  "dsL02_pursuit",
+  "dsL03_pursuit",
+  "dsL04_pursuit",
+  "dsL05_free_viewing",
+  "dsL06_sequences",
+  "dsL07_deepmreye_calib",
+  "dsL08_studyforrest_movie",
+  "dsL11_backtothefuture"
+ ],
+ "spatial_r": {
+  "x": 0.9822919658068173,
+  "y": 0.9660825944749084
+ },
+ "spatial_r_by_dataset": {
+  "dsL01_guided_fixations": {
+   "x": 0.9817317907191684,
+   "y": 0.9913743768992318
+  },
+  "dsL02_pursuit": {
+   "x": 0.9729020888277494,
+   "y": 0.9123700384276249
+  },
+  "dsL03_pursuit": {
+   "x": 0.9685645100829536,
+   "y": 0.937608533144082
+  },
+  "dsL04_pursuit": {
+   "x": 0.9459388848041432,
+   "y": 0.9892367833864323
+  },
+  "dsL05_free_viewing": {
+   "x": 0.9748629800305676,
+   "y": 0.9916687296754457
+  },
+  "dsL06_sequences": {
+   "x": 0.9597197339160648,
+   "y": 0.8159631517417902
+  },
+  "dsL07_deepmreye_calib": {
+   "x": 0.953124057512134,
+   "y": 0.93100417861799
+  },
+  "dsL08_studyforrest_movie": {
+   "x": 0.5233663262450734,
+   "y": 0.3484428590975297
+  },
+  "dsL11_backtothefuture": {
+   "x": 0.9658919673287598,
+   "y": 0.9313197733159897
+  }
+ }
+}

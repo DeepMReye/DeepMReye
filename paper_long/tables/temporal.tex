@@ -1,0 +1,24 @@
+\multicolumn{5}{@{}l}{\textbf{ours}} \\
+\quad $\pm$1 TR readout (protocol) & .771 / .721 & .835 & -- & -- \\
+\quad lag-0 readout, value repeated & .737 / .697 & .838 & -0.024 [-0.030, -0.020] & 1/8 \\
+\quad lag 0 + linear interpolation & .783 / .723 & .832 & +0.002 [-0.003, +0.007] & 3/2 \\
+\quad lag 0 + cubic spline & .774 / .724 & .843 & +0.003 [-0.001, +0.008] & 2/2 \\
+\quad lag 0 + GP (Mat\'ern-3/2), ML length scale & .794 / .668 & .802 & -0.053 [-0.068, -0.038] & 5/4 \\
+\quad lag 0 + GP, length scale $\leq$ 2\,s & .793 / .718 & .808 & -0.002 [-0.008, +0.003] & 4/4 \\
+\quad lag 0 + stage chosen on the other datasets & .774 / .722 & .832 & +0.002 [-0.002, +0.006] & 2/2 \\
+\multicolumn{5}{@{}l}{ridge on voxels, $2^3$} \\
+\quad $\pm$1 TR readout (protocol) & .747 / .686 & .784 & -- & -- \\
+\quad lag-0 readout, value repeated & .730 / .678 & .806 & -0.008 [-0.013, +0.002] & 1/4 \\
+\quad lag 0 + linear interpolation & .778 / .711 & .822 & +0.025 [+0.016, +0.032] & 8/0 \\
+\quad lag 0 + cubic spline & .764 / .710 & .818 & +0.024 [+0.016, +0.031] & 9/0 \\
+\quad lag 0 + GP (Mat\'ern-3/2), ML length scale & .788 / .660 & .803 & -0.026 [-0.035, -0.006] & 5/4 \\
+\quad lag 0 + GP, length scale $\leq$ 2\,s & .788 / .704 & .803 & +0.018 [+0.010, +0.026] & 7/2 \\
+\quad lag 0 + stage chosen on the other datasets & .764 / .707 & .822 & +0.021 [+0.013, +0.029] & 8/0 \\
+\multicolumn{5}{@{}l}{ridge on voxels, $3^3$} \\
+\quad $\pm$1 TR readout (protocol) & .741 / .687 & .788 & -- & -- \\
+\quad lag-0 readout, value repeated & .722 / .673 & .823 & -0.014 [-0.021, -0.006] & 1/7 \\
+\quad lag 0 + linear interpolation & .757 / .701 & .811 & +0.014 [+0.007, +0.021] & 8/0 \\
+\quad lag 0 + cubic spline & .759 / .701 & .820 & +0.014 [+0.007, +0.022] & 7/0 \\
+\quad lag 0 + GP (Mat\'ern-3/2), ML length scale & .756 / .654 & .797 & -0.034 [-0.041, -0.016] & 5/4 \\
+\quad lag 0 + GP, length scale $\leq$ 2\,s & .756 / .696 & .797 & +0.008 [+0.004, +0.018] & 5/4 \\
+\quad lag 0 + stage chosen on the other datasets & .759 / .699 & .815 & +0.011 [+0.004, +0.019] & 7/0 \\

@@ -1,0 +1,5118 @@
+{
+ "participants": [
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAA948VFH",
+   "r": 0.5679469878452524,
+   "agreement": 0.8934067245161371,
+   "ceiling": 0.9714437281801697,
+   "decoded sd": 1.1563330599559185,
+   "canonical agreement": 0.4812823380129335,
+   "random-basis agreement": 0.3871641309735693,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAC349YUC",
+   "r": 0.7924375495483917,
+   "agreement": 0.8961692049683676,
+   "ceiling": 0.9722354700605355,
+   "decoded sd": 0.8404486819547042,
+   "canonical agreement": 0.6463656433517759,
+   "random-basis agreement": 0.2874999042944424,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAC350BZ0",
+   "r": 0.7485663599675205,
+   "agreement": 0.912328286768137,
+   "ceiling": 0.9768083051905526,
+   "decoded sd": 0.9561291647207522,
+   "canonical agreement": 0.6259650795628274,
+   "random-basis agreement": 0.1803702841307748,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAC495TJ2",
+   "r": 0.7053171705708157,
+   "agreement": 0.6458151729231196,
+   "ceiling": 0.8858875311339893,
+   "decoded sd": 0.7548910704254721,
+   "canonical agreement": 0.45817698641472804,
+   "random-basis agreement": 0.2883118681411083,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAD615WLJ",
+   "r": 0.49570518817744225,
+   "agreement": 0.8931936950395121,
+   "ceiling": 0.971382549970663,
+   "decoded sd": 0.9289809620591403,
+   "canonical agreement": 0.6736692849917154,
+   "random-basis agreement": 0.16613010899872666,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAE012DGA",
+   "r": 0.530627353921046,
+   "agreement": 0.9516457718722716,
+   "ceiling": 0.9875342377002955,
+   "decoded sd": 1.321008210918418,
+   "canonical agreement": 0.6640527629847925,
+   "random-basis agreement": 0.4048167318885869,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAE358VBE",
+   "r": 0.8527167492782994,
+   "agreement": 0.8340952094665655,
+   "ceiling": 0.953700198465814,
+   "decoded sd": 1.0144406707357378,
+   "canonical agreement": 0.4543769909040144,
+   "random-basis agreement": 0.3963700464497517,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAG115LZP",
+   "r": 0.8192386077411349,
+   "agreement": 0.8861095478006258,
+   "ceiling": 0.9693380241400692,
+   "decoded sd": 0.8526523060661981,
+   "canonical agreement": 0.6452955200088967,
+   "random-basis agreement": 0.12177300289133804,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAG340ERT",
+   "r": 0.5036755173634224,
+   "agreement": 0.8977045399882685,
+   "ceiling": 0.9726742310663844,
+   "decoded sd": 1.126186281138893,
+   "canonical agreement": 0.7192650364197671,
+   "random-basis agreement": 0.2923190566128271,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAH503YG1",
+   "r": 0.37474533507507646,
+   "agreement": 0.8923487365676896,
+   "ceiling": 0.9711397195288738,
+   "decoded sd": 1.0706806652682164,
+   "canonical agreement": 0.5617258307243669,
+   "random-basis agreement": 0.3344157348408259,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAH948UF0",
+   "r": 0.8479606193853921,
+   "agreement": 0.9337110729506825,
+   "ceiling": 0.9827101921658795,
+   "decoded sd": 1.283186856387542,
+   "canonical agreement": 0.7044604415845499,
+   "random-basis agreement": 0.2711613471398736,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAK738BGC",
+   "r": 0.8348169917952868,
+   "agreement": 0.9120903870461303,
+   "ceiling": 0.9767416968626739,
+   "decoded sd": 1.1720744812491746,
+   "canonical agreement": 0.5614296039037268,
+   "random-basis agreement": 0.26504813455617504,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAP176AD1",
+   "r": 0.7593669035230104,
+   "agreement": 0.9247360303476639,
+   "ceiling": 0.9802532692083836,
+   "decoded sd": 1.2410636388925453,
+   "canonical agreement": 0.5810893742784999,
+   "random-basis agreement": 0.45254161813909993,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAP785CTE",
+   "r": 0.518601284398773,
+   "agreement": 0.6920071075573986,
+   "ceiling": 0.9044179721787905,
+   "decoded sd": 0.5610156911679525,
+   "canonical agreement": 0.6990344396418602,
+   "random-basis agreement": -0.12549116007284752,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAT358XM9",
+   "r": 0.8621734495667543,
+   "agreement": 0.9129592963621442,
+   "ceiling": 0.9769848761147254,
+   "decoded sd": 1.2724484424257536,
+   "canonical agreement": 0.687150984473067,
+   "random-basis agreement": 0.31674990521859625,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAV610EY3",
+   "r": 0.7552565544781864,
+   "agreement": 0.9114430082700218,
+   "ceiling": 0.9765603336168437,
+   "decoded sd": 1.1161856675246966,
+   "canonical agreement": 0.6311639639509773,
+   "random-basis agreement": 0.46808882979504196,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAW179AYF",
+   "r": 0.8418084815322529,
+   "agreement": 0.8910139820607961,
+   "ceiling": 0.9707555617155724,
+   "decoded sd": 0.9710013267701367,
+   "canonical agreement": 0.4567973485284892,
+   "random-basis agreement": 0.11387941218498372,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARAX272ZJL",
+   "r": 0.8558265764944843,
+   "agreement": 0.9485606517631426,
+   "ceiling": 0.9867124006022416,
+   "decoded sd": 1.2720259737007291,
+   "canonical agreement": 0.7034255206242959,
+   "random-basis agreement": 0.4630909522838765,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBE123PWH",
+   "r": 0.8451909634592579,
+   "agreement": 0.8275862543286957,
+   "ceiling": 0.9516619177840231,
+   "decoded sd": 0.9383761608288945,
+   "canonical agreement": 0.5243094944504778,
+   "random-basis agreement": 0.24640828585841407,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBF805EHN",
+   "r": 0.8502565786392537,
+   "agreement": 0.9479613074933211,
+   "ceiling": 0.9865523612672245,
+   "decoded sd": 1.3325178754145424,
+   "canonical agreement": 0.6637153234302838,
+   "random-basis agreement": 0.17932504135888833,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBG188RA5",
+   "r": 0.9037488735350867,
+   "agreement": 0.9201429645554537,
+   "ceiling": 0.9789846223479359,
+   "decoded sd": 1.2558110843439243,
+   "canonical agreement": 0.6694324182730251,
+   "random-basis agreement": 0.41750483820151896,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBH992ARB",
+   "r": 0.6762740261736466,
+   "agreement": 0.913307398064162,
+   "ceiling": 0.9770822194428794,
+   "decoded sd": 1.154335152577234,
+   "canonical agreement": 0.5685670554021761,
+   "random-basis agreement": 0.33368830626149915,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBJ482HJL",
+   "r": 0.4105682907095151,
+   "agreement": 0.645583160016598,
+   "ceiling": 0.8857908244783177,
+   "decoded sd": 0.6564226065500602,
+   "canonical agreement": 0.6666619726804399,
+   "random-basis agreement": -0.11317394592490164,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBN365EV3",
+   "r": 0.89264391234343,
+   "agreement": 0.8585815886662753,
+   "ceiling": 0.9612026691951294,
+   "decoded sd": 1.029810223782638,
+   "canonical agreement": 0.618020668474096,
+   "random-basis agreement": 0.3507599954959321,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBT607PZL",
+   "r": 0.8848460752661043,
+   "agreement": 0.748907975611462,
+   "ceiling": 0.9254346292740578,
+   "decoded sd": 0.9823976485991209,
+   "canonical agreement": 0.3143785878638173,
+   "random-basis agreement": -0.04996415491362087,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBU928LV0",
+   "r": 0.8103362347467373,
+   "agreement": 0.8712763767184136,
+   "ceiling": 0.964992637378548,
+   "decoded sd": 1.3774495045635222,
+   "canonical agreement": 0.5457933406372197,
+   "random-basis agreement": 0.45643573810414745,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBV167RMU",
+   "r": 0.9028332880915179,
+   "agreement": 0.9334873234198275,
+   "ceiling": 0.9826492921764842,
+   "decoded sd": 1.5027368244801087,
+   "canonical agreement": 0.6268650082318076,
+   "random-basis agreement": 0.477768897873354,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBV680AA8",
+   "r": 0.863408484013557,
+   "agreement": 0.8842566869433446,
+   "ceiling": 0.9688000255768044,
+   "decoded sd": 0.876232220673463,
+   "canonical agreement": 0.5525344603449185,
+   "random-basis agreement": 0.29825638404898525,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARBW403EVZ",
+   "r": 0.5306716759692569,
+   "agreement": 0.834103810170911,
+   "ceiling": 0.9537028793357581,
+   "decoded sd": 0.9142933637836621,
+   "canonical agreement": 0.6137901403445729,
+   "random-basis agreement": 0.12097885490835414,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCA690EBC",
+   "r": 0.8831560721194949,
+   "agreement": 0.9473828089772998,
+   "ceiling": 0.9863977701703182,
+   "decoded sd": 1.3891897781768727,
+   "canonical agreement": 0.6593302521560878,
+   "random-basis agreement": 0.32837886944448424,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCF052AE0",
+   "r": 0.7758565918923916,
+   "agreement": 0.7974254658443016,
+   "ceiling": 0.9419646458143941,
+   "decoded sd": 0.6687149558687522,
+   "canonical agreement": 0.5693149276470316,
+   "random-basis agreement": 0.08976101993524206,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCG037CX4",
+   "r": 0.7465006152991671,
+   "agreement": 0.754686191150577,
+   "ceiling": 0.927467009456574,
+   "decoded sd": 0.6454012814576703,
+   "canonical agreement": 0.6205856415574491,
+   "random-basis agreement": 0.26895237933477123,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCG159AAP",
+   "r": 0.8636987454897669,
+   "agreement": 0.9093393405220749,
+   "ceiling": 0.9759699083962016,
+   "decoded sd": 0.9718150355391821,
+   "canonical agreement": 0.6682643872389453,
+   "random-basis agreement": 0.2786089749004336,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCG438NML",
+   "r": 0.7389447643011412,
+   "agreement": 0.8655327984694793,
+   "ceiling": 0.9632861546812729,
+   "decoded sd": 0.782091170842058,
+   "canonical agreement": 0.48933082259591054,
+   "random-basis agreement": 0.2540853044852721,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCG808HDJ",
+   "r": 0.6575383343509662,
+   "agreement": 0.9189436600402751,
+   "ceiling": 0.978652091780352,
+   "decoded sd": 0.8540687852114999,
+   "canonical agreement": 0.7402136693870388,
+   "random-basis agreement": 0.008333584043274804,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCJ363KLE",
+   "r": 0.8344133134796681,
+   "agreement": 0.9141390843421735,
+   "ceiling": 0.9773146100339137,
+   "decoded sd": 1.176025713946662,
+   "canonical agreement": 0.49090731217566347,
+   "random-basis agreement": 0.23518364497014255,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCK647MU6",
+   "r": 0.7673440312192481,
+   "agreement": 0.8852139720480972,
+   "ceiling": 0.969078153190499,
+   "decoded sd": 1.0295796561885084,
+   "canonical agreement": 0.4911394848152051,
+   "random-basis agreement": 0.13350609114653772,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCL016NHB",
+   "r": 0.8393940511858361,
+   "agreement": 0.9168825251519572,
+   "ceiling": 0.9780793650394635,
+   "decoded sd": 1.2321644133420162,
+   "canonical agreement": 0.5704173406438033,
+   "random-basis agreement": 0.3389935086298665,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCM811CV1",
+   "r": 0.8871905154494801,
+   "agreement": 0.954576864015141,
+   "ceiling": 0.988312010178734,
+   "decoded sd": 1.3417493905746731,
+   "canonical agreement": 0.6943055587692332,
+   "random-basis agreement": 0.49583025249870616,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCR582GKJ",
+   "r": 0.6350451247577761,
+   "agreement": 0.823526672847245,
+   "ceiling": 0.9503810599483576,
+   "decoded sd": 0.8180794421406717,
+   "canonical agreement": 0.6506714537509501,
+   "random-basis agreement": 0.05253263016120503,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCU118LMX",
+   "r": 0.45206970304227,
+   "agreement": 0.7138918170806203,
+   "ceiling": 0.9127240562145993,
+   "decoded sd": 0.6694469278775836,
+   "canonical agreement": 0.3903763330360816,
+   "random-basis agreement": 0.20247238712817578,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCU736GZ1",
+   "r": 0.7261390932500176,
+   "agreement": 0.8593111958767551,
+   "ceiling": 0.961422298769529,
+   "decoded sd": 0.9034183331146842,
+   "canonical agreement": 0.6797637602261495,
+   "random-basis agreement": 0.3166232973376034,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCU865PBV",
+   "r": 0.7272776161505702,
+   "agreement": 0.8710932556380295,
+   "ceiling": 0.9649384381418765,
+   "decoded sd": 0.9639424146778579,
+   "canonical agreement": 0.5372002579390994,
+   "random-basis agreement": 0.45430742492740567,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCW611MK5",
+   "r": 0.7845455757405562,
+   "agreement": 0.911124440887938,
+   "ceiling": 0.9764710294414825,
+   "decoded sd": 1.2115374741407985,
+   "canonical agreement": 0.5643208429723567,
+   "random-basis agreement": 0.2975388168750593,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARCZ947WU5",
+   "r": 0.5527505578671836,
+   "agreement": 0.9036059930850969,
+   "ceiling": 0.9743523062878544,
+   "decoded sd": 1.186371483520001,
+   "canonical agreement": 0.6193865976082945,
+   "random-basis agreement": 0.36458758735367525,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDA472JE3",
+   "r": 0.008225262317859153,
+   "agreement": 0.8425340098027934,
+   "ceiling": 0.9563149865535623,
+   "decoded sd": 1.1325210985437895,
+   "canonical agreement": 0.5181976293219379,
+   "random-basis agreement": 0.4356760150123921,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDA573XGG",
+   "r": 0.733193601741267,
+   "agreement": 0.880714862215773,
+   "ceiling": 0.9677678316002846,
+   "decoded sd": 0.8649353889477563,
+   "canonical agreement": 0.6467095765432729,
+   "random-basis agreement": 0.21458012095040474,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDB146NWY",
+   "r": 0.4052996285219188,
+   "agreement": 0.8891350732093531,
+   "ceiling": 0.9702136115928198,
+   "decoded sd": 1.0477102834602627,
+   "canonical agreement": 0.460133846558365,
+   "random-basis agreement": 0.3471178894893253,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDD854GF8",
+   "r": 0.6127314288925609,
+   "agreement": 0.8635470820648707,
+   "ceiling": 0.9626930212903125,
+   "decoded sd": 1.100242675616887,
+   "canonical agreement": 0.6718692027074683,
+   "random-basis agreement": 0.29282705620966826,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDE877RFH",
+   "r": 0.5301821682408036,
+   "agreement": 0.9038799787915203,
+   "ceiling": 0.9744298913242954,
+   "decoded sd": 0.8628699210435902,
+   "canonical agreement": 0.5918881514046009,
+   "random-basis agreement": 0.016860067013543735,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDH086ZKK",
+   "r": 0.6945807039852605,
+   "agreement": 0.7692864499448526,
+   "ceiling": 0.9325238833322318,
+   "decoded sd": 0.832093336644792,
+   "canonical agreement": 0.4674209339541382,
+   "random-basis agreement": 0.24295264773853484,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDL305BT8",
+   "r": 0.7094260470913774,
+   "agreement": 0.857702568261413,
+   "ceiling": 0.9609377667146016,
+   "decoded sd": 0.9335340740890001,
+   "canonical agreement": 0.48177722083892244,
+   "random-basis agreement": -0.09053279169984013,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDL511UND",
+   "r": 0.8472836735250036,
+   "agreement": 0.9355684189017919,
+   "ceiling": 0.9832150344138867,
+   "decoded sd": 1.428328383065746,
+   "canonical agreement": 0.6247675516783984,
+   "random-basis agreement": 0.0667138435027429,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDN393BJH",
+   "r": 0.4317845188152257,
+   "agreement": 0.8343161332297178,
+   "ceiling": 0.953769050824141,
+   "decoded sd": 0.8900241135303868,
+   "canonical agreement": 0.6505092690069851,
+   "random-basis agreement": 0.04299927872967334,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDN489EXJ",
+   "r": 0.5149437051630228,
+   "agreement": 0.8812572658037001,
+   "ceiling": 0.9679262277736015,
+   "decoded sd": 1.011940622363268,
+   "canonical agreement": 0.7216420495197259,
+   "random-basis agreement": 0.5067102411690669,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDR439HY2",
+   "r": 0.903157515156418,
+   "agreement": 0.9298576128086433,
+   "ceiling": 0.9816588576264131,
+   "decoded sd": 1.3318078507520106,
+   "canonical agreement": 0.641117741045409,
+   "random-basis agreement": 0.4580672419231447,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDY150ZP9",
+   "r": 0.8624003117640278,
+   "agreement": 0.9475220908192499,
+   "ceiling": 0.9864350008101004,
+   "decoded sd": 1.2342668956124705,
+   "canonical agreement": 0.6871053872266701,
+   "random-basis agreement": 0.2742948102745426,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARDY776AKH",
+   "r": 0.8665787329540889,
+   "agreement": 0.890348907932873,
+   "ceiling": 0.9705638863354217,
+   "decoded sd": 1.0904022466986127,
+   "canonical agreement": 0.5823100495558874,
+   "random-basis agreement": 0.4133331529293387,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREC648WEL",
+   "r": 0.9050689910625274,
+   "agreement": 0.9157803141814208,
+   "ceiling": 0.9777724504221308,
+   "decoded sd": 1.180261998981945,
+   "canonical agreement": 0.5609529524630988,
+   "random-basis agreement": 0.6029227261303947,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARED628HMQ",
+   "r": 0.8097623069725666,
+   "agreement": 0.9450146305471534,
+   "ceiling": 0.9857637139906803,
+   "decoded sd": 1.2547252553088484,
+   "canonical agreement": 0.5451728022884397,
+   "random-basis agreement": 0.3044217810886465,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREE675XRY",
+   "r": 0.6312275754321187,
+   "agreement": 0.8705894506099168,
+   "ceiling": 0.9647892540379827,
+   "decoded sd": 1.1905399165949455,
+   "canonical agreement": 0.606360776573299,
+   "random-basis agreement": 0.2891562244279597,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREF164ZUJ",
+   "r": 0.768560867321248,
+   "agreement": 0.9053528601694831,
+   "ceiling": 0.9748464818272279,
+   "decoded sd": 1.1530171268170528,
+   "canonical agreement": 0.6373795799190745,
+   "random-basis agreement": 0.23388274624732727,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREF848YWD",
+   "r": 0.213732024326536,
+   "agreement": 0.26644084438096394,
+   "ceiling": 0.6486687023902784,
+   "decoded sd": 0.3636847666462062,
+   "canonical agreement": 0.5031822941915935,
+   "random-basis agreement": -0.18295562239265223,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREF893ZM8",
+   "r": 0.4891195376236526,
+   "agreement": 0.8652407522929332,
+   "ceiling": 0.96319902260473,
+   "decoded sd": 1.1500710431719923,
+   "canonical agreement": 0.6699206552048091,
+   "random-basis agreement": 0.23026827994626758,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREG561ML5",
+   "r": 0.8882596501748772,
+   "agreement": 0.9004411180376815,
+   "ceiling": 0.9734540312986798,
+   "decoded sd": 1.070697962775771,
+   "canonical agreement": 0.6110302864335277,
+   "random-basis agreement": 0.3532495471889031,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREH852JE0",
+   "r": 0.6683812798049911,
+   "agreement": 0.8033203807808095,
+   "ceiling": 0.9438933905778978,
+   "decoded sd": 0.8069132181315851,
+   "canonical agreement": 0.4880159447503934,
+   "random-basis agreement": 0.290602232925806,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREK255DEE",
+   "r": 0.7141302517068402,
+   "agreement": 0.9384193341482847,
+   "ceiling": 0.9839875530319555,
+   "decoded sd": 1.191902627132901,
+   "canonical agreement": 0.5235430380267805,
+   "random-basis agreement": 0.27916411068332786,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREK395BM3",
+   "r": 0.8777017598213561,
+   "agreement": 0.9602124378333758,
+   "ceiling": 0.9897991833552414,
+   "decoded sd": 1.5825744591334168,
+   "canonical agreement": 0.5749460092767102,
+   "random-basis agreement": 0.46892887449518306,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREK575JNM",
+   "r": 0.8452001014160327,
+   "agreement": 0.8795118724084314,
+   "ceiling": 0.9674161078766251,
+   "decoded sd": 1.1364134506842865,
+   "canonical agreement": 0.49494590786229364,
+   "random-basis agreement": 0.13189885787861066,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREM731BYM",
+   "r": 0.47495712869111456,
+   "agreement": 0.9584204643813308,
+   "ceiling": 0.9893274692090718,
+   "decoded sd": 1.3244670499526325,
+   "canonical agreement": 0.7423920339416922,
+   "random-basis agreement": 0.400964338899908,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREN417DJE",
+   "r": 0.7209543287663018,
+   "agreement": 0.8955435281387324,
+   "ceiling": 0.9720564062774908,
+   "decoded sd": 0.9276624301907432,
+   "canonical agreement": 0.6413239523566492,
+   "random-basis agreement": 0.09075502802578783,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREN667YTZ",
+   "r": 0.5375586783408114,
+   "agreement": 0.4119735017674556,
+   "ceiling": 0.7638997468393378,
+   "decoded sd": 0.5191291399899893,
+   "canonical agreement": 0.41977504882822225,
+   "random-basis agreement": 0.21869846916995173,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARER970AEF",
+   "r": 0.9022001372685826,
+   "agreement": 0.890139941072045,
+   "ceiling": 0.9705036260973273,
+   "decoded sd": 1.2181120171264874,
+   "canonical agreement": 0.38213357939009135,
+   "random-basis agreement": 0.18126181640556,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDAREY778CR9",
+   "r": 0.8316073619796334,
+   "agreement": 0.9256332755816951,
+   "ceiling": 0.980500198952084,
+   "decoded sd": 1.2313107288384297,
+   "canonical agreement": 0.6118086587728951,
+   "random-basis agreement": 0.3525361614584519,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFA402LMW",
+   "r": 0.4311008939740886,
+   "agreement": 0.9403075518075574,
+   "ceiling": 0.9844976251620364,
+   "decoded sd": 1.2047717761608228,
+   "canonical agreement": 0.7532142308337636,
+   "random-basis agreement": 0.4516530644767992,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFB908HVX",
+   "r": 0.5712237883697876,
+   "agreement": 0.8441388561014787,
+   "ceiling": 0.956808741263086,
+   "decoded sd": 0.7849129370323349,
+   "canonical agreement": 0.674760134499655,
+   "random-basis agreement": 0.5047288859441723,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFB969EMV",
+   "r": 0.11511161239410987,
+   "agreement": 0.12924443140532424,
+   "ceiling": 0.4784394022919128,
+   "decoded sd": 0.5110676645824987,
+   "canonical agreement": 0.5251627893191775,
+   "random-basis agreement": -0.1360684184782319,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFE299MWU",
+   "r": 0.8339439871879389,
+   "agreement": 0.8363206852217331,
+   "ceiling": 0.954392799159803,
+   "decoded sd": 0.8530665531267055,
+   "canonical agreement": 0.4404753760422738,
+   "random-basis agreement": 0.5328696770429439,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFF061VUK",
+   "r": 0.43992772193974583,
+   "agreement": 0.8986652881796384,
+   "ceiling": 0.9729483278699185,
+   "decoded sd": 1.47319645516928,
+   "canonical agreement": 0.6667859047701981,
+   "random-basis agreement": 0.3045665650112846,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFF644ZGD",
+   "r": 0.658292316314117,
+   "agreement": 0.7937787075540488,
+   "ceiling": 0.9407631294507693,
+   "decoded sd": 0.8331542336109028,
+   "canonical agreement": 0.4317227860688666,
+   "random-basis agreement": 0.04294108585299879,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFG713PLR",
+   "r": 0.4982067150282147,
+   "agreement": 0.7269955206204274,
+   "ceiling": 0.9175616628040514,
+   "decoded sd": 0.7520969098848858,
+   "canonical agreement": 0.5916396577334555,
+   "random-basis agreement": 0.22869038369177333,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFJ179MG0",
+   "r": 0.8380321659860299,
+   "agreement": 0.8661047021869565,
+   "ceiling": 0.9634566805483233,
+   "decoded sd": 1.0226943481256021,
+   "canonical agreement": 0.6943649511651433,
+   "random-basis agreement": 0.47261091230519736,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFK027LB0",
+   "r": 0.6870344425010697,
+   "agreement": 0.9025518797979761,
+   "ceiling": 0.9740535450249509,
+   "decoded sd": 1.0478135096006267,
+   "canonical agreement": 0.5933969560070217,
+   "random-basis agreement": 0.3610860041931919,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFM229HHA",
+   "r": 0.5912059181589906,
+   "agreement": 0.953106793840625,
+   "ceiling": 0.987922291802415,
+   "decoded sd": 1.3589414328315468,
+   "canonical agreement": 0.7278981451223179,
+   "random-basis agreement": 0.33449768881955677,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFM619GTV",
+   "r": 0.5287555131036781,
+   "agreement": 0.9079689941172391,
+   "ceiling": 0.9755844075963551,
+   "decoded sd": 1.0979816051958549,
+   "canonical agreement": 0.658105650207449,
+   "random-basis agreement": 0.07640150995573294,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFM749LF3",
+   "r": 0.5517354563617877,
+   "agreement": 0.7630331557426091,
+   "ceiling": 0.9303716382337477,
+   "decoded sd": 0.7185973493365982,
+   "canonical agreement": 0.7477301883725329,
+   "random-basis agreement": 0.005672948290405155,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFR820KFF",
+   "r": 0.8746918708640588,
+   "agreement": 0.95170499743744,
+   "ceiling": 0.9875499825464318,
+   "decoded sd": 1.4233902071458284,
+   "canonical agreement": 0.6370083238876447,
+   "random-basis agreement": 0.3342086527974242,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFU395UBW",
+   "r": 0.891852509287646,
+   "agreement": 0.9615926742553587,
+   "ceiling": 0.9901617725696896,
+   "decoded sd": 1.3519589645556922,
+   "canonical agreement": 0.5511850374403473,
+   "random-basis agreement": 0.3695597961003968,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFU916UZY",
+   "r": 0.7135871760516235,
+   "agreement": 0.8987054771549723,
+   "ceiling": 0.972959785863811,
+   "decoded sd": 1.0641238300454434,
+   "canonical agreement": 0.6890123475063961,
+   "random-basis agreement": 0.0638254920110457,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFV780ABD",
+   "r": 0.780696188045662,
+   "agreement": 0.9152492677906943,
+   "ceiling": 0.9776244181072583,
+   "decoded sd": 1.088268013419195,
+   "canonical agreement": 0.6237918049769442,
+   "random-basis agreement": 0.32110690505097395,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARFW578RU9",
+   "r": 0.7807943584477455,
+   "agreement": 0.8950068763554375,
+   "ceiling": 0.9719027002509473,
+   "decoded sd": 1.0162954788888505,
+   "canonical agreement": 0.4316368713547257,
+   "random-basis agreement": 0.135738656514097,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGA048BD8",
+   "r": 0.8749891536455677,
+   "agreement": 0.9220384463554152,
+   "ceiling": 0.9795091058036584,
+   "decoded sd": 1.087773633006138,
+   "canonical agreement": 0.5180951899724977,
+   "random-basis agreement": 0.327244639943034,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGB000CW8",
+   "r": 0.1560983863700776,
+   "agreement": 0.9308519039302272,
+   "ceiling": 0.9819306383338343,
+   "decoded sd": 1.1836860767553639,
+   "canonical agreement": 0.7192834615936682,
+   "random-basis agreement": 0.1744553438431258,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGC148JBJ",
+   "r": 0.7006487444734492,
+   "agreement": 0.7819008117672626,
+   "ceiling": 0.9368047130477067,
+   "decoded sd": 0.8154361804226822,
+   "canonical agreement": 0.35587512349891526,
+   "random-basis agreement": 0.19397332026230027,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGD425PTN",
+   "r": 0.6569395411457222,
+   "agreement": 0.8226061822775816,
+   "ceiling": 0.9500895970955268,
+   "decoded sd": 0.9844616588123316,
+   "canonical agreement": 0.4721696599075801,
+   "random-basis agreement": 0.3791580645583489,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGE536BGD",
+   "r": 0.8264820715317535,
+   "agreement": 0.9214368299225736,
+   "ceiling": 0.9793427798947435,
+   "decoded sd": 1.2414982882591814,
+   "canonical agreement": 0.4812919586387217,
+   "random-basis agreement": 0.4442655999402945,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGF367KVL",
+   "r": 0.8463129942293625,
+   "agreement": 0.9362339715612159,
+   "ceiling": 0.9833956385382814,
+   "decoded sd": 1.220721830321959,
+   "canonical agreement": 0.5801998634642693,
+   "random-basis agreement": 0.12598990562115128,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGF543PM2",
+   "r": 0.835310344993804,
+   "agreement": 0.8976644973046735,
+   "ceiling": 0.972662799380355,
+   "decoded sd": 1.067229583598019,
+   "canonical agreement": 0.6449920656068462,
+   "random-basis agreement": 0.3861469278587275,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGH074MU6",
+   "r": 0.8923635398230617,
+   "agreement": 0.9483544319069402,
+   "ceiling": 0.9866573489805559,
+   "decoded sd": 1.4022604899060394,
+   "canonical agreement": 0.5448022796727301,
+   "random-basis agreement": 0.3484605909452735,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGH842VFY",
+   "r": 0.8396488708962704,
+   "agreement": 0.8937874249101194,
+   "ceiling": 0.9715530145765533,
+   "decoded sd": 1.1239612370880099,
+   "canonical agreement": 0.5944893876240931,
+   "random-basis agreement": 0.4107173183479634,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGJ395FKP",
+   "r": 0.8552398024136845,
+   "agreement": 0.9078546630540345,
+   "ceiling": 0.9755522124831089,
+   "decoded sd": 1.3797619295355474,
+   "canonical agreement": 0.5854400514797047,
+   "random-basis agreement": 0.05290017493216581,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGK041TPB",
+   "r": 0.7277619190604856,
+   "agreement": 0.9438397160173206,
+   "ceiling": 0.9854484171759426,
+   "decoded sd": 1.3281389833355282,
+   "canonical agreement": 0.6672969142198625,
+   "random-basis agreement": 0.49815013106133366,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGK672URV",
+   "r": 0.7907566841493148,
+   "agreement": 0.9491378067316338,
+   "ceiling": 0.9868663973289097,
+   "decoded sd": 1.133804446439329,
+   "canonical agreement": 0.6592850311891978,
+   "random-basis agreement": 0.12127819497215686,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGN044FE4",
+   "r": 0.22307089191510504,
+   "agreement": 0.6288111934140178,
+   "ceiling": 0.878698241367667,
+   "decoded sd": 0.7495182654315187,
+   "canonical agreement": 0.6470852198089544,
+   "random-basis agreement": -0.08121673143650443,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGT551AFK",
+   "r": 0.915458789642447,
+   "agreement": 0.9598506912828666,
+   "ceiling": 0.9897040457856416,
+   "decoded sd": 1.6376176067120873,
+   "canonical agreement": 0.6412334286751639,
+   "random-basis agreement": 0.4584529947754259,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGU844NZ3",
+   "r": 0.879987414323364,
+   "agreement": 0.9473052363354253,
+   "ceiling": 0.9863770317485631,
+   "decoded sd": 1.0610277710412324,
+   "canonical agreement": 0.6809629016372527,
+   "random-basis agreement": 0.5280732298067087,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGV781AMW",
+   "r": 0.8640639081618582,
+   "agreement": 0.934758295098842,
+   "ceiling": 0.9829949870154826,
+   "decoded sd": 1.28202764805437,
+   "canonical agreement": 0.6058709992489895,
+   "random-basis agreement": 0.3517783941122573,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGV948BFZ",
+   "r": 0.6708749085601737,
+   "agreement": 0.8058684820000334,
+   "ceiling": 0.9447219890726888,
+   "decoded sd": 0.7832276354500995,
+   "canonical agreement": 0.4425367173953823,
+   "random-basis agreement": 0.46317675163358935,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARGX443CEU",
+   "r": 0.70356604480714,
+   "agreement": 0.9267499989194614,
+   "ceiling": 0.980807123050522,
+   "decoded sd": 1.159020985318422,
+   "canonical agreement": 0.6183853369601549,
+   "random-basis agreement": 0.32977720621229784,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHC462NGR",
+   "r": 0.8184251535522188,
+   "agreement": 0.8672791085869189,
+   "ceiling": 0.9638064341132495,
+   "decoded sd": 1.152743226075776,
+   "canonical agreement": 0.5224228262440778,
+   "random-basis agreement": 0.5089481034426111,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHC825ZFZ",
+   "r": 0.47954082673906007,
+   "agreement": 0.8288050176148101,
+   "ceiling": 0.9520450105760464,
+   "decoded sd": 0.8324277433388445,
+   "canonical agreement": 0.6048987041721595,
+   "random-basis agreement": 0.10844588280368017,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHD507TEF",
+   "r": 0.8005922798729321,
+   "agreement": 0.9640277415244285,
+   "ceiling": 0.9907999015036685,
+   "decoded sd": 1.5658468456371235,
+   "canonical agreement": 0.6808240145512052,
+   "random-basis agreement": 0.518972684037941,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHD931FNA",
+   "r": 0.15728169305906864,
+   "agreement": 0.7776014861643634,
+   "ceiling": 0.9353547077978469,
+   "decoded sd": 1.169948458475312,
+   "canonical agreement": 0.6000402634765515,
+   "random-basis agreement": 0.1471666254187645,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHG065YHQ",
+   "r": 0.837020787127156,
+   "agreement": 0.9032125159084998,
+   "ceiling": 0.9742408347419248,
+   "decoded sd": 1.1024528886071603,
+   "canonical agreement": 0.6269172071735095,
+   "random-basis agreement": 0.23416708853908785,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHG152GZC",
+   "r": 0.8250232231289041,
+   "agreement": 0.9317264931696692,
+   "ceiling": 0.9821694062224338,
+   "decoded sd": 1.3111325523008006,
+   "canonical agreement": 0.7375013823451542,
+   "random-basis agreement": 0.5390541612976191,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHG188YE9",
+   "r": 0.5291087625242639,
+   "agreement": 0.7762347685185895,
+   "ceiling": 0.9348918206011031,
+   "decoded sd": 0.5774029559942278,
+   "canonical agreement": 0.4791364472382226,
+   "random-basis agreement": 0.19143733395957133,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARHX963YU1",
+   "r": 0.797185542894175,
+   "agreement": 0.7852628204063281,
+   "ceiling": 0.9379321773733507,
+   "decoded sd": 0.9354035837176014,
+   "canonical agreement": 0.6380242256881485,
+   "random-basis agreement": 0.23436635415864077,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARJF517HC8",
+   "r": 0.8062740747470099,
+   "agreement": 0.9155589978750751,
+   "ceiling": 0.9777107698949963,
+   "decoded sd": 1.14945144221257,
+   "canonical agreement": 0.7187556930304511,
+   "random-basis agreement": 0.2735675773631242,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARJG298YVA",
+   "r": 0.8489974330661509,
+   "agreement": 0.932883320455344,
+   "ceiling": 0.9824848058100323,
+   "decoded sd": 1.3808395455727698,
+   "canonical agreement": 0.573776343783025,
+   "random-basis agreement": 0.4475223098848009,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARJH492TVW",
+   "r": 0.804926447011537,
+   "agreement": 0.9275360928560321,
+   "ceiling": 0.981022905032657,
+   "decoded sd": 1.143531668159505,
+   "canonical agreement": 0.6879906502504181,
+   "random-basis agreement": 0.31967821027375615,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARKD064EVC",
+   "r": 0.869749677703112,
+   "agreement": 0.9243141053434821,
+   "ceiling": 0.9801370506269355,
+   "decoded sd": 1.2563828951789082,
+   "canonical agreement": 0.6046538179876828,
+   "random-basis agreement": 0.4559917176731463,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARKK000PNQ",
+   "r": 0.789499203845418,
+   "agreement": 0.8644751506793489,
+   "ceiling": 0.9629704380680327,
+   "decoded sd": 0.9729163243359185,
+   "canonical agreement": 0.554396037512175,
+   "random-basis agreement": 0.25594030824631886,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARKV807EMJ",
+   "r": 0.8420708850516169,
+   "agreement": 0.8649960838615153,
+   "ceiling": 0.9631259986165818,
+   "decoded sd": 1.185845996216303,
+   "canonical agreement": 0.6005893200068737,
+   "random-basis agreement": 0.4013271800419508,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARKX665ZD3",
+   "r": 0.9077180617415869,
+   "agreement": 0.9210892200925758,
+   "ceiling": 0.9792466175598515,
+   "decoded sd": 1.1566489540125144,
+   "canonical agreement": 0.5474437423338322,
+   "random-basis agreement": 0.3970661144838544,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARKZ634RVX",
+   "r": -0.0860935709213433,
+   "agreement": 0.7761062749491192,
+   "ceiling": 0.9348482532818998,
+   "decoded sd": 1.0319820961645587,
+   "canonical agreement": 0.6363980179385476,
+   "random-basis agreement": 0.16496927154530064,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARLU939YX4",
+   "r": 0.7418420404038473,
+   "agreement": 0.8929244910412693,
+   "ceiling": 0.9713052142464407,
+   "decoded sd": 1.233044266700587,
+   "canonical agreement": 0.5416901976051696,
+   "random-basis agreement": 0.25580397413142114,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARMY873XG5",
+   "r": 0.836667851877058,
+   "agreement": 0.8565164371041989,
+   "ceiling": 0.9605797994026993,
+   "decoded sd": 0.9563779934659302,
+   "canonical agreement": 0.6698943102966167,
+   "random-basis agreement": 0.32507778176172286,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARND697FLK",
+   "r": 0.764799492323561,
+   "agreement": 0.9340052123621766,
+   "ceiling": 0.9827902236462834,
+   "decoded sd": 1.1505761690141654,
+   "canonical agreement": 0.6768348533688585,
+   "random-basis agreement": 0.14115455511791908,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARNK740ZVM",
+   "r": 0.8953569560500921,
+   "agreement": 0.9172427562709318,
+   "ceiling": 0.978179575320309,
+   "decoded sd": 1.272653631609789,
+   "canonical agreement": 0.6193389682030634,
+   "random-basis agreement": 0.37292370256958673,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARNM708YTF",
+   "r": 0.17852802811722213,
+   "agreement": 0.4212762267639848,
+   "ceiling": 0.7699441576730618,
+   "decoded sd": 0.40681492847202694,
+   "canonical agreement": 0.5360421670373043,
+   "random-basis agreement": 0.2061982063137947,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARNU770PM5",
+   "r": 0.681764043487362,
+   "agreement": 0.9102139471854775,
+   "ceiling": 0.9762155809070597,
+   "decoded sd": 1.1964169179891528,
+   "canonical agreement": 0.7144073762261014,
+   "random-basis agreement": 0.16222851415268547,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARPD855ARC",
+   "r": 0.8478303092497075,
+   "agreement": 0.9123052712982933,
+   "ceiling": 0.9768018621292615,
+   "decoded sd": 1.1101354764422393,
+   "canonical agreement": 0.5366796685503715,
+   "random-basis agreement": 0.43053922985969206,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARPE752VYE",
+   "r": 0.3477853880521291,
+   "agreement": 0.7718182257930801,
+   "ceiling": 0.9333895415231083,
+   "decoded sd": 0.9062839345189142,
+   "canonical agreement": 0.5660029136908671,
+   "random-basis agreement": 0.18020248851710774,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARPF459CME",
+   "r": 0.8429300251104286,
+   "agreement": 0.9298097791249158,
+   "ceiling": 0.9816457737521453,
+   "decoded sd": 1.2911451501740103,
+   "canonical agreement": 0.5356848331980613,
+   "random-basis agreement": 0.39346446604011226,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARPX838GCD",
+   "r": 0.8551631238703915,
+   "agreement": 0.910012122687431,
+   "ceiling": 0.9761589148994555,
+   "decoded sd": 1.1110234290966048,
+   "canonical agreement": 0.5288395142924587,
+   "random-basis agreement": 0.34890661059910727,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARPZ344ZGE",
+   "r": 0.8226615849450735,
+   "agreement": 0.9113051785523691,
+   "ceiling": 0.9765217003897446,
+   "decoded sd": 1.301903218092451,
+   "canonical agreement": 0.6121555859546008,
+   "random-basis agreement": 0.489822333883965,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARRB901DWV",
+   "r": 0.851415040108918,
+   "agreement": 0.9452562719237465,
+   "ceiling": 0.985828500488766,
+   "decoded sd": 1.1963559432898927,
+   "canonical agreement": 0.6588989015878457,
+   "random-basis agreement": 0.5455899142827566,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARRL426AD5",
+   "r": 0.617044152802902,
+   "agreement": 0.5393771482994109,
+   "ceiling": 0.8371219923809667,
+   "decoded sd": 0.6583870195060432,
+   "canonical agreement": 0.4739764185093476,
+   "random-basis agreement": 0.1286178166967088,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARRM073JKA",
+   "r": 0.7774148817224482,
+   "agreement": 0.8503137891322419,
+   "ceiling": 0.958698209134311,
+   "decoded sd": 0.8915239344365578,
+   "canonical agreement": 0.5113265288724659,
+   "random-basis agreement": 0.23485794142548463,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARRW974PEF",
+   "r": 0.4372703637187102,
+   "agreement": 0.8335823332925325,
+   "ceiling": 0.9535402740498622,
+   "decoded sd": 1.0967022392270072,
+   "canonical agreement": 0.5207491052605357,
+   "random-basis agreement": 0.175099347502916,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARRX800KW8",
+   "r": -0.082297690069847,
+   "agreement": 0.7279949445443181,
+   "ceiling": 0.9179265801026398,
+   "decoded sd": 0.8460943935350076,
+   "canonical agreement": 0.761311383174084,
+   "random-basis agreement": -0.03006887440321593,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARRX897XV1",
+   "r": 0.8772285662606916,
+   "agreement": 0.8696656340858566,
+   "ceiling": 0.9645154294284937,
+   "decoded sd": 1.1731452963955058,
+   "canonical agreement": 0.45598987435078325,
+   "random-basis agreement": 0.48739766543190816,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARRZ927VC3",
+   "r": 0.7738736128064096,
+   "agreement": 0.8775133729962594,
+   "ceiling": 0.9668305173257612,
+   "decoded sd": 0.98674369135844,
+   "canonical agreement": 0.5178094094208978,
+   "random-basis agreement": 0.1500588831101207,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARTB203DU7",
+   "r": 0.5996077820542658,
+   "agreement": 0.7273975814430848,
+   "ceiling": 0.9177085345379737,
+   "decoded sd": 0.7297981426152789,
+   "canonical agreement": 0.545554158945732,
+   "random-basis agreement": 0.2887936871829181,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARTC865YNZ",
+   "r": 0.7969833323139264,
+   "agreement": 0.7956208156556697,
+   "ceiling": 0.9413708600095289,
+   "decoded sd": 0.9965713939099056,
+   "canonical agreement": 0.49693533388743727,
+   "random-basis agreement": 0.08119145561536739,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARTT272WT5",
+   "r": 0.2864938754186515,
+   "agreement": 0.8943128514285457,
+   "ceiling": 0.9717037546978314,
+   "decoded sd": 0.9183998759455394,
+   "canonical agreement": 0.6343016926282039,
+   "random-basis agreement": 0.21048599963391548,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARUY730ANT",
+   "r": 0.8594000180682526,
+   "agreement": 0.8071402407881976,
+   "ceiling": 0.9451343979121914,
+   "decoded sd": 1.0550315047451828,
+   "canonical agreement": 0.4702245161176668,
+   "random-basis agreement": 0.2588813140378547,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARVB902GA5",
+   "r": 0.7315934071598655,
+   "agreement": 0.788394141163376,
+   "ceiling": 0.938977255688786,
+   "decoded sd": 0.8737235071117275,
+   "canonical agreement": 0.7082687718859066,
+   "random-basis agreement": 0.25481759849015023,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARVC195NLH",
+   "r": 0.5439620458558698,
+   "agreement": 0.7250687954385735,
+   "ceiling": 0.9168565578219441,
+   "decoded sd": 0.7873401841044854,
+   "canonical agreement": 0.2784664966083903,
+   "random-basis agreement": 0.1455632186249163,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARVN363NNQ",
+   "r": 0.7894900835181521,
+   "agreement": 0.920426684596984,
+   "ceiling": 0.9790632120090162,
+   "decoded sd": 1.1187762524197873,
+   "canonical agreement": 0.5284357823677748,
+   "random-basis agreement": 0.3421130124797522,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARVP285RXV",
+   "r": 0.665142231291071,
+   "agreement": 0.8396967996915607,
+   "ceiling": 0.9554393424116898,
+   "decoded sd": 0.9722161937417231,
+   "canonical agreement": 0.4341267575851783,
+   "random-basis agreement": 0.30987174542859625,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARWA433WYZ",
+   "r": 0.8135791005085428,
+   "agreement": 0.9206041555532579,
+   "ceiling": 0.9791123559591212,
+   "decoded sd": 0.9598168328645198,
+   "canonical agreement": 0.652712870425955,
+   "random-basis agreement": 0.19140948801083524,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARWH779MZ2",
+   "r": 0.7382152170942056,
+   "agreement": 0.8754601179309454,
+   "ceiling": 0.9662272119401603,
+   "decoded sd": 0.955136268162265,
+   "canonical agreement": 0.6098458603440461,
+   "random-basis agreement": 0.28391063317599596,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARWJ498CZY",
+   "r": 0.802649158748192,
+   "agreement": 0.9180016203249162,
+   "ceiling": 0.9783905219009871,
+   "decoded sd": 1.0832308085726776,
+   "canonical agreement": 0.6511883593588792,
+   "random-basis agreement": 0.27550018392731035,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARWK104FLX",
+   "r": 0.7083301538037405,
+   "agreement": 0.7536095637789608,
+   "ceiling": 0.9270896780659956,
+   "decoded sd": 0.6600609368103556,
+   "canonical agreement": 0.5508766465839503,
+   "random-basis agreement": -0.07993562887327851,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARWM656UWL",
+   "r": 0.8366043032804737,
+   "agreement": 0.9401306134783789,
+   "ceiling": 0.9844498814439148,
+   "decoded sd": 1.240762930951269,
+   "canonical agreement": 0.5411860479055098,
+   "random-basis agreement": 0.2974231308289871,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARWV568MEU",
+   "r": 0.7863943845310104,
+   "agreement": 0.8967778829109576,
+   "ceiling": 0.9724095239223521,
+   "decoded sd": 1.0679752210252826,
+   "canonical agreement": 0.5848242262641661,
+   "random-basis agreement": 0.3650681774282608,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARXD345GBN",
+   "r": 0.4429693344942739,
+   "agreement": 0.8006939816316108,
+   "ceiling": 0.9430361114583073,
+   "decoded sd": 0.6878453336911475,
+   "canonical agreement": 0.5196744832463909,
+   "random-basis agreement": 0.032319557447819836,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARXD710RLN",
+   "r": 0.7752426467704907,
+   "agreement": 0.8249699586838065,
+   "ceiling": 0.9508372885501374,
+   "decoded sd": 0.8234438323655378,
+   "canonical agreement": 0.42642600039741607,
+   "random-basis agreement": 0.30605697684610766,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARXE193CZ1",
+   "r": 0.7458296493555512,
+   "agreement": 0.834032732474395,
+   "ceiling": 0.9536807231855792,
+   "decoded sd": 0.7614635458476865,
+   "canonical agreement": 0.5632805152556748,
+   "random-basis agreement": 0.08514905519238777,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARXL697DA6",
+   "r": 0.038450394921427294,
+   "agreement": 0.13625298454684692,
+   "ceiling": 0.48972298881805026,
+   "decoded sd": 0.21434931152623352,
+   "canonical agreement": 0.12662920080347279,
+   "random-basis agreement": 0.10294755199334449,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARXR346UT5",
+   "r": 0.1528758047297723,
+   "agreement": 0.7888091152517709,
+   "ceiling": 0.9391153916407878,
+   "decoded sd": 1.12438770723936,
+   "canonical agreement": 0.5912624288147998,
+   "random-basis agreement": 0.1958203169488101,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARXZ902NFM",
+   "r": 0.6836885839002176,
+   "agreement": 0.9321104568220892,
+   "ceiling": 0.9822741439071321,
+   "decoded sd": 1.0853335204706152,
+   "canonical agreement": 0.7133079398728712,
+   "random-basis agreement": 0.39418039378819525,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARYB392JWP",
+   "r": 0.9075361148965609,
+   "agreement": 0.9409185452204216,
+   "ceiling": 0.9846624063493938,
+   "decoded sd": 1.3133360135127021,
+   "canonical agreement": 0.6594712834782599,
+   "random-basis agreement": 0.6126099358070065,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARYC466ER1",
+   "r": 0.7471684960662807,
+   "agreement": 0.9276893582354828,
+   "ceiling": 0.9810649501958071,
+   "decoded sd": 1.1443182540658372,
+   "canonical agreement": 0.6720754992060956,
+   "random-basis agreement": 0.2274136430995877,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARYE379GGT",
+   "r": 0.6337239250229703,
+   "agreement": 0.9222623226500265,
+   "ceiling": 0.9795709659858595,
+   "decoded sd": 1.2768199181278612,
+   "canonical agreement": 0.4921450799830749,
+   "random-basis agreement": 0.5336456754645554,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARYM334BZ5",
+   "r": 0.8247396719124906,
+   "agreement": 0.9507904024307376,
+   "ceiling": 0.9873067070027568,
+   "decoded sd": 1.2807795616577584,
+   "canonical agreement": 0.6098669513858564,
+   "random-basis agreement": 0.47176090635561896,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARZJ587UZU",
+   "r": 0.48251078682325865,
+   "agreement": 0.7432284583895743,
+   "ceiling": 0.9234194322214451,
+   "decoded sd": 1.0078283963415258,
+   "canonical agreement": 0.494050503062231,
+   "random-basis agreement": 0.27438793534616224,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARZK601NG9",
+   "r": 0.8710659500945466,
+   "agreement": 0.8959647927447797,
+   "ceiling": 0.9721769855167847,
+   "decoded sd": 1.156184355686178,
+   "canonical agreement": 0.6253135015762892,
+   "random-basis agreement": 0.36767775600928615,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL01_guided_fixations",
+   "subject": "sub-NDARZM903TNL",
+   "r": 0.7775014188475876,
+   "agreement": 0.779095908006434,
+   "ceiling": 0.9358597711622392,
+   "decoded sd": 0.7782639095718331,
+   "canonical agreement": 0.5823855542038857,
+   "random-basis agreement": 0.341354426551829,
+   "volumes": 270
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "AS_18_08_14",
+   "r": 0.9354068750390736,
+   "agreement": 0.8682378546810561,
+   "ceiling": 0.9640915412904153,
+   "decoded sd": 0.9099400417550894,
+   "canonical agreement": 0.5863922966675784,
+   "random-basis agreement": 0.14649286359428426,
+   "volumes": 2858
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "AW_26_11_14",
+   "r": 0.5045166024255349,
+   "agreement": 0.4654019561979442,
+   "ceiling": 0.7969860440207873,
+   "decoded sd": 0.36628716812804424,
+   "canonical agreement": 0.34197789854911287,
+   "random-basis agreement": 0.00444143264865985,
+   "volumes": 2859
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "AX_19_11_14",
+   "r": 0.9023930368527071,
+   "agreement": 0.6739230869938435,
+   "ceiling": 0.8973304709022203,
+   "decoded sd": 0.6083378901110014,
+   "canonical agreement": 0.3934377092028788,
+   "random-basis agreement": 0.1817650656276027,
+   "volumes": 2859
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "CF_26_11_14",
+   "r": 0.9201828777741736,
+   "agreement": 0.8028438461959075,
+   "ceiling": 0.9437380888789111,
+   "decoded sd": 0.6382811594046383,
+   "canonical agreement": 0.4375232997323395,
+   "random-basis agreement": 0.16692483076001238,
+   "volumes": 2858
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "DK_05_12_14",
+   "r": 0.9272661635650663,
+   "agreement": 0.7924717194779156,
+   "ceiling": 0.940330944212523,
+   "decoded sd": 0.828242404387274,
+   "canonical agreement": 0.44124968288686905,
+   "random-basis agreement": 0.324103071498276,
+   "volumes": 2135
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "FM_02_08_14",
+   "r": 0.8394272587713818,
+   "agreement": 0.7815599155830061,
+   "ceiling": 0.9366900784563051,
+   "decoded sd": 0.6585239794137676,
+   "canonical agreement": 0.5805546871585047,
+   "random-basis agreement": 0.07073714845937362,
+   "volumes": 2859
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "IS_19_11_14",
+   "r": 0.9061612284163467,
+   "agreement": 0.8463351205445678,
+   "ceiling": 0.957482652084344,
+   "decoded sd": 0.6896346305378143,
+   "canonical agreement": 0.6002200326994926,
+   "random-basis agreement": 0.23177524386901827,
+   "volumes": 2858
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "MN_03_09_14",
+   "r": 0.939999350082458,
+   "agreement": 0.854775252223849,
+   "ceiling": 0.9600532484604447,
+   "decoded sd": 0.8391957373207155,
+   "canonical agreement": 0.6222567581866656,
+   "random-basis agreement": 0.2712389214719377,
+   "volumes": 2859
+  },
+  {
+   "dataset": "dsL02_pursuit",
+   "subject": "TK_17_12_14",
+   "r": 0.9390147592658661,
+   "agreement": 0.8610300861979113,
+   "ceiling": 0.9619388481493129,
+   "decoded sd": 0.9188335876724385,
+   "canonical agreement": 0.6357338761753779,
+   "random-basis agreement": 0.23231770177914296,
+   "volumes": 2859
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S01_ET",
+   "r": 0.8429688834371544,
+   "agreement": 0.8039381229676829,
+   "ceiling": 0.94409455145144,
+   "decoded sd": 0.76282034718883,
+   "canonical agreement": 0.485682747301875,
+   "random-basis agreement": 0.3782823674182991,
+   "volumes": 3824
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S04_ET",
+   "r": 0.8579310804873361,
+   "agreement": 0.791179473775198,
+   "ceiling": 0.9399028179895836,
+   "decoded sd": 0.7968411622862334,
+   "canonical agreement": 0.6541619181080744,
+   "random-basis agreement": 0.28827261335953397,
+   "volumes": 4032
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S05_ET",
+   "r": 0.6302321199250116,
+   "agreement": 0.39815162943286203,
+   "ceiling": 0.754678730043396,
+   "decoded sd": 0.42007727020192376,
+   "canonical agreement": 0.4768279134365425,
+   "random-basis agreement": 0.0338612219635514,
+   "volumes": 4014
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S06_ET",
+   "r": 0.8231792102698241,
+   "agreement": 0.8685910086352373,
+   "ceiling": 0.9641964655097156,
+   "decoded sd": 0.7879041380853985,
+   "canonical agreement": 0.7251828478804139,
+   "random-basis agreement": 0.15263776595462103,
+   "volumes": 4124
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S07_ET",
+   "r": 0.761637014862436,
+   "agreement": 0.67232483037496,
+   "ceiling": 0.8966939802759712,
+   "decoded sd": 0.6033212616531258,
+   "canonical agreement": 0.5668899278378097,
+   "random-basis agreement": 0.08959099913406918,
+   "volumes": 3930
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S08_ET",
+   "r": 0.8071969268077746,
+   "agreement": 0.7810745174165938,
+   "ceiling": 0.936526751618652,
+   "decoded sd": 0.6127791494201341,
+   "canonical agreement": 0.6886197464741809,
+   "random-basis agreement": 0.18173296352679916,
+   "volumes": 3999
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S09_ET",
+   "r": 0.8293683935688827,
+   "agreement": 0.9020088463171275,
+   "ceiling": 0.9738994711219569,
+   "decoded sd": 0.9013155897069757,
+   "canonical agreement": 0.6511478900361924,
+   "random-basis agreement": 0.2171964976968776,
+   "volumes": 3965
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S10_ET",
+   "r": 0.7636018661173294,
+   "agreement": 0.7542131270558088,
+   "ceiling": 0.9273012880910181,
+   "decoded sd": 0.7143368924047473,
+   "canonical agreement": 0.42186518340679957,
+   "random-basis agreement": 0.20051525394458905,
+   "volumes": 4111
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S11_ET",
+   "r": 0.8497257248579917,
+   "agreement": 0.8933760612956688,
+   "ceiling": 0.9714349233438291,
+   "decoded sd": 0.9694473027157827,
+   "canonical agreement": 0.6108582088640406,
+   "random-basis agreement": 0.22648812270624924,
+   "volumes": 3865
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S13_ET",
+   "r": 0.7510900659472561,
+   "agreement": 0.8912803234497395,
+   "ceiling": 0.9708322733029039,
+   "decoded sd": 0.9488961761087102,
+   "canonical agreement": 0.6662420033307674,
+   "random-basis agreement": 0.2618111271148001,
+   "volumes": 3896
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S14_ET",
+   "r": 0.7105059098904213,
+   "agreement": 0.7423582794602113,
+   "ceiling": 0.923109125802569,
+   "decoded sd": 0.5412644770367071,
+   "canonical agreement": 0.5516389209221044,
+   "random-basis agreement": -0.08143868454306682,
+   "volumes": 4045
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S15_ET",
+   "r": 0.8694890743643086,
+   "agreement": 0.8815626847500729,
+   "ceiling": 0.9680153665847496,
+   "decoded sd": 0.8114279678611811,
+   "canonical agreement": 0.648673493716557,
+   "random-basis agreement": 0.23467957352498986,
+   "volumes": 3848
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S17_ET",
+   "r": 0.8117187857177667,
+   "agreement": 0.7729742895285319,
+   "ceiling": 0.9337837314743341,
+   "decoded sd": 0.6721719309953598,
+   "canonical agreement": 0.6443461345171465,
+   "random-basis agreement": 0.1948512077236845,
+   "volumes": 3908
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S20_ET",
+   "r": 0.7548346006688743,
+   "agreement": 0.7356376977746348,
+   "ceiling": 0.920698528265534,
+   "decoded sd": 0.6587082145633585,
+   "canonical agreement": 0.6130850497036682,
+   "random-basis agreement": 0.3044625773530595,
+   "volumes": 4218
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S22_ET",
+   "r": 0.8354794944179023,
+   "agreement": 0.8351409738487441,
+   "ceiling": 0.9540259275257424,
+   "decoded sd": 0.8106534753059088,
+   "canonical agreement": 0.717295839037914,
+   "random-basis agreement": 0.14735182815781586,
+   "volumes": 3904
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S25_ET",
+   "r": 0.7089851456330684,
+   "agreement": 0.6021538329327873,
+   "ceiling": 0.8669950518249392,
+   "decoded sd": 0.5296406478329178,
+   "canonical agreement": 0.5349530514741365,
+   "random-basis agreement": 0.1541550633265908,
+   "volumes": 4022
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S26_ET",
+   "r": 0.8255362434417604,
+   "agreement": 0.9174010704466172,
+   "ceiling": 0.9782236005235354,
+   "decoded sd": 0.9027182896043633,
+   "canonical agreement": 0.6683455713905239,
+   "random-basis agreement": 0.13834996681746395,
+   "volumes": 3743
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S27_ET",
+   "r": 0.7534063031326483,
+   "agreement": 0.8546680661953442,
+   "ceiling": 0.9600207926310187,
+   "decoded sd": 0.6967482837032015,
+   "canonical agreement": 0.6371123005813379,
+   "random-basis agreement": 0.1546225288442364,
+   "volumes": 3906
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S28_ET",
+   "r": 0.7718806994195483,
+   "agreement": 0.9047764494148713,
+   "ceiling": 0.9746835474546215,
+   "decoded sd": 0.8180790525232815,
+   "canonical agreement": 0.680297225368961,
+   "random-basis agreement": 0.22088548925383203,
+   "volumes": 4009
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S29_ET",
+   "r": 0.77966584639289,
+   "agreement": 0.889502423167374,
+   "ceiling": 0.9703196781392974,
+   "decoded sd": 0.8770095586162787,
+   "canonical agreement": 0.5311191956534691,
+   "random-basis agreement": -0.013562478018500657,
+   "volumes": 3982
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S31_ET",
+   "r": 0.5237537767201862,
+   "agreement": 0.6439209116132476,
+   "ceiling": 0.8850968649440454,
+   "decoded sd": 0.44081977144072343,
+   "canonical agreement": 0.5817329670516734,
+   "random-basis agreement": 0.0830104712923078,
+   "volumes": 3955
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S33_ET",
+   "r": 0.719308975428349,
+   "agreement": 0.7647092278148933,
+   "ceiling": 0.9309504901940826,
+   "decoded sd": 0.6801681992163072,
+   "canonical agreement": 0.6546318905197948,
+   "random-basis agreement": 0.15589052891057043,
+   "volumes": 3970
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S34_ET",
+   "r": 0.8019432052068893,
+   "agreement": 0.7775283925669552,
+   "ceiling": 0.9353299758802456,
+   "decoded sd": 0.7005420245584555,
+   "canonical agreement": 0.3973848459611643,
+   "random-basis agreement": 0.23438882053888271,
+   "volumes": 3797
+  },
+  {
+   "dataset": "dsL03_pursuit",
+   "subject": "S36_ET",
+   "r": 0.7237888311384084,
+   "agreement": 0.7518964546499851,
+   "ceiling": 0.9264880017801286,
+   "decoded sd": 0.5239849426898397,
+   "canonical agreement": 0.71003553218963,
+   "random-basis agreement": 0.0572876005436933,
+   "volumes": 4001
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "04_3I9G",
+   "r": 0.8911026179861754,
+   "agreement": 0.8083407773283887,
+   "ceiling": 0.9455230136684182,
+   "decoded sd": 0.7828241841100052,
+   "canonical agreement": 0.5898282094114398,
+   "random-basis agreement": 0.31804214923232516,
+   "volumes": 3606
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "05_O7K1",
+   "r": 0.9364080363801959,
+   "agreement": 0.9204987610360903,
+   "ceiling": 0.9790831722784727,
+   "decoded sd": 0.9924405523886266,
+   "canonical agreement": 0.5485742642911047,
+   "random-basis agreement": 0.5665521538513849,
+   "volumes": 3515
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "06_E75C",
+   "r": 0.8321119934869614,
+   "agreement": 0.7426355408088308,
+   "ceiling": 0.9232080423588818,
+   "decoded sd": 0.6530141191224915,
+   "canonical agreement": 0.3925232446981812,
+   "random-basis agreement": 0.2652314362952983,
+   "volumes": 3548
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "07_PAMK",
+   "r": 0.8794921774978461,
+   "agreement": 0.7887114986931818,
+   "ceiling": 0.9390829047799498,
+   "decoded sd": 0.6357649053141816,
+   "canonical agreement": 0.5436167540327096,
+   "random-basis agreement": 0.12409437892573247,
+   "volumes": 3663
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "08_FQJW",
+   "r": 0.8622238945677225,
+   "agreement": 0.7709961162496568,
+   "ceiling": 0.9331088073368887,
+   "decoded sd": 0.6395030906936247,
+   "canonical agreement": 0.5693488900993341,
+   "random-basis agreement": 0.15023784961430123,
+   "volumes": 3550
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "09_CESX",
+   "r": 0.8175337112813199,
+   "agreement": 0.4732196284766813,
+   "ceiling": 0.8015167907123497,
+   "decoded sd": 0.5416723007728753,
+   "canonical agreement": 0.32022780266199874,
+   "random-basis agreement": -0.09567585541742711,
+   "volumes": 3585
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "10_D81X",
+   "r": 0.5149330105240282,
+   "agreement": 0.4574758299283411,
+   "ceiling": 0.7923159413538295,
+   "decoded sd": 0.3413693089286602,
+   "canonical agreement": 0.47403804417332074,
+   "random-basis agreement": 0.2652932108405771,
+   "volumes": 3762
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "12_SET4",
+   "r": 0.5949205258999669,
+   "agreement": 0.5870661129075023,
+   "ceiling": 0.8601238589253026,
+   "decoded sd": 0.48662088306369644,
+   "canonical agreement": 0.21071872306251677,
+   "random-basis agreement": 0.28050451486778316,
+   "volumes": 3532
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "13_ZEJI",
+   "r": 0.6552823515153263,
+   "agreement": 0.49634315979829513,
+   "ceiling": 0.8144987404803316,
+   "decoded sd": 0.45233964566231216,
+   "canonical agreement": 0.42119675633998377,
+   "random-basis agreement": 0.024417490284024623,
+   "volumes": 3510
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "14_UX8M",
+   "r": 0.7061418444625263,
+   "agreement": 0.5229477416887816,
+   "ceiling": 0.8287082133015515,
+   "decoded sd": 0.46625414019154676,
+   "canonical agreement": 0.3026887804585209,
+   "random-basis agreement": 0.1010363094172102,
+   "volumes": 3548
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "16_6V9K",
+   "r": 0.8646831342955095,
+   "agreement": 0.8112989875345751,
+   "ceiling": 0.9464777145148813,
+   "decoded sd": 0.6394252241620356,
+   "canonical agreement": 0.46747628097667604,
+   "random-basis agreement": 0.29485594200714116,
+   "volumes": 3616
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "17_IV5V",
+   "r": 0.817783901004743,
+   "agreement": 0.5181895889281211,
+   "ceiling": 0.8262212012409957,
+   "decoded sd": 0.5050142622766093,
+   "canonical agreement": 0.36494751222130867,
+   "random-basis agreement": 0.23569290273129134,
+   "volumes": 3577
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "18_60VE",
+   "r": 0.8471868322771403,
+   "agreement": 0.730605220655955,
+   "ceiling": 0.9188769950358309,
+   "decoded sd": 0.6420843866834242,
+   "canonical agreement": 0.4912906761449738,
+   "random-basis agreement": -0.03741807157017572,
+   "volumes": 3632
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "19_1ZFJ",
+   "r": 0.7754909246094404,
+   "agreement": 0.6518949222542135,
+   "ceiling": 0.8884082601866921,
+   "decoded sd": 0.5369680224055826,
+   "canonical agreement": 0.1907203939786381,
+   "random-basis agreement": 0.09271417350828148,
+   "volumes": 3593
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "20_Q7YI",
+   "r": 0.9188602006535154,
+   "agreement": 0.8066839931464724,
+   "ceiling": 0.9449865323688428,
+   "decoded sd": 0.7006809737699653,
+   "canonical agreement": 0.609986078706668,
+   "random-basis agreement": 0.37813346742192555,
+   "volumes": 3557
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "21_STHZ",
+   "r": 0.8847714887459428,
+   "agreement": 0.9016863882361585,
+   "ceiling": 0.9738079274947681,
+   "decoded sd": 1.0694660876241149,
+   "canonical agreement": 0.46783183936427486,
+   "random-basis agreement": 0.3477803662082014,
+   "volumes": 3797
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "22_JNW1",
+   "r": 0.8957805740406322,
+   "agreement": 0.8058079760003094,
+   "ceiling": 0.9447023490834169,
+   "decoded sd": 0.8293270010746268,
+   "canonical agreement": 0.4605727007976663,
+   "random-basis agreement": 0.13629181245005453,
+   "volumes": 3582
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "23_1P6D",
+   "r": 0.4897854980080205,
+   "agreement": 0.38355003183203973,
+   "ceiling": 0.7446095038520909,
+   "decoded sd": 0.3494040984365485,
+   "canonical agreement": 0.4447620221732209,
+   "random-basis agreement": 0.2892207849946928,
+   "volumes": 3591
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "24_PDW2",
+   "r": 0.8764857039713831,
+   "agreement": 0.8370722637418448,
+   "ceiling": 0.9546262090938952,
+   "decoded sd": 0.7476186595528391,
+   "canonical agreement": 0.4457229408896237,
+   "random-basis agreement": 0.3161609751982036,
+   "volumes": 3603
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "25_0KCM",
+   "r": 0.854118916386102,
+   "agreement": 0.7093320517202167,
+   "ceiling": 0.9110171902093777,
+   "decoded sd": 0.5834968541375356,
+   "canonical agreement": 0.4233803839723968,
+   "random-basis agreement": 0.19334386245920687,
+   "volumes": 3570
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "26_L0M3",
+   "r": 0.854075380421183,
+   "agreement": 0.5487005594266745,
+   "ceiling": 0.8417807145490255,
+   "decoded sd": 0.454652074949508,
+   "canonical agreement": 0.3184238443004268,
+   "random-basis agreement": 0.016876478941538854,
+   "volumes": 3608
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "27_64E2",
+   "r": 0.6655297349181811,
+   "agreement": 0.5509176240909817,
+   "ceiling": 0.8428765380586423,
+   "decoded sd": 0.46914177171654003,
+   "canonical agreement": 0.6047640890597423,
+   "random-basis agreement": 0.16903576606081416,
+   "volumes": 3680
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "28_FBLM",
+   "r": 0.8848500288248564,
+   "agreement": 0.8051203112509799,
+   "ceiling": 0.9444790148051877,
+   "decoded sd": 0.7270889176868642,
+   "canonical agreement": 0.49512426564552314,
+   "random-basis agreement": 0.3754259466209,
+   "volumes": 2696
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "29_YYOW",
+   "r": -0.2660708831100742,
+   "agreement": -0.08234769702036293,
+   "ceiling": 0.0,
+   "decoded sd": 0.3195714686821163,
+   "canonical agreement": 0.06674580182027633,
+   "random-basis agreement": 0.2147346979504403,
+   "volumes": 3529
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "30_V776",
+   "r": 0.2420122460795777,
+   "agreement": 0.18542342673579879,
+   "ceiling": 0.5593202542785843,
+   "decoded sd": 0.2679457082139344,
+   "canonical agreement": 0.4793199261502805,
+   "random-basis agreement": -0.08084795038568107,
+   "volumes": 3628
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "31_T2OU",
+   "r": 0.9526491420965804,
+   "agreement": 0.9320412661750396,
+   "ceiling": 0.9822552739678841,
+   "decoded sd": 1.0370619845411715,
+   "canonical agreement": 0.6085768610245081,
+   "random-basis agreement": 0.45889801456247714,
+   "volumes": 3567
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "33_EK1D",
+   "r": 0.9263669705366114,
+   "agreement": 0.9027820620740177,
+   "ceiling": 0.9741188203345471,
+   "decoded sd": 0.8362493090761015,
+   "canonical agreement": 0.6113247033441176,
+   "random-basis agreement": 0.21861692869830984,
+   "volumes": 3546
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "35_L7PT",
+   "r": 0.9225496625787997,
+   "agreement": 0.8120195479220973,
+   "ceiling": 0.9467096428233298,
+   "decoded sd": 0.8259831319032673,
+   "canonical agreement": 0.4622542850789896,
+   "random-basis agreement": 0.1927270720043144,
+   "volumes": 3576
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "36_8NY1",
+   "r": 0.8857432808076144,
+   "agreement": 0.7972647196165104,
+   "ceiling": 0.941911818877946,
+   "decoded sd": 0.6943742332226461,
+   "canonical agreement": 0.4857542715911309,
+   "random-basis agreement": 0.14691302022105393,
+   "volumes": 3621
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "37_SH9J",
+   "r": 0.7515553699702966,
+   "agreement": 0.634876598023005,
+   "ceiling": 0.8812866040028244,
+   "decoded sd": 0.4449367332410912,
+   "canonical agreement": 0.5668674914630281,
+   "random-basis agreement": 0.14188896992445693,
+   "volumes": 3592
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "39_4EES",
+   "r": 0.7789089413466168,
+   "agreement": 0.6164102473618186,
+   "ceiling": 0.8733214462061855,
+   "decoded sd": 0.5614406599951569,
+   "canonical agreement": 0.4902841488411649,
+   "random-basis agreement": -0.0341881054567265,
+   "volumes": 3562
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "40_OQ93",
+   "r": 0.8084952913364081,
+   "agreement": 0.5805056483132552,
+   "ceiling": 0.8570777021856331,
+   "decoded sd": 0.4544871492177438,
+   "canonical agreement": 0.37444692370093924,
+   "random-basis agreement": 0.25765246166065375,
+   "volumes": 3596
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "41_MIQT",
+   "r": 0.7190447302153294,
+   "agreement": 0.5372101693876733,
+   "ceiling": 0.8360273514355656,
+   "decoded sd": 0.5550348658523511,
+   "canonical agreement": 0.41574271330858836,
+   "random-basis agreement": 0.08518877387108394,
+   "volumes": 3622
+  },
+  {
+   "dataset": "dsL04_pursuit",
+   "subject": "42_OVLN",
+   "r": 0.956513646432272,
+   "agreement": 0.933617819424406,
+   "ceiling": 0.9826848126585617,
+   "decoded sd": 1.0942331869791033,
+   "canonical agreement": 0.5933839583025109,
+   "random-basis agreement": 0.1885985057498918,
+   "volumes": 3561
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S21",
+   "r": 0.8954619912092067,
+   "agreement": 0.8586470831646651,
+   "ceiling": 0.9612223937327362,
+   "decoded sd": 0.8125192454716825,
+   "canonical agreement": 0.5064042576509025,
+   "random-basis agreement": 0.5064373462678783,
+   "volumes": 1512
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S22",
+   "r": 0.8603894179129958,
+   "agreement": 0.7218863744910516,
+   "ceiling": 0.9156872675360076,
+   "decoded sd": 0.727540075759713,
+   "canonical agreement": 0.5425597139643255,
+   "random-basis agreement": 0.19273595857360148,
+   "volumes": 1512
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S23",
+   "r": 0.8212665633730759,
+   "agreement": 0.8258429260222819,
+   "ceiling": 0.9511127810286255,
+   "decoded sd": 0.7242941027484846,
+   "canonical agreement": 0.5186466039011791,
+   "random-basis agreement": 0.24958463005858086,
+   "volumes": 1890
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S24",
+   "r": 0.5516978273984363,
+   "agreement": 0.7027305979274561,
+   "ceiling": 0.9085241155299068,
+   "decoded sd": 0.525294985071168,
+   "canonical agreement": 0.572077434234493,
+   "random-basis agreement": 0.0981999509680111,
+   "volumes": 1890
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S25",
+   "r": 0.8523223753536144,
+   "agreement": 0.8739300027915904,
+   "ceiling": 0.9657765146464549,
+   "decoded sd": 0.7912347940561612,
+   "canonical agreement": 0.6738716912023252,
+   "random-basis agreement": 0.018462251453570815,
+   "volumes": 1890
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S26",
+   "r": 0.8930139468061852,
+   "agreement": 0.8000290240116618,
+   "ceiling": 0.9428185428048115,
+   "decoded sd": 0.6794756849305114,
+   "canonical agreement": 0.4562738025300907,
+   "random-basis agreement": 0.11673945367414659,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S27",
+   "r": 0.6235772842150712,
+   "agreement": 0.16986250871113506,
+   "ceiling": 0.5388853203513416,
+   "decoded sd": 0.40821473961776134,
+   "canonical agreement": 0.42107847879134813,
+   "random-basis agreement": -0.21286522626346882,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S28",
+   "r": 0.9032541248032018,
+   "agreement": 0.8779027664456766,
+   "ceiling": 0.9669447410975254,
+   "decoded sd": 0.7971120116084529,
+   "canonical agreement": 0.5250732964629411,
+   "random-basis agreement": 0.10076315565523053,
+   "volumes": 1890
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S29",
+   "r": 0.8026888300933173,
+   "agreement": 0.5539442680090695,
+   "ceiling": 0.8443651786282771,
+   "decoded sd": 0.5273066185811498,
+   "canonical agreement": 0.4876648864401872,
+   "random-basis agreement": 0.049762282182769284,
+   "volumes": 2278
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S31",
+   "r": 0.7762542830238058,
+   "agreement": 0.7221862377405707,
+   "ceiling": 0.9157976919945295,
+   "decoded sd": 0.4989146005264451,
+   "canonical agreement": 0.5077238650020672,
+   "random-basis agreement": 0.14223032430065963,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S33",
+   "r": 0.8750419031076864,
+   "agreement": 0.7674467114847885,
+   "ceiling": 0.9318927826836367,
+   "decoded sd": 0.5804783223985646,
+   "canonical agreement": 0.5148048655079314,
+   "random-basis agreement": 0.003452848939979856,
+   "volumes": 1512
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S36",
+   "r": 0.8608176554318363,
+   "agreement": 0.7477547598060282,
+   "ceiling": 0.9250268613330445,
+   "decoded sd": 0.6443372314340163,
+   "canonical agreement": 0.43909950923539387,
+   "random-basis agreement": 0.13231971054011737,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S37",
+   "r": 0.6188399929274369,
+   "agreement": 0.503842298317445,
+   "ceiling": 0.8185800612677009,
+   "decoded sd": 0.3979054285574658,
+   "canonical agreement": 0.4553310891468271,
+   "random-basis agreement": 0.011671548547873833,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S38",
+   "r": 0.640670409491318,
+   "agreement": 0.4876230537426197,
+   "ceiling": 0.8096748747738018,
+   "decoded sd": 0.4036974783879402,
+   "canonical agreement": 0.3747553030121821,
+   "random-basis agreement": 0.05600747993062451,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S41",
+   "r": 0.7611291691284263,
+   "agreement": 0.6921142588154774,
+   "ceiling": 0.9044593517787279,
+   "decoded sd": 0.620348357215635,
+   "canonical agreement": 0.5786349996079114,
+   "random-basis agreement": 0.14037343084319892,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S42",
+   "r": 0.7141080022145043,
+   "agreement": 0.5764631886782188,
+   "ceiling": 0.855182628915066,
+   "decoded sd": 0.4448674346635383,
+   "canonical agreement": 0.46694585667041827,
+   "random-basis agreement": 0.1196308889311811,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S43",
+   "r": 0.8036542915072955,
+   "agreement": 0.7601877632281258,
+   "ceiling": 0.9293855938884843,
+   "decoded sd": 0.6284699495652842,
+   "canonical agreement": 0.46437322980706247,
+   "random-basis agreement": 0.09576478188452685,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S44",
+   "r": 0.734680551849817,
+   "agreement": 0.602742649893391,
+   "ceiling": 0.8672594932314724,
+   "decoded sd": 0.5055509835891343,
+   "canonical agreement": 0.2897700029415602,
+   "random-basis agreement": -0.07310701490046614,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S47",
+   "r": 0.24671713875821785,
+   "agreement": 0.41350257198621326,
+   "ceiling": 0.7649020130791696,
+   "decoded sd": 0.37423033666956085,
+   "canonical agreement": 0.5120127150513649,
+   "random-basis agreement": -0.03348767397315407,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S48",
+   "r": 0.7422812699469521,
+   "agreement": 0.6817659734190524,
+   "ceiling": 0.9004298383909151,
+   "decoded sd": 0.4682064826491218,
+   "canonical agreement": 0.41383482837131214,
+   "random-basis agreement": 0.07194403227717436,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S49",
+   "r": 0.8089920411501721,
+   "agreement": 0.8122706923285583,
+   "ceiling": 0.9467904225232351,
+   "decoded sd": 0.6929186827555109,
+   "canonical agreement": 0.4172430748281222,
+   "random-basis agreement": 0.3113252606626657,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S51",
+   "r": 0.768836378993216,
+   "agreement": 0.6196441992856918,
+   "ceiling": 0.8747347546341026,
+   "decoded sd": 0.4409621351043672,
+   "canonical agreement": 0.5652413039258952,
+   "random-basis agreement": 0.055645205332218964,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S52",
+   "r": 0.8569889223622804,
+   "agreement": 0.8179409339880166,
+   "ceiling": 0.9486064757065008,
+   "decoded sd": 0.6751330858832564,
+   "canonical agreement": 0.5028042255779683,
+   "random-basis agreement": 0.2993536797201032,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S54",
+   "r": 0.8631893316927381,
+   "agreement": 0.8719733221360357,
+   "ceiling": 0.9651987909152118,
+   "decoded sd": 0.7931633071439954,
+   "canonical agreement": 0.4840033002517141,
+   "random-basis agreement": -0.010342031775896876,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S55",
+   "r": 0.15038513941972695,
+   "agreement": 0.20930357762538382,
+   "ceiling": 0.5883498605862647,
+   "decoded sd": 0.3822040268463221,
+   "canonical agreement": 0.35962594165804185,
+   "random-basis agreement": -0.014518440778779042,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S59",
+   "r": 0.8280942623821033,
+   "agreement": 0.8762189310860866,
+   "ceiling": 0.9664503707779324,
+   "decoded sd": 0.7902663303398132,
+   "canonical agreement": 0.6168047231864566,
+   "random-basis agreement": 0.12428183942247123,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL05_free_viewing",
+   "subject": "S62",
+   "r": 0.7616948485312929,
+   "agreement": 0.5511837224679386,
+   "ceiling": 0.8430077557784449,
+   "decoded sd": 0.45413586142342527,
+   "canonical agreement": 0.44332781800101984,
+   "random-basis agreement": -0.022760538066025165,
+   "volumes": 2268
+  },
+  {
+   "dataset": "dsL06_sequences",
+   "subject": "S4_0004_TR1250_2MM",
+   "r": 0.740995902888361,
+   "agreement": 0.7282132570615769,
+   "ceiling": 0.9180062165821825,
+   "decoded sd": 0.5084920620646128,
+   "canonical agreement": 0.5752145510065318,
+   "random-basis agreement": 0.09899582511335983,
+   "volumes": 287
+  },
+  {
+   "dataset": "dsL06_sequences",
+   "subject": "S4_0005_TR1800_2MM",
+   "r": 0.564368543677793,
+   "agreement": 0.7118043616127703,
+   "ceiling": 0.9119441798307665,
+   "decoded sd": 0.5316251672034384,
+   "canonical agreement": 0.5574800502334613,
+   "random-basis agreement": 0.22659310508136304,
+   "volumes": 200
+  },
+  {
+   "dataset": "dsL06_sequences",
+   "subject": "S4_0006_TR2500_2MM",
+   "r": 0.695068609258011,
+   "agreement": 0.623608086578546,
+   "ceiling": 0.8764562939241195,
+   "decoded sd": 0.519476153231721,
+   "canonical agreement": 0.5764961311901817,
+   "random-basis agreement": 0.03367815778816421,
+   "volumes": 144
+  },
+  {
+   "dataset": "dsL06_sequences",
+   "subject": "S4_0007_TR1250_2_5MM",
+   "r": 0.73769107112238,
+   "agreement": 0.6392150742602194,
+   "ceiling": 0.8831216511259575,
+   "decoded sd": 0.4894238116414612,
+   "canonical agreement": 0.5021408403259371,
+   "random-basis agreement": 0.10130742192896226,
+   "volumes": 287
+  },
+  {
+   "dataset": "dsL06_sequences",
+   "subject": "S4_0008_TR1800_2_5MM",
+   "r": 0.638018272436072,
+   "agreement": 0.6727381057437116,
+   "ceiling": 0.8968587232061416,
+   "decoded sd": 0.4638536503868977,
+   "canonical agreement": 0.49198459082912815,
+   "random-basis agreement": -0.04474080635515745,
+   "volumes": 200
+  },
+  {
+   "dataset": "dsL06_sequences",
+   "subject": "S4_0009_TR2500_2_5MM",
+   "r": 0.44860750071076927,
+   "agreement": 0.6128519102539532,
+   "ceiling": 0.8717571607667056,
+   "decoded sd": 0.4427826209168919,
+   "canonical agreement": 0.48276093044952406,
+   "random-basis agreement": 0.14128348580014283,
+   "volumes": 144
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-01",
+   "r": 0.8048851037977225,
+   "agreement": 0.821465576494816,
+   "ceiling": 0.9497279042872611,
+   "decoded sd": 0.80395729891543,
+   "canonical agreement": 0.6446405966491174,
+   "random-basis agreement": 0.2915515369438146,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-02",
+   "r": 0.6182212213622555,
+   "agreement": 0.6105628649437154,
+   "ceiling": 0.8707457240734896,
+   "decoded sd": 0.6044846593844284,
+   "canonical agreement": 0.5081712619872929,
+   "random-basis agreement": -0.21405036971190902,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-03",
+   "r": 0.7430679923468977,
+   "agreement": 0.8730322461392873,
+   "ceiling": 0.9655116384494995,
+   "decoded sd": 0.754966892434568,
+   "canonical agreement": 0.5012604943461432,
+   "random-basis agreement": 0.2848768423842678,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-04",
+   "r": 0.778026177469936,
+   "agreement": 0.9285612727996551,
+   "ceiling": 0.9813039803970396,
+   "decoded sd": 0.906115274354819,
+   "canonical agreement": 0.6691530011474385,
+   "random-basis agreement": 0.0507428686123368,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-06",
+   "r": 0.7968281004341515,
+   "agreement": 0.8128089063002796,
+   "ceiling": 0.9469634385516545,
+   "decoded sd": 0.671065746462907,
+   "canonical agreement": 0.6604213777047588,
+   "random-basis agreement": 0.05718234820613028,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-07",
+   "r": 0.7158827742658604,
+   "agreement": 0.8670540778915111,
+   "ceiling": 0.9637394609371672,
+   "decoded sd": 0.782848578845692,
+   "canonical agreement": 0.6645636038672541,
+   "random-basis agreement": 0.3469032737617939,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-08",
+   "r": 0.5751127361313058,
+   "agreement": 0.6714474081053416,
+   "ceiling": 0.8963438450201537,
+   "decoded sd": 0.5276434043489356,
+   "canonical agreement": 0.48203404879268097,
+   "random-basis agreement": 0.12051787442476461,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-09",
+   "r": 0.7715628996882022,
+   "agreement": 0.9332723081399796,
+   "ceiling": 0.9825907526297868,
+   "decoded sd": 0.7227013635900839,
+   "canonical agreement": 0.696274279686089,
+   "random-basis agreement": 0.2876842272846736,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-10",
+   "r": 0.7216076323720789,
+   "agreement": 0.9071601265176258,
+   "ceiling": 0.9753565283142714,
+   "decoded sd": 0.704145152376277,
+   "canonical agreement": 0.6377742164358596,
+   "random-basis agreement": -0.05303912201936523,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-11",
+   "r": 0.7348156378640266,
+   "agreement": 0.8277416937160136,
+   "ceiling": 0.9517108139184317,
+   "decoded sd": 0.5908722866362788,
+   "canonical agreement": 0.7575763506094144,
+   "random-basis agreement": -0.13656688770790842,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-13",
+   "r": 0.4989211640584035,
+   "agreement": 0.48711092906406783,
+   "ceiling": 0.8093889146510475,
+   "decoded sd": 0.43286439025738743,
+   "canonical agreement": 0.6212640164155432,
+   "random-basis agreement": -0.4044059644407022,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-14",
+   "r": 0.6907560537952717,
+   "agreement": 0.9071393383006785,
+   "ceiling": 0.9753506684768442,
+   "decoded sd": 0.853579793013192,
+   "canonical agreement": 0.649959770498675,
+   "random-basis agreement": 0.36510576390574623,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-15",
+   "r": 0.7801771457696224,
+   "agreement": 0.9066824574821658,
+   "ceiling": 0.9752218405474486,
+   "decoded sd": 0.7123410253967244,
+   "canonical agreement": 0.6800609644037607,
+   "random-basis agreement": -0.23026941162676676,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-16",
+   "r": 0.792734627906786,
+   "agreement": 0.8272637918823706,
+   "ceiling": 0.9515604471261594,
+   "decoded sd": 0.727736123717508,
+   "canonical agreement": 0.48719779228673854,
+   "random-basis agreement": 0.1932717622580088,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL07_deepmreye_calib",
+   "subject": "sub-17",
+   "r": 0.7645930089444618,
+   "agreement": 0.6153704727405194,
+   "ceiling": 0.8728653517713963,
+   "decoded sd": 0.5587155401208161,
+   "canonical agreement": 0.49845238880710513,
+   "random-basis agreement": 0.21142870286189097,
+   "volumes": 154
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-01",
+   "r": 0.2200804747081121,
+   "agreement": 0.4185151983170582,
+   "ceiling": 0.7681634128845393,
+   "decoded sd": 0.43593091936818096,
+   "canonical agreement": 0.3227183829597412,
+   "random-basis agreement": -0.33268150218812576,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-02",
+   "r": 0.25464402442462564,
+   "agreement": -0.03760201241441814,
+   "ceiling": 0.0,
+   "decoded sd": 0.3398883407920714,
+   "canonical agreement": 0.13951235729419276,
+   "random-basis agreement": -0.06963475542276465,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-03",
+   "r": 0.5543774189988124,
+   "agreement": 0.5047359953175767,
+   "ceiling": 0.8190623849688735,
+   "decoded sd": 0.48123311417290304,
+   "canonical agreement": 0.44973003321843946,
+   "random-basis agreement": 0.11282497073135674,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-04",
+   "r": 0.349518520071716,
+   "agreement": 0.5128490624250052,
+   "ceiling": 0.8234021194695849,
+   "decoded sd": 0.362914101504389,
+   "canonical agreement": 0.38157695669377667,
+   "random-basis agreement": 0.0829348865841524,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-06",
+   "r": 0.554582018389857,
+   "agreement": 0.7395456098469042,
+   "ceiling": 0.9221032854233165,
+   "decoded sd": 0.6921967320128778,
+   "canonical agreement": 0.4203450210288372,
+   "random-basis agreement": 0.08474652177431971,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-09",
+   "r": -0.07862291516283783,
+   "agreement": -0.09326429285677582,
+   "ceiling": 0.0,
+   "decoded sd": 0.2930718597002989,
+   "canonical agreement": 0.17342441816374798,
+   "random-basis agreement": -0.17879376434258157,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-10",
+   "r": 0.3961161432872041,
+   "agreement": 0.47328136771558266,
+   "ceiling": 0.8015522790649308,
+   "decoded sd": 0.4237754712606706,
+   "canonical agreement": 0.35361079085040675,
+   "random-basis agreement": 0.3176775361587736,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-14",
+   "r": 0.3113474774427743,
+   "agreement": 0.289950333974071,
+   "ceiling": 0.6704869198180047,
+   "decoded sd": 0.4779411935718126,
+   "canonical agreement": 0.4297880058090463,
+   "random-basis agreement": 0.23381270217939798,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-15",
+   "r": 0.39229567370912405,
+   "agreement": 0.5363123243255001,
+   "ceiling": 0.8355724824654198,
+   "decoded sd": 0.5583331093596295,
+   "canonical agreement": 0.3456534567715794,
+   "random-basis agreement": 0.0013175089369943105,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-16",
+   "r": 0.52382094272773,
+   "agreement": 0.360513144086104,
+   "ceiling": 0.7279879296808607,
+   "decoded sd": 0.3930403698338555,
+   "canonical agreement": 0.5013471629957476,
+   "random-basis agreement": -0.17902497348800714,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-17",
+   "r": 0.25844273560758513,
+   "agreement": 0.6308296082229354,
+   "ceiling": 0.8795625677925013,
+   "decoded sd": 0.48161762067458275,
+   "canonical agreement": 0.342055043431601,
+   "random-basis agreement": -0.134104603029256,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-18",
+   "r": -0.14660641628583648,
+   "agreement": -0.05996193132073409,
+   "ceiling": 0.0,
+   "decoded sd": 0.303694784791816,
+   "canonical agreement": 0.15123894907683133,
+   "random-basis agreement": -0.22962486553182987,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-19",
+   "r": -0.025674969654906656,
+   "agreement": 0.10411177263170311,
+   "ceiling": 0.4342685693856284,
+   "decoded sd": 0.29456003642012674,
+   "canonical agreement": 0.3035155411090266,
+   "random-basis agreement": -0.10794480116759009,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL08_studyforrest_movie",
+   "subject": "sub-20",
+   "r": 0.07518023449751325,
+   "agreement": 0.47463053770157226,
+   "ceiling": 0.8023266626914685,
+   "decoded sd": 0.44675347156884815,
+   "canonical agreement": 0.4465216530792375,
+   "random-basis agreement": 0.0721185819955843,
+   "volumes": 451
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-01",
+   "r": 0.6543836403247436,
+   "agreement": 0.8150346380538072,
+   "ceiling": 0.9476775055390104,
+   "decoded sd": 0.7035538932420975,
+   "canonical agreement": 0.47126450606652437,
+   "random-basis agreement": -0.061278251783016144,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-02",
+   "r": 0.6920981683295381,
+   "agreement": 0.7936387470654984,
+   "ceiling": 0.9407168879422461,
+   "decoded sd": 0.5932776031531319,
+   "canonical agreement": 0.4778462708003769,
+   "random-basis agreement": 0.05954670729363626,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-03",
+   "r": 0.7064588607575248,
+   "agreement": 0.8184639444445541,
+   "ceiling": 0.9487732394559577,
+   "decoded sd": 0.5471884761851795,
+   "canonical agreement": 0.43649683014920143,
+   "random-basis agreement": -0.050213927475467254,
+   "volumes": 1323
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-04",
+   "r": 0.642918587809449,
+   "agreement": 0.8225345555269412,
+   "ceiling": 0.9500669012031301,
+   "decoded sd": 0.6429688797470752,
+   "canonical agreement": 0.4534606650274598,
+   "random-basis agreement": -0.08563444564368901,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-05",
+   "r": 0.6743528311587492,
+   "agreement": 0.89068740953909,
+   "ceiling": 0.9706614645960383,
+   "decoded sd": 0.742373647768811,
+   "canonical agreement": 0.5231321949295991,
+   "random-basis agreement": 0.10781172714972914,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-06",
+   "r": 0.6657757829152808,
+   "agreement": 0.7459947143685177,
+   "ceiling": 0.9244031371836241,
+   "decoded sd": 0.565865723593374,
+   "canonical agreement": 0.42893773260761037,
+   "random-basis agreement": 0.13359291816504207,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-07",
+   "r": 0.6469941785723758,
+   "agreement": 0.8069275333322827,
+   "ceiling": 0.9450654736085051,
+   "decoded sd": 0.6363299073273609,
+   "canonical agreement": 0.45215976065088315,
+   "random-basis agreement": -0.18048842463330822,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-08",
+   "r": 0.5695638837838275,
+   "agreement": 0.39086426355322096,
+   "ceiling": 0.7496967117996525,
+   "decoded sd": 0.455173859374252,
+   "canonical agreement": 0.378852102233719,
+   "random-basis agreement": 0.06386480438815088,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-09",
+   "r": 0.7635891040309002,
+   "agreement": 0.8290222884217653,
+   "ceiling": 0.9521132353228868,
+   "decoded sd": 0.6075841531988699,
+   "canonical agreement": 0.5708813021796775,
+   "random-basis agreement": 0.06381599590250178,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-10",
+   "r": 0.6622259271401361,
+   "agreement": 0.7562028376244812,
+   "ceiling": 0.9279975121191307,
+   "decoded sd": 0.5753210645530513,
+   "canonical agreement": 0.36065606917248644,
+   "random-basis agreement": 0.06375135657590073,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-11",
+   "r": 0.6577605356375895,
+   "agreement": 0.882259905223653,
+   "ceiling": 0.9682187164943787,
+   "decoded sd": 0.6981734933822523,
+   "canonical agreement": 0.5538155944765155,
+   "random-basis agreement": 0.07184433735877897,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-12",
+   "r": 0.6670022332720829,
+   "agreement": 0.817367152920034,
+   "ceiling": 0.9484233793924925,
+   "decoded sd": 0.6607992635537294,
+   "canonical agreement": 0.4679027040285818,
+   "random-basis agreement": -0.17469831283066398,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-13",
+   "r": 0.7156764008068457,
+   "agreement": 0.8303380568070033,
+   "ceiling": 0.9525259466807632,
+   "decoded sd": 0.6778392629646122,
+   "canonical agreement": 0.5187501184044971,
+   "random-basis agreement": 0.20286364545839575,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-14",
+   "r": 0.6201078922265252,
+   "agreement": 0.7803375014370177,
+   "ceiling": 0.9362785355785065,
+   "decoded sd": 0.5534693805496387,
+   "canonical agreement": 0.35090605455026314,
+   "random-basis agreement": 0.27343944061057684,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-16",
+   "r": 0.7099446535747491,
+   "agreement": 0.880411124314416,
+   "ceiling": 0.9676790808666468,
+   "decoded sd": 0.8135408660298356,
+   "canonical agreement": 0.5249019513565345,
+   "random-basis agreement": 0.2910461159314393,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-17",
+   "r": 0.7127585588095646,
+   "agreement": 0.8607179071810689,
+   "ceiling": 0.9618451257344183,
+   "decoded sd": 0.7304267902003408,
+   "canonical agreement": 0.48724018458411844,
+   "random-basis agreement": 0.14388493797377147,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-18",
+   "r": 0.6889961719582839,
+   "agreement": 0.8531604760245873,
+   "ceiling": 0.9595637814575192,
+   "decoded sd": 0.6489668352427338,
+   "canonical agreement": 0.6087435377572843,
+   "random-basis agreement": 0.10347350943041228,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-19",
+   "r": 0.6916731854191727,
+   "agreement": 0.8739496290386619,
+   "ceiling": 0.965782301573973,
+   "decoded sd": 0.6053785113246857,
+   "canonical agreement": 0.553420251049859,
+   "random-basis agreement": 0.007233287940027311,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-20",
+   "r": 0.5859440013688171,
+   "agreement": 0.6639465662184596,
+   "ceiling": 0.8933299088843214,
+   "decoded sd": 0.48147724897084815,
+   "canonical agreement": 0.6191047570085779,
+   "random-basis agreement": -0.1913066904473399,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-21",
+   "r": 0.766692893017924,
+   "agreement": 0.8301380955785906,
+   "ceiling": 0.9524632754681569,
+   "decoded sd": 0.788460989309848,
+   "canonical agreement": 0.4527707808498841,
+   "random-basis agreement": 0.2447650728166948,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-22",
+   "r": 0.6569909571642856,
+   "agreement": 0.8072063632649762,
+   "ceiling": 0.9451558194684029,
+   "decoded sd": 0.693523654930887,
+   "canonical agreement": 0.3341774684938484,
+   "random-basis agreement": 0.09194406481633603,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-23",
+   "r": 0.5547254625637978,
+   "agreement": 0.6354313590859365,
+   "ceiling": 0.8815220078225102,
+   "decoded sd": 0.39738840107082635,
+   "canonical agreement": 0.5119014975898721,
+   "random-basis agreement": 0.10925703678400847,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-25",
+   "r": 0.7168925728666136,
+   "agreement": 0.8094361280369329,
+   "ceiling": 0.9458769916677318,
+   "decoded sd": 0.6796876437747368,
+   "canonical agreement": 0.4170163156996953,
+   "random-basis agreement": 0.05948766632706444,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-26",
+   "r": 0.657743171444364,
+   "agreement": 0.825845300863941,
+   "ceiling": 0.9511135300170029,
+   "decoded sd": 0.6332582504949971,
+   "canonical agreement": 0.292590743970679,
+   "random-basis agreement": 0.0768078259271733,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-27",
+   "r": 0.6420671153401284,
+   "agreement": 0.8182513092138349,
+   "ceiling": 0.9487054550636781,
+   "decoded sd": 0.6394262457304981,
+   "canonical agreement": 0.557533468339984,
+   "random-basis agreement": 0.12017745540367843,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-30",
+   "r": 0.022631754251629402,
+   "agreement": 0.0006093333198323447,
+   "ceiling": 0.03489877530336888,
+   "decoded sd": 0.2689479079421697,
+   "canonical agreement": 0.40940607253765715,
+   "random-basis agreement": -0.16172706763749894,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-31",
+   "r": 0.6456048499763714,
+   "agreement": 0.8505272354744798,
+   "ceiling": 0.9587632297693837,
+   "decoded sd": 0.6919227496659297,
+   "canonical agreement": 0.5638146424511012,
+   "random-basis agreement": 0.13097270308587972,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-32",
+   "r": 0.6902113605631969,
+   "agreement": 0.8842034349869148,
+   "ceiling": 0.9687845432211296,
+   "decoded sd": 0.7572055421416961,
+   "canonical agreement": 0.5554428309029179,
+   "random-basis agreement": 0.10814223210876854,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-33",
+   "r": 0.7843035538880765,
+   "agreement": 0.8742794936747542,
+   "ceiling": 0.9658795409999548,
+   "decoded sd": 0.7392406249648507,
+   "canonical agreement": 0.45554040448603855,
+   "random-basis agreement": 0.09713424801282482,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-35",
+   "r": 0.6716076752342515,
+   "agreement": 0.7802704149830778,
+   "ceiling": 0.9362559283825956,
+   "decoded sd": 0.6351250767207973,
+   "canonical agreement": 0.6123573289947042,
+   "random-basis agreement": -0.026916654519455095,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-37",
+   "r": 0.7153030174621169,
+   "agreement": 0.7165514702387955,
+   "ceiling": 0.913713998367799,
+   "decoded sd": 0.723278370997785,
+   "canonical agreement": 0.32433381500940595,
+   "random-basis agreement": 0.18513373904502328,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-38",
+   "r": 0.6688269524544337,
+   "agreement": 0.7288525968038444,
+   "ceiling": 0.9182392808283527,
+   "decoded sd": 0.5147973685639363,
+   "canonical agreement": 0.509038406403402,
+   "random-basis agreement": -0.08524514913884525,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-39",
+   "r": 0.7198564258835225,
+   "agreement": 0.9107332977119891,
+   "ceiling": 0.9763613281470028,
+   "decoded sd": 0.7884204111625535,
+   "canonical agreement": 0.5049765845638996,
+   "random-basis agreement": 0.1088091619846013,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-40",
+   "r": 0.6455055302864763,
+   "agreement": 0.7227545646826496,
+   "ceiling": 0.9160068360804959,
+   "decoded sd": 0.6757566941384818,
+   "canonical agreement": 0.31961541856022113,
+   "random-basis agreement": 0.20001113644320018,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-42",
+   "r": 0.7560253323729391,
+   "agreement": 0.8232330101518631,
+   "ceiling": 0.9502881166781367,
+   "decoded sd": 0.7105402487020527,
+   "canonical agreement": 0.590236488153857,
+   "random-basis agreement": 0.17446374658324273,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-43",
+   "r": 0.7057987559749535,
+   "agreement": 0.8223970151045343,
+   "ceiling": 0.9500233131610609,
+   "decoded sd": 0.6650763380522008,
+   "canonical agreement": 0.48479726256052896,
+   "random-basis agreement": -0.09606503818145383,
+   "volumes": 1360
+  },
+  {
+   "dataset": "dsL11_backtothefuture",
+   "subject": "sub-44",
+   "r": 0.6859407184683226,
+   "agreement": 0.8238159865284354,
+   "ceiling": 0.9504725886175467,
+   "decoded sd": 0.649393643489502,
+   "canonical agreement": 0.6073382144951895,
+   "random-basis agreement": -0.022396112816296138,
+   "volumes": 1360
+  }
+ ],
+ "participant_summary": {
+  "agreement": {
+   "spearman": 0.657391304347826,
+   "auroc_worst20": 0.9365079365079365,
+   "spearman_per_dataset": {
+    "dsL01_guided_fixations": 0.5217396083316541,
+    "dsL02_pursuit": 0.8499999999999999,
+    "dsL03_pursuit": 0.657391304347826,
+    "dsL04_pursuit": 0.9174942704354468,
+    "dsL05_free_viewing": 0.8388278388278387,
+    "dsL06_sequences": 0.48571428571428577,
+    "dsL07_deepmreye_calib": 0.2714285714285714,
+    "dsL08_studyforrest_movie": 0.6747252747252748,
+    "dsL11_backtothefuture": 0.559506875296349
+   },
+   "auroc_per_dataset": {
+    "dsL01_guided_fixations": 0.7558391003460208,
+    "dsL02_pursuit": 0.9285714285714286,
+    "dsL03_pursuit": 0.9368421052631579,
+    "dsL04_pursuit": 0.9365079365079365,
+    "dsL05_free_viewing": 0.9444444444444445,
+    "dsL06_sequences": 0.625,
+    "dsL07_deepmreye_calib": 0.9722222222222222,
+    "dsL08_studyforrest_movie": 0.9696969696969697,
+    "dsL11_backtothefuture": 0.8706896551724137
+   },
+   "keep100": [
+    0.7712172400638289,
+    0.7207341713488967
+   ],
+   "keep90": [
+    0.7845455757405562,
+    0.7339671123044099
+   ],
+   "keep80": [
+    0.801620719310562,
+    0.7450296963112353
+   ],
+   "keep50": [
+    0.8250232231289041,
+    0.75579006018663
+   ]
+  },
+  "decoded sd": {
+   "spearman": 0.6615384615384616,
+   "auroc_worst20": 0.9263157894736843,
+   "spearman_per_dataset": {
+    "dsL01_guided_fixations": 0.5052570514347128,
+    "dsL02_pursuit": 0.8666666666666667,
+    "dsL03_pursuit": 0.6913043478260869,
+    "dsL04_pursuit": 0.9236058059587471,
+    "dsL05_free_viewing": 0.868131868131868,
+    "dsL06_sequences": 0.2571428571428572,
+    "dsL07_deepmreye_calib": 0.43214285714285705,
+    "dsL08_studyforrest_movie": 0.6615384615384616,
+    "dsL11_backtothefuture": 0.5727833096254149
+   },
+   "auroc_per_dataset": {
+    "dsL01_guided_fixations": 0.6974480968858132,
+    "dsL02_pursuit": 0.8571428571428572,
+    "dsL03_pursuit": 0.9263157894736843,
+    "dsL04_pursuit": 0.9523809523809523,
+    "dsL05_free_viewing": 0.9523809523809523,
+    "dsL06_sequences": 0.5,
+    "dsL07_deepmreye_calib": 0.9444444444444444,
+    "dsL08_studyforrest_movie": 1.0,
+    "dsL11_backtothefuture": 0.8448275862068966
+   },
+   "keep100": [
+    0.7712172400638289,
+    0.7207341713488967
+   ],
+   "keep90": [
+    0.7863943845310104,
+    0.7341725355033494
+   ],
+   "keep80": [
+    0.8037878028798645,
+    0.7452704833744911
+   ],
+   "keep50": [
+    0.8264820715317535,
+    0.758295554243278
+   ]
+  },
+  "canonical agreement": {
+   "spearman": 0.3241758241758242,
+   "auroc_worst20": 0.7157894736842105,
+   "spearman_per_dataset": {
+    "dsL01_guided_fixations": -0.0011467931925183653,
+    "dsL02_pursuit": 0.75,
+    "dsL03_pursuit": 0.2573913043478261,
+    "dsL04_pursuit": 0.5639419404125287,
+    "dsL05_free_viewing": 0.3241758241758242,
+    "dsL06_sequences": 0.6,
+    "dsL07_deepmreye_calib": 0.2642857142857143,
+    "dsL08_studyforrest_movie": 0.6923076923076923,
+    "dsL11_backtothefuture": 0.17875770507349453
+   },
+   "auroc_per_dataset": {
+    "dsL01_guided_fixations": 0.44528546712802763,
+    "dsL02_pursuit": 0.7857142857142857,
+    "dsL03_pursuit": 0.7157894736842105,
+    "dsL04_pursuit": 0.6296296296296297,
+    "dsL05_free_viewing": 0.6746031746031745,
+    "dsL06_sequences": 0.75,
+    "dsL07_deepmreye_calib": 0.8333333333333334,
+    "dsL08_studyforrest_movie": 0.9090909090909091,
+    "dsL11_backtothefuture": 0.6120689655172414
+   },
+   "keep100": [
+    0.7712172400638289,
+    0.7207341713488967
+   ],
+   "keep90": [
+    0.7738736128064096,
+    0.7298236564002555
+   ],
+   "keep80": [
+    0.7718806994195483,
+    0.7362651797572696
+   ],
+   "keep50": [
+    0.7747945385790691,
+    0.7540133689365148
+   ]
+  },
+  "random-basis agreement": {
+   "spearman": 0.43298343317395477,
+   "auroc_worst20": 0.8174603174603174,
+   "spearman_per_dataset": {
+    "dsL01_guided_fixations": 0.43298343317395477,
+    "dsL02_pursuit": 0.7,
+    "dsL03_pursuit": 0.5130434782608695,
+    "dsL04_pursuit": 0.39831932773109235,
+    "dsL05_free_viewing": 0.47557997557997556,
+    "dsL06_sequences": -0.4285714285714286,
+    "dsL07_deepmreye_calib": 0.1857142857142857,
+    "dsL08_studyforrest_movie": 0.5824175824175825,
+    "dsL11_backtothefuture": 0.2624466571834993
+   },
+   "auroc_per_dataset": {
+    "dsL01_guided_fixations": 0.733780276816609,
+    "dsL02_pursuit": 1.0,
+    "dsL03_pursuit": 0.831578947368421,
+    "dsL04_pursuit": 0.5291005291005291,
+    "dsL05_free_viewing": 0.8174603174603174,
+    "dsL06_sequences": 0.0,
+    "dsL07_deepmreye_calib": 0.8333333333333333,
+    "dsL08_studyforrest_movie": 0.8181818181818181,
+    "dsL11_backtothefuture": 0.5086206896551724
+   },
+   "keep100": [
+    0.7712172400638289,
+    0.7207341713488967
+   ],
+   "keep90": [
+    0.7807943584477455,
+    0.7331178022178009
+   ],
+   "keep80": [
+    0.7854699801357833,
+    0.7386067266250583
+   ],
+   "keep50": [
+    0.8094578562627706,
+    0.7396759524748419
+   ]
+  },
+  "volumes": {
+   "spearman": -0.1623115269210921,
+   "auroc_worst20": 0.4920634920634921,
+   "spearman_per_dataset": {
+    "dsL01_guided_fixations": NaN,
+    "dsL02_pursuit": -0.1863389981249825,
+    "dsL03_pursuit": -0.38956521739130434,
+    "dsL04_pursuit": -0.1382840557172017,
+    "dsL05_free_viewing": -0.4172036015231389,
+    "dsL06_sequences": 0.7171371656006363,
+    "dsL07_deepmreye_calib": NaN,
+    "dsL08_studyforrest_movie": NaN,
+    "dsL11_backtothefuture": -0.12487810821089253
+   },
+   "auroc_per_dataset": {
+    "dsL01_guided_fixations": 0.5,
+    "dsL02_pursuit": 0.2142857142857143,
+    "dsL03_pursuit": 0.2947368421052632,
+    "dsL04_pursuit": 0.4920634920634921,
+    "dsL05_free_viewing": 0.4484126984126985,
+    "dsL06_sequences": 0.75,
+    "dsL07_deepmreye_calib": 0.5,
+    "dsL08_studyforrest_movie": 0.5,
+    "dsL11_backtothefuture": 0.4827586206896552
+   },
+   "keep100": [
+    0.7712172400638289,
+    0.7207341713488967
+   ],
+   "keep90": [
+    0.7677412827684389,
+    0.7207643607815655
+   ],
+   "keep80": [
+    0.761637014862436,
+    0.7242916721478373
+   ],
+   "keep50": [
+    0.7517052195376892,
+    0.7165806801811805
+   ]
+  },
+  "oracle": {
+   "spearman": 1.0,
+   "auroc_worst20": 1.0,
+   "spearman_per_dataset": {
+    "dsL01_guided_fixations": 1.0,
+    "dsL02_pursuit": 1.0,
+    "dsL03_pursuit": 0.9999999999999999,
+    "dsL04_pursuit": 1.0,
+    "dsL05_free_viewing": 0.9999999999999999,
+    "dsL06_sequences": 1.0,
+    "dsL07_deepmreye_calib": 1.0,
+    "dsL08_studyforrest_movie": 1.0,
+    "dsL11_backtothefuture": 0.9999999999999999
+   },
+   "auroc_per_dataset": {
+    "dsL01_guided_fixations": 1.0,
+    "dsL02_pursuit": 1.0,
+    "dsL03_pursuit": 1.0,
+    "dsL04_pursuit": 1.0,
+    "dsL05_free_viewing": 1.0,
+    "dsL06_sequences": 1.0,
+    "dsL07_deepmreye_calib": 1.0,
+    "dsL08_studyforrest_movie": 1.0,
+    "dsL11_backtothefuture": 1.0
+   },
+   "keep100": [
+    0.7712172400638289,
+    0.7207341713488967
+   ],
+   "keep90": [
+    0.7863943845310104,
+    0.7341725355033494
+   ],
+   "keep80": [
+    0.8037878028798645,
+    0.746703575524071
+   ],
+   "keep50": [
+    0.8274523185053215,
+    0.7753941146982024
+   ]
+  },
+  "random": {
+   "keep90": [
+    0.769328091923041,
+    0.7203721475664026
+   ],
+   "keep80": [
+    0.7681088622255333,
+    0.720603588449062
+   ],
+   "keep50": [
+    0.7644551513433996,
+    0.7193774229157538
+   ]
+  },
+  "ceiling_by_dataset": {
+   "dsL01_guided_fixations": {
+    "ceiling": 0.9718032274743893,
+    "r": 0.7712172400638289
+   },
+   "dsL02_pursuit": {
+    "ceiling": 0.9437380888789111,
+    "r": 0.9201828777741736
+   },
+   "dsL03_pursuit": {
+    "ceiling": 0.9382147848041178,
+    "r": 0.7757732729062192
+   },
+   "dsL04_pursuit": {
+    "ceiling": 0.9149470926226042,
+    "r": 0.8506311063491616
+   },
+   "dsL05_free_viewing": {
+    "ceiling": 0.9156872675360076,
+    "r": 0.8026888300933173
+   },
+   "dsL06_sequences": {
+    "ceiling": 0.8899901871660496,
+    "r": 0.6665434408470414
+   },
+   "dsL07_deepmreye_calib": {
+    "ceiling": 0.9517108139184317,
+    "r": 0.7430679923468977
+   },
+   "dsL08_studyforrest_movie": {
+    "ceiling": 0.7848578459747351,
+    "r": 0.2848951065251797
+   },
+   "dsL11_backtothefuture": {
+    "ceiling": 0.9487732394559577,
+    "r": 0.6716076752342515
+   }
+  }
+ },
+ "per_volume": {
+  "columns": [
+   "spearman",
+   "sq_error_keep90",
+   "sq_error_keep80",
+   "sq_error_keep50"
+  ],
+  "by_dataset": {
+   "dsL01_guided_fixations": {
+    "disagreement": [
+     0.01129873752269121,
+     1.0017532015517652,
+     0.9999523190417808,
+     0.9833405704220182
+    ],
+    "eccentricity": [
+     -0.1531571077792562,
+     1.015985871705074,
+     1.0445273258917118,
+     1.1393394993350356
+    ],
+    "velocity": [
+     0.30364659780426795,
+     0.8121973101799738,
+     0.7091326239568241,
+     0.5948990276843076
+    ],
+    "sub-TR spread": [
+     0.2743841936560629,
+     0.83375570010358,
+     0.7570572148152821,
+     0.6268106767111343
+    ],
+    "feature step": [
+     0.14114353039441174,
+     0.9607690239612015,
+     0.9241571220160174,
+     0.8052967439774399
+    ],
+    "feature energy": [
+     -0.027315722971356104,
+     0.993042147421479,
+     0.9935371041008327,
+     1.0032665038094857
+    ],
+    "learned (ridge)": [
+     0.15973272000377992,
+     0.9249171384785043,
+     0.8747028428947381,
+     0.7482272612660181
+    ],
+    "learned (boosted trees)": [
+     0.14534416719631876,
+     0.9843865431086207,
+     0.9822073182722093,
+     0.8834182655621359
+    ],
+    "oracle": [
+     0.9999999999999998,
+     0.5775052744951445,
+     0.4208613839048787,
+     0.17054442954336946
+    ]
+   },
+   "dsL02_pursuit": {
+    "disagreement": [
+     0.027156948344726317,
+     0.9860473032552286,
+     0.9856385705916294,
+     0.9682827388684804
+    ],
+    "eccentricity": [
+     0.06454366774271986,
+     0.9629990369890937,
+     1.0037425897589842,
+     1.215974235756347
+    ],
+    "velocity": [
+     0.13762036286126905,
+     0.9388851261492042,
+     0.9353013239234661,
+     0.8625007548173929
+    ],
+    "sub-TR spread": [
+     0.10999832286388606,
+     0.9433402785084721,
+     0.9194076669061816,
+     0.8623890540667468
+    ],
+    "feature step": [
+     0.07721284132815026,
+     0.971169701000448,
+     0.9511177513182818,
+     0.928324722589857
+    ],
+    "feature energy": [
+     0.09149561356323252,
+     0.9691954931437489,
+     0.9704061372191822,
+     0.9371203466290745
+    ],
+    "learned (ridge)": [
+     0.1408180941691927,
+     0.9245950281500214,
+     0.9170886433276565,
+     0.8396921278507462
+    ],
+    "learned (boosted trees)": [
+     0.4376950864009152,
+     0.8855925532098932,
+     0.8318860575501917,
+     0.645447044308926
+    ],
+    "oracle": [
+     0.9999999999999999,
+     0.6671590056832436,
+     0.5189115465802743,
+     0.2514309879122579
+    ]
+   },
+   "dsL03_pursuit": {
+    "disagreement": [
+     0.02346312190123382,
+     0.9928125478173089,
+     0.990509393461306,
+     0.9805521198474882
+    ],
+    "eccentricity": [
+     0.2554619468891124,
+     0.9705479723983569,
+     0.941887379060534,
+     0.7841213396539032
+    ],
+    "velocity": [
+     0.1487606588141761,
+     0.9899152080345621,
+     0.9715794311192261,
+     0.8679879970905116
+    ],
+    "sub-TR spread": [
+     0.12709404197441293,
+     1.0002679111098802,
+     0.9930571276897899,
+     0.8866288060001757
+    ],
+    "feature step": [
+     0.09846860303544208,
+     0.9905085677265237,
+     0.9723110038172527,
+     0.9015646455049207
+    ],
+    "feature energy": [
+     0.15042357624495048,
+     0.9529276593351155,
+     0.9196335149106296,
+     0.8478037862992243
+    ],
+    "learned (ridge)": [
+     0.1600286876224739,
+     0.9739705711809766,
+     0.9525146924169792,
+     0.8300542086744964
+    ],
+    "learned (boosted trees)": [
+     0.048078402866589674,
+     0.9689129309132685,
+     0.9622184240060443,
+     0.9893051978023962
+    ],
+    "oracle": [
+     1.0,
+     0.6959707189360875,
+     0.5469720281928071,
+     0.264465297625158
+    ]
+   },
+   "dsL04_pursuit": {
+    "disagreement": [
+     0.0076737355573626275,
+     0.9941287257570792,
+     0.993580538381093,
+     0.9873687720406198
+    ],
+    "eccentricity": [
+     -0.13101091930307288,
+     0.969004083313177,
+     0.9949240593820137,
+     1.175003652986192
+    ],
+    "velocity": [
+     0.05640563646106379,
+     0.9853215995284588,
+     0.9781811866405452,
+     0.9381748886557093
+    ],
+    "sub-TR spread": [
+     0.027737720016718974,
+     1.003886470610815,
+     1.0048248260140153,
+     0.9689850482471609
+    ],
+    "feature step": [
+     0.06702756001181526,
+     0.9713571195267932,
+     0.9555775120987586,
+     0.9219706662737308
+    ],
+    "feature energy": [
+     0.016783840275303722,
+     0.9848536032210102,
+     0.9859970085208325,
+     0.9808227179409268
+    ],
+    "learned (ridge)": [
+     0.058837381636931405,
+     0.9712165563035862,
+     0.9571639359907778,
+     0.9361762508637983
+    ],
+    "learned (boosted trees)": [
+     0.17350524218437688,
+     0.9624379993097079,
+     0.9347489246753589,
+     0.8855802328763112
+    ],
+    "oracle": [
+     1.0,
+     0.7190374707892722,
+     0.5689167247499576,
+     0.28692865011767893
+    ]
+   },
+   "dsL05_free_viewing": {
+    "disagreement": [
+     0.031186638138337067,
+     0.9873643671100363,
+     0.9815374124220368,
+     0.9817161937946061
+    ],
+    "eccentricity": [
+     0.0307298927885466,
+     0.9757120388674324,
+     0.9753227981875054,
+     0.997624821690245
+    ],
+    "velocity": [
+     0.042165981476421734,
+     0.9827173922026878,
+     0.9639362900704879,
+     0.9263397741726357
+    ],
+    "sub-TR spread": [
+     0.020893853069517854,
+     0.9885332056722401,
+     0.9845835469159232,
+     0.9668490733812133
+    ],
+    "feature step": [
+     0.03876378689635103,
+     0.9737829766717286,
+     0.9743032775130656,
+     0.9478242286652689
+    ],
+    "feature energy": [
+     0.09240120728942548,
+     0.9545260032967754,
+     0.9392639286862708,
+     0.9078957052175469
+    ],
+    "learned (ridge)": [
+     0.10848587651435673,
+     0.9636674053779041,
+     0.950009167568214,
+     0.8814141353520334
+    ],
+    "learned (boosted trees)": [
+     0.15030646129284658,
+     0.9497585565737269,
+     0.9131602444243023,
+     0.8679520401298548
+    ],
+    "oracle": [
+     1.0,
+     0.6961499393205053,
+     0.5422811748273698,
+     0.2709620385311826
+    ]
+   },
+   "dsL06_sequences": {
+    "disagreement": [
+     0.015332108648869316,
+     1.0055355022353942,
+     1.0052263745495014,
+     0.9405854668013143
+    ],
+    "eccentricity": [
+     -0.020297501236586357,
+     1.0145735343725937,
+     1.0246644001306615,
+     0.9918309806251733
+    ],
+    "velocity": [
+     0.05803193680370417,
+     0.9875635576228619,
+     0.9862943329517064,
+     0.8833365456252231
+    ],
+    "sub-TR spread": [
+     0.07650679410191835,
+     1.024603434356146,
+     0.9718085369286809,
+     0.9591585067804251
+    ],
+    "feature step": [
+     -0.04149691802751334,
+     1.027423592982411,
+     1.0213133670764711,
+     1.0237368129281532
+    ],
+    "feature energy": [
+     0.14112519619094702,
+     0.967139379881814,
+     0.9534687954074283,
+     0.8491430554833306
+    ],
+    "learned (ridge)": [
+     0.10799413330768656,
+     0.9959864203439217,
+     1.0291430310159717,
+     0.8843373502976034
+    ],
+    "learned (boosted trees)": [
+     0.0549270448293234,
+     0.9825574509005403,
+     0.9485152396889959,
+     0.9665002623524617
+    ],
+    "oracle": [
+     1.0,
+     0.6852278330132444,
+     0.5364543344181945,
+     0.24500131229390287
+    ]
+   },
+   "dsL07_deepmreye_calib": {
+    "disagreement": [
+     0.05528387447850535,
+     0.9870448453913467,
+     0.9843155608324435,
+     0.9554947749548317
+    ],
+    "eccentricity": [
+     0.09523461672919284,
+     0.9881152299836068,
+     1.0025759278065718,
+     0.9996927634676948
+    ],
+    "velocity": [
+     0.13159234985860369,
+     0.9613641513189828,
+     0.9627467459935509,
+     0.8901507131082617
+    ],
+    "sub-TR spread": [
+     0.10869419538150188,
+     0.9718149790497159,
+     0.9315361041202426,
+     0.927837135075751
+    ],
+    "feature step": [
+     0.07793118092006876,
+     0.9461560192014009,
+     0.9450866388367214,
+     0.9037028159051456
+    ],
+    "feature energy": [
+     0.1691104883818211,
+     0.9690580137502965,
+     0.9415173953010268,
+     0.8492354530126318
+    ],
+    "learned (ridge)": [
+     0.18575573828964748,
+     0.9600241062143177,
+     0.9038306177625558,
+     0.8415113959516265
+    ],
+    "learned (boosted trees)": [
+     0.15036602594289136,
+     0.9783419186840966,
+     0.9532239445242362,
+     0.829258953626985
+    ],
+    "oracle": [
+     1.0,
+     0.7085029825376448,
+     0.5589039709273712,
+     0.2788941516946302
+    ]
+   },
+   "dsL08_studyforrest_movie": {
+    "disagreement": [
+     -0.025866843701384246,
+     0.9920919539429085,
+     0.9897664482209985,
+     0.9925581930369203
+    ],
+    "eccentricity": [
+     0.2336596045563044,
+     0.9474546632083057,
+     0.8692490163055413,
+     0.7792962757563271
+    ],
+    "velocity": [
+     0.04160930352290569,
+     0.9871716220549651,
+     0.9840802435604343,
+     0.9823267370229639
+    ],
+    "sub-TR spread": [
+     -0.009664771056360934,
+     1.0067618106082983,
+     1.0074522659240612,
+     1.019923544256366
+    ],
+    "feature step": [
+     -0.004832305821014996,
+     0.9977477531907438,
+     1.0094167078587106,
+     1.0196150085080609
+    ],
+    "feature energy": [
+     0.126502124826465,
+     0.9813843629562087,
+     0.9493574204291024,
+     0.8656556242955363
+    ],
+    "learned (ridge)": [
+     0.0728957939029662,
+     0.9772380785189755,
+     0.9824550756280283,
+     0.9254171663485058
+    ],
+    "learned (boosted trees)": [
+     0.046279363545445804,
+     0.9593649093984014,
+     0.957872663220697,
+     0.9765230979440179
+    ],
+    "oracle": [
+     1.0,
+     0.7339432944765194,
+     0.5677683212056053,
+     0.2862799574675633
+    ]
+   },
+   "dsL11_backtothefuture": {
+    "disagreement": [
+     0.02880973700414917,
+     0.9984923698809156,
+     0.9924739805852384,
+     0.9780800914261971
+    ],
+    "eccentricity": [
+     0.09996536882204522,
+     0.9736969829011549,
+     0.9602693510612215,
+     0.9214757494787172
+    ],
+    "velocity": [
+     0.041189552755913704,
+     0.9931100785950439,
+     0.9824689985784827,
+     0.9588182632886695
+    ],
+    "sub-TR spread": [
+     0.026996189270435483,
+     0.9951993068731612,
+     0.9898235082148711,
+     0.971528140936132
+    ],
+    "feature step": [
+     -0.001995315933070961,
+     0.9958808746043536,
+     0.9947595108560753,
+     1.0137410350670728
+    ],
+    "feature energy": [
+     0.11081848734479952,
+     0.9572176776511763,
+     0.9414712664999583,
+     0.8653670989313519
+    ],
+    "learned (ridge)": [
+     0.06945446371516717,
+     0.9795480359377847,
+     0.9664382000223927,
+     0.9167086867179806
+    ],
+    "learned (boosted trees)": [
+     0.05439790564307329,
+     0.9701745174010213,
+     0.938662586809684,
+     0.9355430156190673
+    ],
+    "oracle": [
+     1.0,
+     0.7017292852508077,
+     0.5469969479553651,
+     0.2668881610024935
+    ]
+   }
+  },
+  "median": {
+   "disagreement": [
+    0.02346312190123382,
+    0.9928125478173089,
+    0.990509393461306,
+    0.9805521198474882
+   ],
+   "eccentricity": [
+    0.06454366774271986,
+    0.9736969829011549,
+    0.9949240593820137,
+    0.997624821690245
+   ],
+   "velocity": [
+    0.05803193680370417,
+    0.9853215995284588,
+    0.9715794311192261,
+    0.8901507131082617
+   ],
+   "sub-TR spread": [
+    0.07650679410191835,
+    0.9951993068731612,
+    0.9845835469159232,
+    0.9591585067804251
+   ],
+   "feature step": [
+    0.06702756001181526,
+    0.9737829766717286,
+    0.9723110038172527,
+    0.928324722589857
+   ],
+   "feature energy": [
+    0.11081848734479952,
+    0.9690580137502965,
+    0.9493574204291024,
+    0.8656556242955363
+   ],
+   "learned (ridge)": [
+    0.10848587651435673,
+    0.9712165563035862,
+    0.9525146924169792,
+    0.8814141353520334
+   ],
+   "learned (boosted trees)": [
+    0.14534416719631876,
+    0.9689129309132685,
+    0.9485152396889959,
+    0.8855802328763112
+   ],
+   "oracle": [
+    1.0,
+    0.6961499393205053,
+    0.5469720281928071,
+    0.2668881610024935
+   ]
+  }
+ },
+ "pseudo_labels": [
+  {
+   "arm": "frozen decoder (teacher)",
+   "subtr": 0.7712172400638289,
+   "1tr": 0.834963593003113,
+   "subtr_mean": 0.7207341713488967,
+   "1tr_mean": 0.7767279020311066,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.7712172400638289,
+     "1tr": 0.7868058885869638
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9201828777741736,
+     "1tr": 0.9298429354874322
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.7757732729062192,
+     "1tr": 0.8098326762830466
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8506311063491616,
+     "1tr": 0.8633841973250318
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8026888300933173,
+     "1tr": 0.8385383755232958
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6665434408470414,
+     "1tr": 0.7308612471817393
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7430679923468977,
+     "1tr": 0.834963593003113
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.2848951065251797,
+     "1tr": 0.3509457196127729
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6716076752342515,
+     "1tr": 0.8453764852765653
+    }
+   }
+  },
+  {
+   "arm": "student on pseudo-labels",
+   "subtr": 0.7707937339774444,
+   "1tr": 0.8348086525881966,
+   "subtr_mean": 0.7205090783363141,
+   "1tr_mean": 0.776605857382958,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.7707937339774444,
+     "1tr": 0.7864042311545619
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9202242629962958,
+     "1tr": 0.9297206350436666
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.776040880678743,
+     "1tr": 0.8095645942420384
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8506853841306791,
+     "1tr": 0.8636104986056636
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8026252025018916,
+     "1tr": 0.8381526250705328
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6655167104171696,
+     "1tr": 0.7310343100928253
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7442024125449699,
+     "1tr": 0.8348086525881966
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.283250696293969,
+     "1tr": 0.350870979298754
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6712424214856634,
+     "1tr": 0.8452861903503828
+    }
+   }
+  },
+  {
+   "arm": "student on pseudo-labels, most-agreeing half of volumes",
+   "subtr": 0.770704348728389,
+   "1tr": 0.8349324969673868,
+   "subtr_mean": 0.7205434574331905,
+   "1tr_mean": 0.7766086714480592,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.770704348728389,
+     "1tr": 0.7863151085715461
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9202269659878709,
+     "1tr": 0.9297057650864058
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.7760251470088764,
+     "1tr": 0.8095970371276644
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8506857705428806,
+     "1tr": 0.8636067214977535
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8026304249761003,
+     "1tr": 0.8381474745271607
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6660171887022813,
+     "1tr": 0.73095890675804
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7440564023663565,
+     "1tr": 0.8349324969673868
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.2832609897727194,
+     "1tr": 0.35089082287506146
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6712838788132401,
+     "1tr": 0.8453237096215137
+    }
+   }
+  },
+  {
+   "arm": "teacher + consensus prior",
+   "subtr": 0.7757732729062192,
+   "1tr": 0.8385383755232958,
+   "subtr_mean": 0.741582757123912,
+   "1tr_mean": 0.7986577098960125,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.8628943517478329,
+     "1tr": 0.8764089626217012
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9201828777741736,
+     "1tr": 0.9298429354874322
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.7757732729062192,
+     "1tr": 0.8098326762830466
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8506311063491616,
+     "1tr": 0.8633841973250318
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8026888300933173,
+     "1tr": 0.8385383755232958
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6665434408470414,
+     "1tr": 0.7308612471817393
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7430679923468977,
+     "1tr": 0.834963593003113
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.36172614647095924,
+     "1tr": 0.4441862928832266
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6907367955796051,
+     "1tr": 0.8599011087555264
+    }
+   }
+  },
+  {
+   "arm": "student on consensus pseudo-labels",
+   "subtr": 0.776040880678743,
+   "1tr": 0.8348086525881966,
+   "subtr_mean": 0.72438839523359,
+   "1tr_mean": 0.782887105082522,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.783855987134116,
+     "1tr": 0.7976274880922065
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9202242629962958,
+     "1tr": 0.9297206350436666
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.776040880678743,
+     "1tr": 0.8095645942420384
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8506853841306791,
+     "1tr": 0.8636104986056636
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8026252025018916,
+     "1tr": 0.8381526250705328
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6655167104171696,
+     "1tr": 0.7310343100928253
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7442024125449699,
+     "1tr": 0.8348086525881966
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.28656169789833613,
+     "1tr": 0.37868109188611304
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6897830188001082,
+     "1tr": 0.8627840501214546
+    }
+   }
+  },
+  {
+   "arm": "student on consensus pseudo-labels + consensus prior",
+   "subtr": 0.776040880678743,
+   "1tr": 0.8381526250705328,
+   "subtr_mean": 0.7418831977986186,
+   "1tr_mean": 0.801091873650531,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.8697908927011576,
+     "1tr": 0.8823877174631692
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9202242629962958,
+     "1tr": 0.9297206350436666
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.776040880678743,
+     "1tr": 0.8095645942420384
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8506853841306791,
+     "1tr": 0.8636104986056636
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8026252025018916,
+     "1tr": 0.8381526250705328
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6655167104171696,
+     "1tr": 0.7310343100928253
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7442024125449699,
+     "1tr": 0.8348086525881966
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.35774620707574634,
+     "1tr": 0.4600101592176903
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6901168271409137,
+     "1tr": 0.8605376705309973
+    }
+   }
+  },
+  {
+   "arm": "readout without the 20% least-agreeing labelled participants",
+   "subtr": 0.771526233871305,
+   "1tr": 0.8311603391038445,
+   "subtr_mean": 0.7185261998119153,
+   "1tr_mean": 0.7709938646396715,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.771526233871305,
+     "1tr": 0.7856754876013422
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9222812229789537,
+     "1tr": 0.9320023518711834
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.7785128518814038,
+     "1tr": 0.8142713078170998
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8489129117816999,
+     "1tr": 0.8635457657291719
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8115341662407021,
+     "1tr": 0.848105366861548
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.625434069459819,
+     "1tr": 0.6686000424661778
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7491879692704975,
+     "1tr": 0.8311603391038445
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.2811015963276386,
+     "1tr": 0.34865602646072613
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6782447764952186,
+     "1tr": 0.8469280938459489
+    }
+   }
+  },
+  {
+   "arm": "readout without a random 20% (seed 0)",
+   "subtr": 0.7721593860768103,
+   "1tr": 0.8180857732181865,
+   "subtr_mean": 0.7250791495327226,
+   "1tr_mean": 0.780837976343326,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.7721593860768103,
+     "1tr": 0.7873734085091308
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9240275262074233,
+     "1tr": 0.9334937340341991
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.7746597829635729,
+     "1tr": 0.8180857732181865
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.850403401385715,
+     "1tr": 0.8623907951550474
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.7934724929141321,
+     "1tr": 0.8294165443424251
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6956726727667537,
+     "1tr": 0.7647194558645278
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7441605404517705,
+     "1tr": 0.8180269621545857
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.30085322149202137,
+     "1tr": 0.3713898513164313
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6703033215363035,
+     "1tr": 0.8426452624954002
+    }
+   }
+  },
+  {
+   "arm": "readout without a random 20% (seed 1)",
+   "subtr": 0.7682920358336234,
+   "1tr": 0.8296973826761229,
+   "subtr_mean": 0.7204280380707182,
+   "1tr_mean": 0.7769081877504979,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.7682920358336234,
+     "1tr": 0.7842830657462074
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9217114229046092,
+     "1tr": 0.9312241091791766
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.7755512335764316,
+     "1tr": 0.8124965230306437
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8472340794608312,
+     "1tr": 0.8608390371553107
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8014405394318647,
+     "1tr": 0.837123546692293
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6699188916029559,
+     "1tr": 0.7404586886188862
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7424282143563871,
+     "1tr": 0.8296973826761229
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.2819796828975176,
+     "1tr": 0.3473093128710496
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6752962425722435,
+     "1tr": 0.8487420237847911
+    }
+   }
+  },
+  {
+   "arm": "readout without a random 20% (seed 2)",
+   "subtr": 0.7726007141693018,
+   "1tr": 0.8370230646356648,
+   "subtr_mean": 0.7199422509071057,
+   "1tr_mean": 0.7771738322462434,
+   "folds": {
+    "dsL01_guided_fixations": {
+     "n": 170,
+     "subtr": 0.7736966158824,
+     "1tr": 0.7882924457957441
+    },
+    "dsL02_pursuit": {
+     "n": 9,
+     "subtr": 0.9175961363078557,
+     "1tr": 0.927427631039294
+    },
+    "dsL03_pursuit": {
+     "n": 24,
+     "subtr": 0.7726007141693018,
+     "1tr": 0.8152388380201181
+    },
+    "dsL04_pursuit": {
+     "n": 34,
+     "subtr": 0.8449588092321041,
+     "1tr": 0.8590247134041481
+    },
+    "dsL05_free_viewing": {
+     "n": 27,
+     "subtr": 0.8014631622790093,
+     "1tr": 0.8370230646356648
+    },
+    "dsL06_sequences": {
+     "n": 6,
+     "subtr": 0.6746550460833026,
+     "1tr": 0.7400990687524891
+    },
+    "dsL07_deepmreye_calib": {
+     "n": 15,
+     "subtr": 0.7470472593219533,
+     "1tr": 0.8391836449433934
+    },
+    "dsL08_studyforrest_movie": {
+     "n": 14,
+     "subtr": 0.2806090537483431,
+     "1tr": 0.34583008818643646
+    },
+    "dsL11_backtothefuture": {
+     "n": 37,
+     "subtr": 0.6668534611396812,
+     "1tr": 0.8424449954389011
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1623 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[section]{placeins}  % floats stay in their section
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\ours}{\textsc{lr-cca}}
+\newcommand{\sub}{sub-TR}
+\newcommand{\one}{1-TR}
+\newcommand{\ds}[1]{\texttt{dsL#1}}
+\newcommand{\pmTR}[1]{$\pm$#1\,TR}
+\renewcommand{\arraystretch}{1.12}
+% \input is not expandable, so a \bottomrule after it is a misplaced \noalign; the primitive is.
+\makeatletter\newcommand\tabinput[1]{\@@input #1 }\makeatother
+
+\title{\textbf{Gaze from unlabelled fMRI: a frozen cross-orbit basis,\\ and everything we measured around it}\\[4pt]
+\large DeepMReye 2.0 --- long-form report}
+\author{Internal technical report}
+\date{8 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The eyeballs are visible in almost every fMRI volume, and their signal carries gaze. Published
+decoders read it out with supervision from the target study or from a small set of training
+studies, and transfer poorly to new acquisitions. We replace that supervision with a physical
+constraint: the two eyes rotate together, so gaze is the component of the eye-region signal that
+the two orbits share at each volume. A canonical correlation analysis between the left and right
+orbit, fitted once on 2,060 unlabelled participants from 652 OpenNeuro datasets (98,880 volumes,
+no eye tracking), gives a frozen 32-dimensional basis; a ridge readout maps it to gaze. Scored
+leave-one-dataset-out over 337 gaze-labelled participants in nine independent datasets, it reaches
+a median $r=0.771$ at sub-TR resolution and $0.835$ per TR (mean over datasets 0.721 and 0.777)
+on datasets it has never seen. That is above a supervised decoder trained on the same labelled
+participants with the same readout ($+0.035$ on the mean, 8 of 9 datasets; $+0.015$ when each
+decoder is given its best label-free temporal stage), and $+0.10$ above it when only one labelled
+dataset is available, in every one of 20 draws. It is above the published
+DeepMReye CNN on every dataset neither model was trained on (0.567 against 0.483). This report
+documents every measurement behind those numbers and around them: how accuracy scales with the
+unlabelled corpus (with 20 random draws per size) and with labelled data; where the transfer is
+lost (the feature-to-gaze map, not the representation: every linear basis holds $r\approx0.83$
+inside a dataset); why the correlation criterion is the right one (a monotone whitening
+dose-response, a rank threshold, a random-subspace floor, and spatial patterns with the mirror
+symmetry conjugate rotation predicts); a label-free per-participant confidence from the agreement
+of the two orbits (keeping the most confident 80\% is within 0.002 of an oracle); viewing priors;
+decoding of archived saccade studies; and the more than forty arms that were built, controlled
+and closed. The scarce resource for further accuracy is independent labelled acquisitions, not
+unlabelled data or model capacity.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% =========================================================================== %
+\section{Summary of findings}
+\label{sec:summary}
+
+Every number is leave-one-dataset-out (LODO) over nine labelled datasets unless stated otherwise:
+the readout is trained on eight datasets and scored on the ninth, so it answers whether a decoder
+transfers to a study it has never seen. ``Median'' and ``mean'' are over the nine datasets, of
+each dataset's median over participants. Differences below about 0.02 on a nine-dataset median
+are ties (Section~\ref{sec:protocol}).
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The frozen basis transfers.} Median $r=0.771$ \sub{} and $0.835$ \one{}; mean
+  $0.721$ / $0.777$ (Table~\ref{tab:headline}, Figs.~\ref{fig:traces}, \ref{fig:datasets}).
+  The worst dataset is the 7\,T film (\ds{08}, $0.285$).
+\item \textbf{It beats supervision on unseen datasets, and most where labelled datasets are few.}
+  Against a ridge on every eye voxel with the same readout: $0.721$ against $0.687$ on the mean
+  ($+0.033$ [0.018, 0.058], 8 of 9 datasets); with one labelled dataset $+0.104$, positive in all 20
+  draws. No supervised decoder or readout we tried exceeds $0.692$ on the mean --- but the voxel ridge
+  read out at lag 0 and \emph{interpolated} between TRs reaches $0.711$, and with each decoder given its
+  best label-free temporal stage the lead is $+0.015$ [0.002, 0.041] (5 datasets up, 1 down)
+  (Tables~\ref{tab:arms}, \ref{tab:labelled}, \ref{tab:temporal}; Fig.~\ref{fig:labelled}a).
+\item \textbf{Inside one acquisition supervision is level or ahead.} Trained on a participant's own
+  run or on a dataset's other participants, a voxel ridge leads by 0.014--0.046 on the mean
+  (Table~\ref{tab:schemes}). The frozen basis's advantage is transfer.
+\item \textbf{More unlabelled data buys transfer.} From 100 to 2,060 participants the frozen basis
+  gains $+0.136$ on the mean (mean of 20 draws), all nine datasets improve, and it overtakes the
+  supervised decoder at $N\approx400$. Variance PCA of the same corpus is flat from $N=100$. Below
+  ${\sim}400$ participants a corpus is a lottery; from 800 on the curve is flat (Fig.~\ref{fig:scaling}).
+\item \textbf{The representation is not where accuracy is lost.} Every linear basis holds
+  $r\approx0.83$ when the readout is fitted inside a dataset; a non-linear readout finds no more;
+  the frozen basis and corpus PCA predict the same gaze (prediction correlation 0.96) and fail at
+  the same moments (error correlation 0.92). What fails to transfer is the feature-to-gaze map,
+  mostly its timing (Section~\ref{sec:transfer}, Fig.~\ref{fig:transfer}).
+\item \textbf{Labelled datasets are the axis still rising.} The labelled-dataset curve rises to
+  eight; spreading a fixed number of labelled participants over more datasets helps as much as
+  doubling them (8 participants from 8 datasets, 0.664, beat 32 from one, 0.633) (Fig.~\ref{fig:labelled}b).
+\item \textbf{The correlation criterion is the right one, and it is about eyeball rotation.}
+  Whitening from PLS to CCA is monotone; a random subspace of the same rank reads 0.394; gaze
+  arrives between the 17th and the 24th canonical pair; the decoder's spatial pattern matches the
+  measured gaze's encoding map ($r=0.98$ / $0.97$ for $x$ / $y$) and has the mirror symmetry
+  conjugate rotation predicts (horizontal antisymmetric, $-0.84$; vertical symmetric, $+0.94$)
+  (Figs.~\ref{fig:criterion}, \ref{fig:patterns}).
+\item \textbf{Against the published DeepMReye 1.0 CNN}, on the three datasets acquired after it,
+  the frozen basis leads on every metric's mean and on $r$ in each dataset (0.567 against 0.483;
+  Table~\ref{tab:dme1}). The CNN loses 0.371 on \ds{06} when that dataset leaves its training set.
+\item \textbf{A confidence with no labels.} The same readout applied to each orbit alone gives two
+  decodings whose correlation over a run flags each dataset's worst fifth at AUROC 0.94; keeping
+  the 80\% most confident reads $0.745$ against an oracle's $0.747$. It ranks participants, not
+  datasets or volumes (Fig.~\ref{fig:confidence}).
+\item \textbf{Self-training is a fixed point}: a linear student on the decoder's own labels
+  reproduces the decoder to four decimals. Only outside information moves anything: other viewers'
+  decoded gaze adds $+0.02$ on the mean as a test-time prior (Fig.~\ref{fig:priors}).
+\item \textbf{A Gaussian-process temporal stage does not beat the shipped readout} (new). Fitted by
+  marginal likelihood it raises the \sub{} median ($+0.023$) and lowers the mean ($-0.053$): it
+  over-smooths the two datasets whose decoded trace carries slow non-gaze signal (\ds{06} $-0.26$,
+  \ds{08} $-0.22$). With the length scale bounded, or taken from the dataset's own measured gaze (an
+  oracle), it is within $\pm0.004$ of the shipped readout. Interpolating a lag-0 readout ties it too
+  (Section~\ref{sec:temporal}, Fig.~\ref{fig:temporal}).
+\item \textbf{Archived studies decode trial by trial}: decoded gaze goes towards the target on
+  guided saccades ($r=+0.96$) and away from it on antisaccades ($-0.86$ to $-0.87$), in the same
+  runs, without any eye tracking.
+\item \textbf{Everything else was closed against its own control}: eight representation-learning
+  arms, seventeen variants of the criterion, estimator and data, eighteen further arms on top of the
+  basis, and six alternative bases (Section~\ref{sec:closed}).
+\end{enumerate}
+
+\paragraph{Three corrections to the earlier record.} Measured for this report on the current data
+(Section~\ref{sec:temporal}): the lag-1 autocorrelation of the gaze does not predict per-axis
+decoding across datasets (Spearman $0.33$, $p=0.18$, 18 cells), so the ``temporal envelope''
+reported earlier on a different state of the labelled set does not hold; \ds{06}'s weak vertical
+axis decodes at $r=0.93$ inside the dataset, so it is a transfer failure rather than a resolution
+limit; and the Gaussian-process stages recorded in September as the best arm (0.794 median) owe that
+median to five datasets while losing heavily on two, so on the mean they lose.
+
+% =========================================================================== %
+\section{Introduction}
+\label{sec:intro}
+
+Where a participant looks is among the most informative behavioural covariates in cognitive
+neuroscience and one of the largest confounds in task fMRI. Eye tracking inside the scanner is
+fragile, needs dedicated hardware and calibration, and is missing from almost every public fMRI
+dataset. Yet the eyeballs are inside the field of view of most whole-brain acquisitions, and their
+signal moves with gaze: the vitreous is a bright sphere and the lens a dark spot at its anterior
+pole, so a rotation of the eye changes the intensity of the voxels around it. Magnetic
+resonance-based eye tracking reads that signal out. PEER fits a support vector regression to the
+orbit voxels with a per-participant calibration scan~\citep{son2020peer}; DeepMReye trains a 3-D
+CNN on co-registered eyeball voxels across six studies and decodes gaze at sub-TR
+resolution~\citep{frey2021deepmreye}; MRGazer decodes in individual space~\citep{wu2024mrgazer}.
+All of them need labelled data, from the target study or from training studies, and zero-shot
+transfer to a new acquisition is weak: a zero-shot evaluation of the released DeepMReye model on
+three movie datasets reports individual-level correlations of 0.24--0.37 (Psychoradiology, 2026),
+and MoCET found its predictions clustering towards the screen centre ($r_x$ 0.42--0.52, $r_y$
+0.03--0.59) without fine-tuning~\citep{park2025mocet}.
+
+This report replaces most of that supervision with a physical prior. Mammalian eye movements are
+conjugate: both eyes rotate together. Write the left- and right-orbit voxel time series as
+$X_L = S W_L^\top + N_L$ and $X_R = S W_R^\top + N_R$, with $S$ the gaze-driven rotation, $W$
+anatomical projections and $N$ each orbit's own noise, physiology and susceptibility. Conjugacy
+makes $S$ common to both orbits at each volume; little else is. Canonical correlation
+analysis~\citep{hotelling1936cca} between the orbits is the linear operator that isolates a common
+component of two views, and it needs no labels. This is the multi-view setting of
+\citet{kakade2007multiview}: with two views that each carry the target, a CCA on unlabelled data
+followed by least squares in the low-dimensional canonical space is near-optimal, and the
+unlabelled data are what estimate the subspace. Here the views are the two orbits, the
+unlabelled data are every OpenNeuro participant whose eyes are in the field of view, and the
+readout is a ridge.
+
+The headline is in the abstract. The rest of this report is the measurement record around it,
+written to be comprehensive rather than short: what was measured, with which control, what it
+showed, and which directions it closes. Section~\ref{sec:data} describes the data,
+Section~\ref{sec:methods} the method and the protocol, Section~\ref{sec:results} the results,
+Section~\ref{sec:closed} what did not work, and Section~\ref{sec:lessons} the protocol and data
+lessons that took a measurement to learn. Appendix~\ref{app:repro} says which script regenerates
+which number.
+
+\paragraph{Which corpus each number is on.} The unlabelled corpus was refitted on 6 October 2026
+on every eligible participant (2,060). Everything in Sections~\ref{sec:headline}--\ref{sec:confidence}
+and all figures except Fig.~\ref{fig:criterion}a,b,d,e and Fig.~\ref{fig:scaling}e are on that
+corpus. The closed experiments of Section~\ref{sec:closed} and the mechanism sweeps marked
+``(2,000 draw)'' were run in September on an earlier random draw of 2,000 of the 2,064 eligible
+participants, which also contained four evaluation participants under their OpenNeuro names
+(Section~\ref{sec:data-problems}); there the shipped arm refits at 0.769 / 0.838 and every
+comparison is against that refit. The refit moved the headline by $+0.001$ and every rerun stage
+by at most 0.004.
+
+% =========================================================================== %
+\section{Data}
+\label{sec:data}
+
+\subsection{The unlabelled corpus}
+\label{sec:corpus}
+
+We listed all 2,394 OpenNeuro datasets~\citep{markiewicz2021openneuro}. For 912 of them a
+two-participant QA sample could be extracted; each sample was labelled on a thumbnail for whether
+both eyeballs lie inside the eye mask (1,306 ``eyes visible'', 27 ``faint'', 87 ``cut off'', 141
+``no eyes, registration fine'', 211 ``no eyes, registration failed'' participant labels), and 697
+datasets pass. The QA labels gate which datasets are downloaded in full; a triage classifier ranks
+unlabelled samples for labelling but never approves a dataset.
+
+The corpus is every participant on disk whose eye mask is fully covered (all 14,236 voxels
+non-zero), whose run has at least 32 volumes, and who carries no gaze labels: 2,060 participants
+from 652 datasets (599 of them passing QA; 53 datasets, 73 participants, carry a failing label but
+have a covered mask). Participants per dataset have median 2 and maximum 51. Each participant
+contributes a fixed 48 volumes, in four contiguous slabs of 12 spread evenly through the run, so
+that a 3,600-volume participant does not weigh as much as fourteen short ones: 98,880 volumes in
+all. TRs range widely, with 47\% of participants at exactly 2.0\,s (Fig.~\ref{fig:basis}b). The
+OpenNeuro accessions three labelled datasets were ingested from (ds006833, ds000113, ds006642) are
+excluded, because the same runs sit under both names.
+
+\subsection{The labelled datasets}
+\label{sec:labelled-data}
+
+Nine independent datasets, 337 participants and 405,379 volumes, with gaze in degrees of visual
+angle at ten samples per TR (Table~\ref{tab:datasets}). Six are the training datasets of DeepMReye
+1.0~\citep{frey2021deepmreye} (guided fixation, three smooth-pursuit sets, free viewing and visual
+search, and a fixation study acquired with nine EPI sequences). Three are OpenNeuro datasets with
+simultaneous eye tracking: a calibration task (ds006833), the studyforrest 7\,T
+film~\citep{hanke2016studyforrest} (ds000113), and \emph{Back to the Future} (ds006642). In five
+datasets gaze is from an eye tracker and in four it is the fixation target. \ds{01}'s labels are
+its target sequence: all 170 participants carry the identical 270-TR sequence over 25 positions,
+with no variation inside a TR. It is half of the participants but 15\% of the 303,733 valid
+volumes (15--24\% of a fold's training rows); the three pursuit sets are 56\%.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{The labelled datasets.} Volumes are per participant (median); gaze s.d.\ in
+degrees, per axis ($x$/$y$); lag-1 is the autocorrelation of the per-TR gaze trace; ISC is the
+median correlation of a participant's measured gaze with the mean of the others' at the same TR
+index (Section~\ref{sec:priors}). ``As released'': labels as distributed with
+\citep{frey2021deepmreye}.}
+\label{tab:datasets}
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllrrrccc@{}}
+\toprule
+& paradigm & labels & source & $n$ & TR (s) & volumes & gaze s.d. & lag-1 & ISC \\
+\midrule
+\tabinput{tables/datasets.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Preprocessing}
+
+Every participant's functional run is registered to the DeepMReye template with
+ANTs~\citep{avants2011ants} and the eye region is cut out as a fixed $47\times29\times18$ crop
+(the two orbits concatenated, with a seam at the midline), of which 14,236 voxels form the eye mask
+(Fig.~\ref{fig:basis}a). The stored block is z-scored per voxel over time, so the anatomical mean
+of each participant is not kept. Labelled runs carry gaze as $[T, 10, 2]$: ten samples inside each
+TR, $x$ and $y$, in degrees, with $y$ growing downward (screen coordinates). Each labelled dataset
+was checked for zero lag between gaze and eyeball signal by a lag sweep, and the sign convention
+was established from anatomy rather than from another dataset (Section~\ref{sec:data-problems}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig01_basis.pdf}
+\caption{\textbf{The corpus and the basis.} \textbf{(a)} One axial slice of the eye crop on the
+template, with the two orbits' masks (7,156 and 7,080 voxels). \textbf{(b)} TRs of the 2,060
+corpus participants and of the nine labelled datasets. \textbf{(c)} Canonical correlations of the
+cross-orbit basis fitted on 10, 100, 400 and 2,060 participants: with few participants the spurious
+correlations of a 256-dimensional whitened space inflate the spectrum towards one; it steepens as
+the corpus grows; the shipped basis keeps $k=32$ pairs. \textbf{(d)} Overlap (mean squared cosine
+of the principal angles) of the leading 32 directions with those of the full corpus; the sweep is
+nested, so this is convergence, not replication.}
+\label{fig:basis}
+\end{figure}
+
+% =========================================================================== %
+\section{Methods}
+\label{sec:methods}
+
+\subsection{The cross-orbit basis}
+\label{sec:lrcca}
+
+One streaming pass over the corpus accumulates the mean $\mu$ and the second moment of the masked
+voxels, $C = \sum_t x_t x_t^\top$ ($14{,}236^2$, about 810\,MB in single precision). The mask is
+split at the trough between the orbits ($x=24$ in the crop) into $\mathcal{L}$ (7,156 voxels) and
+$\mathcal{R}$ (7,080). With $\Sigma$ the covariance and $\Sigma_{LL}$, $\Sigma_{RR}$,
+$\Sigma_{LR}$ its blocks, each orbit is reduced to its leading $m=256$ principal directions by a
+randomised SVD~\citep{halko2011randomized} and whitened with shrunk eigenvalues,
+\begin{equation}
+  P_L = V_L\,(\Lambda_L + \epsilon\,\lambda_{L,\max} I)^{-1/2}, \qquad
+  P_R = V_R\,(\Lambda_R + \epsilon\,\lambda_{R,\max} I)^{-1/2}, \qquad \epsilon = 10^{-3},
+\end{equation}
+and the canonical directions are the singular vectors of the whitened cross-covariance,
+\begin{equation}
+  P_L^\top \Sigma_{LR} P_R = U\,\mathrm{diag}(\rho_1,\dots,\rho_m)\,V^\top, \qquad
+  w_L = P_L U_{:,1:k}, \quad w_R = P_R V_{:,1:k}.
+\end{equation}
+The singular values $\rho_i$ are the canonical correlations (Fig.~\ref{fig:basis}c). The reduction
+is necessary: each orbit has about 7,000 voxels and far fewer effective degrees of freedom, and an
+unreduced whitening returns noise directions at correlation one. A new run $X$ is centred by the
+corpus mean and projected on both orbits; the feature is their average,
+\begin{equation}
+  z_t = \tfrac12\left[(x_t-\mu)_{\mathcal{L}}^\top w_L + (x_t-\mu)_{\mathcal{R}}^\top w_R\right] \in \mathbb{R}^{k},
+\end{equation}
+stacked at lags $-1, 0, +1$ (edge-padded), so the readout sees $3k = 96$ columns. The shipped
+configuration is $k=32$, $m=256$, $\epsilon=10^{-3}$, \pmTR{1}; each was swept
+(Sections~\ref{sec:criterion}, \ref{sec:closed}). No label enters: the basis is frozen before it
+meets a gaze dataset, and it never needs labels to decide which variate is horizontal, vertical,
+or their signs, which the readout settles.
+
+The variance-ordered reference, \emph{corpus PCA}, is the top-$k$ eigenvectors of the same
+$\Sigma$ over the whole mask ($k=64$, \pmTR{1}, unless stated). Both come out of the same pass.
+
+\subsection{The readout}
+
+A ridge regression maps the lagged features to the twenty gaze outputs of a TR (ten samples
+$\times$ two axes). Three details are not free choices. \emph{Targets are z-scored per training
+dataset} before pooling: without it one
+pooled ridge follows the dataset with the largest variance (the nine-dataset median collapses to
+0.131). The per-dataset target scale spans 21 to 595. \emph{All training rows are used}; an undocumented 20,000-row cap once copied into eight
+scripts is gone. \emph{Datasets are iterated in sorted order}, since set order over strings
+varies between processes and changes the concatenation order of rows (about 0.01 of avoidable
+noise). The penalty is chosen by efficient leave-one-out over $\alpha \in \{10^{-2}, \dots,
+10^{4}\}$ (13 values); with about 270,000--300,000 training rows and at most a few thousand
+columns it barely matters (least squares is within 0.005 everywhere, Table~\ref{tab:grid}).
+
+\subsection{Protocol and metrics}
+\label{sec:protocol}
+
+\paragraph{Leave-one-dataset-out.} For each of the nine datasets the readout is fitted on the
+other eight and every participant of the held-out dataset is scored. Datasets, not participants,
+are the unit of transfer: participants of one dataset share an acquisition, a paradigm and often
+a stimulus. The other training regimes used as diagnostics hold the features fixed and move the
+training set: \emph{within} (five folds inside each dataset, every participant tested once),
+\emph{pooled} (five folds over all nine), \emph{halves} (each participant's own first quarter or
+half, in time order, tested on its second half), \emph{shots} (at most $K$ participants of the test
+participant's own dataset) and \emph{budgets} that restrict only the training side, so that every
+fold is still scored on its whole held-out dataset.
+
+\paragraph{Two resolutions.} The same predictions are scored \sub{} (all ten samples per TR) and
+\one{} (their mean). Context helps the first and blurs the second, so the best lag window depends
+on the target (\pmTR{1} for \sub{}, none for \one{}); every result is reported at both, and every
+arm with its configuration.
+
+\paragraph{Metrics.} For each participant, Pearson $r$ per axis, averaged over $x$ and $y$; the
+median over a dataset's participants; then the median, and the mean, over the nine datasets.
+Pooling all rows of all participants into one correlation is gameable (a model that predicts only
+\emph{which participant} this is scores a high pooled $r$), so it is never used. $r$ needs no
+calibration. $R^2$ and the median Euclidean error (degrees) do: predictions are in the training
+datasets' z-units, and the gain that maps them to degrees depends on screen size, viewing distance
+and the paradigm's gaze range, none of which is in the BOLD. They are therefore reported
+\emph{calibrated}, with one gain and offset per axis fitted on the other participants of the same
+held-out dataset. No participant sees its own labels.
+
+\paragraph{Noise floor and statistics.} The nine-dataset median moves by about 0.02 between
+settings that cannot differ in truth (the labelled-scan PCA read 0.847 with 1,000 training windows
+and 0.828 with all of them), so differences below 0.02 on the median are ties whatever their sign.
+The mean over datasets is steadier and is the statistic of the figures. Where an analysis has
+random draws (of corpus participants, labelled datasets or participants), lines are the mean of
+draws, bands either the central 95\% of draws (their spread) or the 99\% $t$ interval of their
+mean (its uncertainty); captions say which. Comparisons between two arms on the same participants
+use a paired bootstrap that resamples participants within each dataset (2,000 resamples), and the
+count of datasets where one arm is ahead.
+
+\paragraph{One implementation of the number.} Every score in this report comes from one function
+(\texttt{deepmreye/probe.py}); variant protocols are parameters of it. The protocol refuses to
+report unless it reproduces two calibration values (0.7412 without context, 0.7712 with) on the
+shipped basis.
+
+\subsection{Comparators}
+\label{sec:comparators}
+
+\begin{description}[leftmargin=0pt,font=\normalfont\itshape]
+\item[Supervised voxel decoders] see only the labelled participants of the training datasets:
+  voxels in, gaze out, no unsupervised step. The eye mask averaged in $2\times2\times2$ blocks
+  (2,116 columns) or $3\times3\times3$ blocks (709 columns), with the \emph{same} ridge readout,
+  at \pmTR{1} or no context; PLS with 64 components chosen with the gaze, then the ridge; and an
+  MLP (256, 256) early-stopped on held-out participants. ``Supervised'' in this report always means
+  one of these.
+\item[PCA of the labelled scans] (``fold PCA''): a PCA of exactly the scans the readout may train
+  on, then the ridge. Its basis sees no labels and no corpus: it is the no-corpus reference, not a
+  supervised method. Given 200 volumes per participant, against the corpus bases' 48, so that it
+  cannot lose on volume budget.
+\item[Study-own PCA]: a PCA of the new study's own scans (all participants, no labels), for the
+  few-shot analyses.
+\item[Stride-4 voxels]: every fourth voxel in each dimension (233 of 14,236), DeepMReye~1.0's input
+  budget. Not a fair supervised baseline, since it discards 98\% of the mask.
+\item[Random subspace]: a random orthogonal basis of the same rank, the floor for any criterion.
+\item[DeepMReye 1.0]: the released CNN weights (\texttt{datasets\_1to6.h5}, trained on \ds{01}--\ds{06};
+  \texttt{datasets\_1to5.h5} for \ds{06}), scored through the same protocol code. Only \ds{07},
+  \ds{08} and \ds{11} (and \ds{06} for the second checkpoint) are held out for it.
+\end{description}
+
+\subsection{Orbit agreement}
+\label{sec:agreement-method}
+
+Because the readout is linear in the average of the two orbits' canonical coordinates, the same
+fitted weights applied to each orbit's coordinates alone give two decodings that average to the
+scored one exactly. Their correlation over a participant's run (sub-TR samples, averaged over
+axes) is a confidence that needs no labels and no extra fitting.
+
+% =========================================================================== %
+\section{Results}
+\label{sec:results}
+
+\subsection{Decoding datasets the readout has never seen}
+\label{sec:headline}
+
+Fig.~\ref{fig:traces} shows, for each dataset, the participant closest to that dataset's median
+$r$: measured gaze and the LODO decoding, calibrated to degrees on the dataset's other
+participants. Table~\ref{tab:headline} gives every metric per dataset. Three datasets decode at
+$r\geq0.80$ and two more at 0.77--0.78; the calibration task and the second film at 0.74 and 0.67; \ds{06} at 0.67, with its
+horizontal axis at 0.87 and its vertical at 0.47; and the 7\,T film \ds{08} at 0.29, the one
+dataset where decoding is poor on both axes and for every method.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/fig02_traces.pdf}
+\caption{\textbf{Decoded gaze on datasets the readout never saw.} One participant per dataset, the
+one nearest the dataset's median sub-TR $r$ (printed), over about 60\,s from the middle of the
+run: measured gaze (black) and the frozen decoder's leave-one-dataset-out output (blue), ten samples
+per TR, calibrated to degrees with a gain and offset per axis fitted on the dataset's other
+participants. \ds{01}'s ``measured'' gaze is its target sequence.}
+\label{fig:traces}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{The frozen decoder on every dataset}, leave-one-dataset-out. $r$ is the mean of
+$r_x$ and $r_y$ per participant; $R^2$ and error (median Euclidean, degrees) are calibrated on the
+dataset's other participants; dataset values are medians over participants.}
+\label{tab:headline}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lr|ccccc|ccccc@{}}
+\toprule
+& & \multicolumn{5}{c|}{sub-TR (10 samples per TR)} & \multicolumn{5}{c}{1-TR (mean per TR)} \\
+& $n$ & $r$ & $r_x$ & $r_y$ & $R^2$ & error & $r$ & $r_x$ & $r_y$ & $R^2$ & error \\
+\midrule
+\tabinput{tables/headline.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:arms} puts every arm compared on all nine datasets side by side, and
+Fig.~\ref{fig:datasets} per dataset. Against the supervised ridge with the same readout the
+frozen basis leads by $+0.035$ on the mean at $2\times2\times2$ (paired 95\% interval
+[0.020, 0.064]) and by $+0.033$ [0.018, 0.058] at $3\times3\times3$, in 8 of 9 datasets either way;
+the median lead ($+0.024$) has an interval that touches zero, which is why the mean and the count
+of datasets are the statistics to quote. Of the 336 participants scored by both, 79\% decode better
+with the frozen basis (Fig.~\ref{fig:datasets}c). At 1-TR the best supervised decoder is the ridge
+without context (0.823 median), within the noise floor of ours (0.835; 0.838 without context).
+
+The no-corpus reference is close. A PCA of the labelled training scans, at 200 volumes per
+participant and with the same readout, reads 0.766 / 0.719: level with ours on the mean ($-0.002$)
+and 0.005 behind on the median. Refitted more cheaply inside every readout from block means it
+reads 0.753 / 0.700, and ours leads that version by $+0.021$ [0.008, 0.039] (7 of 9 datasets). Its
+basis has not seen a gaze label, and it too beats the supervised decoder ($+0.032$ on the mean, 9 of
+9 datasets; both arms are corpus-free).
+The lead over supervision at the full labelled set therefore belongs to having a low-rank basis at
+all; what the corpus adds on top is the scaling with unlabelled data
+(Section~\ref{sec:scaling}) and the lead when labelled datasets are few
+(Section~\ref{sec:labelled}). Against corpus PCA the frozen basis leads by $+0.015$ [0.001, 0.027]
+on the mean, 6 of 9 datasets, inside the floor on the median (0.771 against 0.754; tuned, 0.771
+against 0.761).
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Every arm on all nine datasets}, leave-one-dataset-out, with the training data its
+basis sees besides the labelled participants. Supervised arms (below the line) see no unlabelled
+scan. Best of 96 corpus PCA settings: rank, context, whitening and a penalty grid to $10^7$
+(Section~\ref{sec:criterion}).}
+\label{tab:arms}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& unlabelled & \multicolumn{2}{c}{sub-TR} & \multicolumn{2}{c}{1-TR} \\
+arm & data & median & mean & median & mean \\
+\midrule
+\tabinput{tables/arms.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig03_datasets.pdf}
+\caption{\textbf{Every dataset and every participant.} \textbf{(a, b)} Leave-one-dataset-out $r$
+per dataset, sub-TR and 1-TR, for the frozen basis, corpus PCA, the PCA of the labelled scans,
+the supervised ridge ($2\times2\times2$, same readout), supervised PLS, and DeepMReye 1.0 where it
+is held out (three datasets with the six-dataset checkpoint, \ds{06} with the five-dataset one).
+\textbf{(c)} Each participant's sub-TR $r$, frozen basis against the supervised ridge; 79\% lie
+above the diagonal.}
+\label{fig:datasets}
+\end{figure}
+
+\subsection{What the unlabelled corpus buys}
+\label{sec:scaling}
+
+Both bases were refitted on corpora of 10, 100, 200, 400, 800 and 1,600 participants, each size on
+20 independent random draws, and on the full 2,060 (Fig.~\ref{fig:scaling}, Table~\ref{tab:scaling}).
+
+\paragraph{The two bases scale completely differently.} The frozen cross-orbit basis gains $+0.131$
+on the mean from 10 participants and $+0.136$ from 100 (0.585 $\to$ 0.721, mean of draws); on the
+median $+0.124$ and $+0.136$ (0.635 $\to$ 0.771); at 1-TR $+0.15$ on the mean. Corpus PCA, given the
+same context, is at its level by 100 participants (0.691 on the mean, 0.751 on the median) and gains
+nothing after (0.705 / 0.754 at 2,060); ten participants already give it 0.670 / 0.732. The
+cross-orbit basis is a cross-covariance between two 7,000-voxel spaces and has far more to estimate:
+it is below corpus PCA until about $N\approx600$ and only becomes the best basis once the corpus
+is large. With 200 unlabelled participants one would have shipped corpus PCA.
+
+\paragraph{It crosses supervision at about 400 participants} on the mean (against the same ridge at
+$3\times3\times3$, 0.687) and about 450 on the median (against $2\times2\times2$, 0.747); at 1-TR it
+crosses the best supervised readout only at about 1,350.
+
+\paragraph{Small corpora are a lottery.} At $N=10$ and 100 the central 95\% of draws spans 0.13
+on the mean (0.517--0.643 at 100) and 0.16 on the median: which participants a small corpus holds
+matters more than how many it holds, and the mean of draws is not monotone between 10 and 100
+(0.590, 0.585). From 400 participants the spread is under 0.04, from 800 under 0.02. A single
+nested sweep, which is all the record had before 6 October, can put a small corpus anywhere in that
+range.
+
+\paragraph{Every dataset improves} (Fig.~\ref{fig:scaling}d): all nine from $N=10$ to 2,060, by
+$+0.10$ to $+0.17$, and from $N=100$ by $+0.08$ to $+0.19$, across fixation, pursuit, free viewing
+and film paradigms.
+
+\paragraph{Then it saturates.} 800 to 2,060 participants is worth $+0.010$ on the mean, inside the
+floor. The label-free diagnostics converge at the same rate: the 32nd canonical correlation falls
+from 0.96 at $N=10$ (spurious) to 0.48 at 400 and 0.35 at 2,060, and the leading 32 directions'
+overlap with the full corpus's reaches 0.77 at 800 (Fig.~\ref{fig:basis}c,d).
+
+\paragraph{Participants or volumes?} Participants, volumes and accessions grow together along the
+corpus axis (10 accessions at $N=10$, 652 at 2,060). Holding the total at 96,000 volumes and trading
+participants for volumes per participant (2,000 draw; Fig.~\ref{fig:scaling}e): 2,000$\times$48
+reads 0.769, 1,000$\times$96 0.765, 500$\times$192 0.761, 250$\times$384 0.756 (4--6 of 9 datasets
+either way, a tie), and 125$\times$768 0.720, worse on all nine. Between 250 and 2,000 the corpus
+buys rows and it does not matter how many people supply them; below a few hundred distinct people
+it collapses. More volumes per participant at $N=2{,}000$ are saturated too: eight times the data
+(384 per participant) buys $+0.004$. An older matched comparison of one against two participants per
+accession found no consistent advantage for accession count.
+
+\paragraph{It is not domain mismatch.} The first explanation recorded for the saturation was that
+the corpus is a different domain from the labelled sets. Measured on an earlier corpus (1,450 covered
+participants) on per-voxel temporal s.d., the
+proxy $\mathcal{A}$-distance~\citep{bendavid2010theory} between corpus and labelled participants is
+$-0.01$ (chance); $k$-means at $k=12$ scores an adjusted Rand index of 0.043 against dataset identity;
+and distance from the corpus does not predict a dataset's loss (Spearman $-0.37$, $p=0.47$, $n=6$),
+with the sign carried by \ds{01}, the most isolated set and the one where the corpus basis did best.
+The mechanism is redundancy: a 32- to 64-dimensional linear subspace of a 14,236-voxel mask is easy
+to estimate, and a larger corpus approaches that ceiling with nothing above it.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig04_scaling.pdf}
+\caption{\textbf{More unlabelled data.} \textbf{(a--c)} Leave-one-dataset-out $r$ against the number
+of unlabelled participants the basis is fitted on, for the frozen cross-orbit basis and corpus PCA
+(both \pmTR{1}); below the full corpus, the mean of 20 random draws per size, bands the central 95\%
+of draws. Horizontal lines: the supervised ridge with the same readout (better of
+$2\times2\times2$ and $3\times3\times3$), its best readout at 1-TR (no context, dashed), and the PCA
+of the labelled scans (no corpus). \textbf{(d)} Each dataset, mean of 20 draws. \textbf{(e)} At a
+fixed 96,000 corpus volumes, fewer participants each contributing more (2,000 draw); triangle:
+2,000 participants with eight times the volumes.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{\textbf{Corpus scaling, every statistic}: mean of 20 random draws per size [central 95\%
+of draws]; full corpus in bold (one fit).}
+\label{tab:scaling}
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+unlabelled participants & 10 & 100 & 200 & 400 & 800 & 1,600 & 2,060 \\
+\midrule
+\tabinput{tables/scaling.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Content or transfer: where accuracy is lost}
+\label{sec:transfer}
+
+\paragraph{Every basis holds the same gaze inside a dataset.} With the readout fitted inside the
+held-out dataset (five folds over its participants) instead of on the other eight, the frozen basis
+reads 0.831 (\sub{} median) and corpus PCA 0.829 at the full corpus (Fig.~\ref{fig:transfer}c).
+Across datasets and inside them alike, the frozen basis gains about 0.09 from 10 to 2,060
+participants (0.680 $\to$ 0.771 and 0.738 $\to$ 0.831, seed-0 sweep): the corpus is needed to
+estimate the criterion. But what it converges to inside a dataset is what corpus PCA holds already
+with ten participants (0.815, rising to 0.829). The corpus does not add content; it lets the
+bilateral criterion be estimated, and what that buys is a basis half the size that transfers
+better.
+
+\paragraph{Supervision wins inside an acquisition.} Table~\ref{tab:schemes} and
+Fig.~\ref{fig:transfer}a train every arm's readout on the same labelled rows under six schemes.
+Trained on a participant's own first quarter or half, the supervised voxel ridge leads by 0.04 on
+the mean and in all nine datasets; on a dataset's other participants by 0.014 (3 of 9 datasets favour
+ours); on one other participant they tie. Trained on one other dataset the frozen basis leads by
+$+0.097$ [0.081, 0.118] on the mean in all nine datasets, and leads both PCAs there ($+0.04$ over
+corpus PCA, $+0.06$ over the labelled-scan PCA) --- the one scheme where the bilateral criterion, the
+corpus and the low rank each add something. With all eight other datasets the lead is $+0.033$. A
+frozen basis cannot learn what is specific to one head in one scanner; the voxels can.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Six decoding schemes}, each arm's readout trained on the same labelled rows.
+Sub-TR median / mean over datasets. $\Delta$: ours minus the better supervised ridge in that scheme,
+mean over datasets, paired bootstrap 95\% interval over participants; and datasets where ours is
+ahead. One-participant and one-dataset schemes average six and four draws per participant.}
+\label{tab:schemes}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+trained on & ours & corpus PCA & PCA, labelled & ridge $2^3$ & ridge $3^3$ & $\Delta$ (mean) & datasets \\
+\midrule
+\tabinput{tables/schemes.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{The feature-to-gaze map differs between acquisitions.} One ridge fitted on all nine
+datasets (pooled, five folds) reads 0.780, and scores \ds{01} at 0.78 against 0.85 for a
+readout fitted on \ds{01} alone. An MLP given the same nine reads 0.789 by inferring the acquisition from
+the features; under LODO the acquisition is unseen and it falls below the ridge (0.765 / 0.694
+against 0.771 / 0.721 on median / mean; inside a dataset 0.812 against 0.831). There is no
+non-linear gaze information in the features; there is acquisition-specific structure in the map.
+Per dataset the cost of transfer is largest for \ds{06} (0.85 within, 0.67 across) and \ds{01}
+(0.84, 0.77); the supervised ridge pays more on almost every dataset, most on the 7\,T film (0.40,
+0.21) and on free viewing (0.85, 0.74; Fig.~\ref{fig:transfer}b).
+
+\paragraph{The part of the map that does not transfer is temporal.} A correction of the LODO output
+fitted on the held-out dataset's other participants (2,000 draw): a gain and offset per sample reads
+0.771, $x$/$y$ mixing 0.770, remixing the ten \sub{} samples per axis 0.803, and a \pmTR{1} kernel per
+axis 0.812 / 0.860. How volumes $t-1$, $t$ and $t+1$ are weighted into each gaze instant is what
+differs between studies; the pooled kernel is shaped by the pursuit datasets, which supply about
+60\% of training rows. The map also varies per participant: a ridge on half of one long run beats the
+within-dataset readout (\ds{02} 0.954 against 0.922; \ds{04} 0.916 against 0.866), and nothing
+label-free recovered that.
+
+\paragraph{The readout does not matter.} Table~\ref{tab:grid} reads every base out six ways.
+The frozen basis is the best base under its best readout on the \sub{} median, the mean and at
+1-TR; under the same readout it leads the other bases in every row on the mean and at 1-TR, and in
+5 of 6 rows on the \sub{} median (it trails corpus PCA by 0.005 with no context and ties it at
+\pmTR{2}). Least squares equals ridge within 0.005; PLS keeps every direction of a 32- or
+64-dimensional basis and is the ridge again; the MLP is below the ridge on every base.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Every base, every readout}: sub-TR median (mean) / 1-TR median, leave-one-dataset-out
+on all eight other datasets. Cells not run needed a second ${\sim}20$\,GB copy of the design.}
+\label{tab:grid}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+readout & ours ($k=32$) & corpus PCA ($k=64$) & voxels $3^3$ & voxels $2^3$ \\
+\midrule
+\tabinput{tables/readout_grid.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The two corpus bases are mostly the same subspace.} Canonical correlations between the
+frozen basis's 32 features and corpus PCA's 64 on the labelled scans: 15 of 32 at 0.95 or above, 19
+at 0.90 or above, 25 at 0.79 or above, the last seven from 0.72 to 0.39. What varies most in an orbit
+--- head motion, global signal, the eye itself --- is also what the two orbits share, so variance and
+agreement pick largely the same directions. Their readouts' predictions correlate at 0.96 inside a
+study and 0.96 across studies, their errors at 0.92 and 0.95; concatenating the two bases reads
+0.836 within and 0.760 across. There is no gaze in one that is missing from the other.
+
+\paragraph{Neither criterion ranks gaze first} (Fig.~\ref{fig:transfer}d). The sixteen directions the
+orbits agree on most hold 0.57 of a possible 0.83 inside a dataset; the gaze arrives between the 17th
+and the 24th pair, where the frozen basis jumps from 0.57 to 0.83 within and from 0.50 to 0.77
+across. Bilateral agreement keeps what is shared, and most of what is shared is nuisance. Where the
+bases differ is transfer at small rank: under LODO the frozen basis leads corpus PCA by 0.038 at
+$k=24$ and 0.028 at $k=32$ on the median and by 0.04--0.05 on the mean, and variance needs 48 to 64
+components to close it. At matched rank ($k=32$) the frozen basis reads 0.771 / 0.721 against
+0.743 / 0.672 for a whole-mask PCA. That is the bilateral criterion's advantage in the units it is
+real in: the same transfer from half the dimensions.
+
+\paragraph{One shot is short of people, not of rows.} One labelled participant with all of their
+rows reads 0.70 under either basis; the same number of rows taken evenly from every training
+participant reads 0.81. The map differs between people, and a smaller basis cannot supply the
+people.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig06_transfer.pdf}
+\caption{\textbf{Where the transfer is lost.} \textbf{(a)} Six decoding schemes (what the readout is
+trained on), every arm on the same labelled rows; sub-TR, mean over datasets. \textbf{(b)} Per
+dataset, from the readout fitted on the dataset's other participants (dot) to the readout fitted
+on the other eight datasets (arrow head), for the frozen basis and the supervised ridge. \textbf{(c)}
+Within-dataset (dashed) and leave-one-dataset-out (solid) $r$ against corpus size, both bases (seed-0
+nested sweep). \textbf{(d)} Both bases by rank, inside a dataset, across datasets and with one
+labelled participant of the dataset.}
+\label{fig:transfer}
+\end{figure}
+
+\subsection{How much labelled data, and of what kind}
+\label{sec:labelled}
+
+\paragraph{Labelled datasets.} Restricting the readout to random subsets of $m$ of the eight
+training datasets (20 draws for ours and the supervised ridge below eight, four for the PCAs, two for
+PLS and the MLP), every fold still scored on its whole held-out dataset (Table~\ref{tab:labelled},
+Fig.~\ref{fig:labelled}a). The frozen basis leads the supervised ridge by $+0.104$ with one dataset
+(range over draws $+0.05$ to $+0.19$, every draw positive), $+0.069$ with two, $+0.051$ with four,
+$+0.037$ with six and $+0.033$ with all eight. The draw of datasets moves the score far more than the
+decoder: the same ridge spans 0.43--0.52 at one dataset. Decoders run on fewer draws are therefore
+compared \emph{paired}, on the draws they share with the ridge: PLS is the best supervised decoder
+from two datasets on, by under 0.01; the MLP is worst with few datasets ($-0.066$ at one). The lead
+over the best supervised decoder is $+0.10$ at one dataset and $+0.03$ at eight. The PCA of the
+labelled scans trails the frozen basis by 0.05 at one or two datasets and catches up at six to eight
+(0.719 at eight): the corpus stands in for labelled datasets when they are few. Corpus PCA sits
+between them, so about a third of that is having a corpus and two thirds the bilateral criterion.
+The curve is decelerating but not flat at eight: $+0.014$ from four datasets to eight on the mean,
+against a corpus axis that stopped moving at 800 participants.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Labelled datasets the readout may train on}: sub-TR mean over datasets, mean of
+draws (number of draws). Below the first line, decoders run on fewer draws, as their paired
+difference from the same ridge on shared draws. Last line: ours minus the ridge, mean and range
+over the 20 shared draws.}
+\label{tab:labelled}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+labelled datasets & 1 & 2 & 4 & 6 & 8 \\
+\midrule
+\tabinput{tables/labelled.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Datasets or participants, at a matched total.} Fixing the number of labelled participants
+the readout trains on ($T=8$, 16 or 32), drawn from 1, 2, 4 or 8 of the other datasets ($T/m$ from
+each, ten draws per cell) separates the two axes the budget curves move together
+(Table~\ref{tab:spread}, Fig.~\ref{fig:labelled}b). Spreading the same labels over more datasets helps
+every decoder: one to eight datasets is worth $+0.04$ to $+0.08$ at a fixed total, about $+0.020$ per
+doubling of datasets for ours and $+0.025$ for supervision, and 8 participants from 8 datasets beat 32
+from one (0.664 against 0.633; supervised 0.599 against 0.569). Doubling participants from the same
+datasets helps about as much in this range ($+0.025$ and $+0.032$ per doubling from 8 to 32). Read with
+the per-dataset budget below, participants per dataset stop paying at about four, while datasets have
+not stopped at eight. Ours leads supervision in every cell, by 0.04 to 0.08. One dataset is itself a
+lottery (the 99\% interval at $T=8$ is 0.14 wide), only three datasets have 32 participants, and the
+training volumes are not matched (runs differ in length): at $T=16$ the spread wins on fewer volumes.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Datasets or participants}: $T$ labelled participants drawn from $m$ datasets;
+sub-TR mean over datasets, mean of ten draws (training volumes in parentheses).}
+\label{tab:spread}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+datasets they come from & 1 & 2 & 4 & 8 \\
+\midrule
+\tabinput{tables/spread.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Labelled participants per training dataset} (Fig.~\ref{fig:labelled}c, three draws). With
+one labelled participant per training dataset the full-corpus basis reaches 0.631 on the mean, which
+stride-4 voxels reach only with all of them (0.641); it is at its level from four (0.707 against 0.721
+with all). A corpus of ten participants is worse than no basis at all: it sits below the stride-4
+voxels at every budget from two and never catches up --- more labels cannot repair an under-estimated
+basis. At one participant per dataset the corpus basis and the labelled-scan PCA tie (0.631 against
+0.633); from two to eight the corpus basis leads by 0.02--0.03 on the mean (0.677 against 0.647 at
+two, 0.717 against 0.700 at eight), and the two meet with all participants. In an earlier sweep the
+optimal rank fell as the corpus grew (corpus PCA peaked at $k=256$ with 25 participants and at 64 with
+800; the cross-orbit basis at 64 with 800 and at 32 from about 1,000): with few participants each
+component is a noisy mixture that the ridge recombines.
+
+\paragraph{A new study's own labelled participants} (Table~\ref{tab:fewshot}, Fig.~\ref{fig:labelled}d).
+Here the readout is fitted on $K$ participants of the test participant's own dataset and nothing else.
+The corpus basis has no few-label advantage. With one participant, every basis reads 0.67--0.70 on
+the median (the draws spread by $\pm0.04$); from two, a PCA of the $K$ participants' own scans leads the
+frozen basis by about 0.02 on the mean, and with all participants it reads 0.843 against 0.831 (8 of 9
+datasets). The two corpus bases are within 0.014 of each other at every $K$: no transfer is involved
+when the readout is fitted inside the study, and transfer is the only place the bilateral criterion
+has an edge. The useful number is the frozen decoder's worth in the new study's labels: with none it
+reads 0.771 / 0.721, which a supervised pipeline trained on two of the study's participants does not
+reach (0.754 / 0.705) and on four passes (0.792 / 0.747). The frozen decoder is worth two to four
+labelled participants of a new study, and that belongs to the eight labelled datasets as much as to
+the corpus (the no-corpus frozen decoder reads 0.766). One or two of the study's participants do not
+improve it: refitting its output on them reads 0.716 and 0.750 on the median, below leaving it alone,
+and shrinking towards the frozen output or fitting only a gain and offset did not change that.
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{\textbf{A new study with $K$ labelled participants of its own}: readout fitted on them only;
+sub-TR median / mean over datasets, mean of six draws of which participants; $K=0$ is the frozen
+decoder (leave-one-dataset-out).}
+\label{tab:fewshot}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$K$ & 0 & 1 & 2 & 4 & 8 & 16 & all \\
+\midrule
+\tabinput{tables/fewshot.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig05_labelled.pdf}
+\caption{\textbf{Labelled data.} \textbf{(a)} Against the number of labelled datasets the readout may
+train on: mean of 20 draws below eight (band: 99\% CI of that mean) for ours and the supervised ridge;
+grey, PLS, the MLP and the ridges without context, each drawn as the ridge's curve plus its paired
+difference; dashed, corpus PCA and the PCA of the labelled scans (four draws). Brackets: the lead at
+one and eight datasets. \textbf{(b)} 8, 16 or 32 labelled participants (shade) drawn from 1--8 datasets
+(ten draws; bars: 99\% CI); blue ours, orange the supervised ridge. \textbf{(c)} Labelled participants
+per training dataset (three draws), every fold scored on its whole held-out dataset. \textbf{(d)} $K$
+labelled participants of the new study itself (six draws); dotted, the frozen decoder with none.}
+\label{fig:labelled}
+\end{figure}
+
+\subsection{Why the cross-orbit criterion}
+\label{sec:criterion}
+
+\paragraph{Whitening is the mechanism, and the dose-response says so} (2,000 draw;
+Fig.~\ref{fig:criterion}a). CCA whitens each orbit before taking the SVD of the cross block; PLS does
+not whiten and orders directions by shared magnitude rather than shared correlation. Both are one
+estimator with an exponent on the eigenvalues. From exponent 0 (PLS) through 0.25, 0.5 and 0.75 to 1
+(CCA) the \sub{} median reads 0.760, 0.760, 0.763, 0.769, 0.769, and 1-TR 0.817 to 0.838: monotone to
+the CCA end at both resolutions. Whitening is what lets a low-variance direction be promoted for
+agreeing across the orbits.
+
+\paragraph{The criterion against others at matched rank} (Fig.~\ref{fig:criterion}b). A linear readout
+sees only the subspace, so a criterion can help only by selecting a different $k$-dimensional
+subspace. At $k=32$: a random orthogonal subspace reads 0.394, leading variance per orbit 0.698,
+whole-mask variance 0.743, dictionary learning 0.753, ICA ranked by excess
+kurtosis~\citep{hyvarinen2000ica} 0.760, and cross-orbit correlation 0.769 (2,000 draw; whole-mask
+variance on the full corpus). Non-Gaussianity is a real criterion --- ICA beats whole-mask variance by
+0.017 --- and still loses to bilateral agreement. The random floor is the untrained control the shipped
+arm had never had: the criterion is worth $+0.375$ over a random subspace of identical rank.
+
+\paragraph{A threshold in rank, not an optimum} (Fig.~\ref{fig:criterion}c, Table~\ref{tab:tuning}).
+The frozen basis reads 0.500 at $k=16$, 0.766 at 24 and 0.771 at 32, then declines slowly (0.760 at
+128); corpus PCA rises gradually to 0.754 at 48--64 and 0.759 at 96. Below about 24 canonical pairs the
+projection cannot span gaze. Readout-side tuning closes nothing: whitening the PCA scores and a penalty
+grid to $10^7$ move either basis by at most 0.001, and best of grid against best of grid the margin is
+$+0.010$ on the median (0.771 against 0.761 for corpus PCA at $k=64$, \pmTR{2}), $+0.009$ on the mean.
+The two bases want different context: corpus PCA gains from \pmTR{2}, the frozen basis loses.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Rank and context}, both corpus bases at $N=2{,}060$: sub-TR median, protocol penalty
+grid, no whitening.}
+\label{tab:tuning}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$k$ & 16 & 24 & 32 & 48 & 64 & 96 & 128 & 192 & 256 \\
+\midrule
+\tabinput{tables/tuning.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The estimator is at its optimum} (2,000 draw). Shrinkage $10^{-4}$ to 0.3 reads 0.767,
+\textbf{0.769}, 0.772, 0.770, 0.764, 0.761 (0.01 is $+0.003$ \sub{} on 5 of 9 datasets and $-0.002$ at
+1-TR: a tie), and $n_\text{reduce}$ of 64, 128, 256, 512 reads 0.761, 0.766, \textbf{0.769}, 0.765. The
+regularisation is not what limits the basis, so the corpus-size requirement is not a whitening-variance
+story.
+
+\paragraph{The covariance it is fitted from does not matter} (2,000 draw). $C_\text{total} =
+C_\text{within} + C_\text{between}$ is exact from the saved per-participant and per-slab means: a
+within-participant covariance reads 0.770 (2 of 9 datasets better), within-slab 0.771 (6 of 9). Since
+the stored block is z-scored per voxel, between-participant scatter is only 3.8\% of the trace and
+there is little to remove. The temporal covariances hurt: temporal differences (``fast'') 0.756, 1 of
+9 datasets better, and temporal sums (``slow'') 0.734, 0 of 9.
+
+\paragraph{Mirror symmetry} (2,000 draw). The orbits are approximate mirror images about a measured
+plane ($x=23.5$ in the crop, 6,741 mirrored voxel pairs), so tying $w_R = M w_L$ halves the parameters
+of the cross-covariance. It ties the incumbent (0.770 / 0.843, 7 of 9 datasets) with half the
+parameters and the same $k=32$ optimum and $k<24$ cliff. Selecting modes by the \emph{sign} of the
+mirror eigenvalue, however, is catastrophic: symmetric-only and antisymmetric-only halves read
+0.40--0.47 and 0.24--0.47 (0 of 9 datasets), and a 16+16 split 0.564. The magnitude ordering carries
+everything.
+
+\paragraph{An analytic eyeball basis} (2,000 draw; Fig.~\ref{fig:criterion}d). An eyeball is a rigid
+high-contrast sphere, so to first order a rotation changes a voxel by $-\nabla m(v)\cdot(\omega\times
+(v-c))$ for the template image $m$: three directions per orbit, written down rather than estimated. The
+template crop lands exactly on the corpus grid. Averaged over the orbits, the three rotation directions
+read 0.383 against 0.161 for three random directions and 0.262 for translation; a random 32-dimensional
+subspace reads 0.431. Concatenated with the fitted basis it scores 0.763 against 0.769: four fifths of it
+lies outside the fitted span (principal cosines 0.66 / 0.38 / 0.14), and that part is not decodable gaze.
+It is a mechanistic check that the basis reads eyeball rotation, not a candidate.
+
+\paragraph{A temporal contrast instead of a spatial one} (2,000 draw; Fig.~\ref{fig:criterion}e). The
+cross-orbit criterion contrasts two orbits at one instant --- in the linear limit, cross-view InfoNCE
+with random negatives. The hard-negative version (agree at this TR, not the next) deflates the lag-1
+cross-covariance: $\lambda = 0.5$ reads $+0.005$ on 7 of 9 datasets, but under nested selection the
+chosen $\lambda$ varies across folds and the result is $-0.008$ on the mean, 2 of 9. Widening the CCA
+to a 3- or 5-TR window of each orbit raises the 32nd canonical correlation from 0.355 to 0.517 and 0.599
+and lowers gaze from 0.772 to 0.574 and 0.505 (0 of 9): more bilateral agreement, less gaze,
+monotonically. The extra agreement a temporal window buys is slow shared nuisance.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig07_criterion.pdf}
+\caption{\textbf{Why the cross-orbit criterion.} \textbf{(a)} The whitening exponent from PLS (0) to
+CCA (1). \textbf{(b)} Subspaces of the same rank chosen by different criteria (* full corpus; the rest
+2,000 draw). \textbf{(c)} Rank, both corpus bases (full corpus). \textbf{(d)} Three analytic eyeball
+directions per orbit, from the template's gradients, against random subspaces. \textbf{(e)} Deflating
+the lag-1 cross-orbit agreement (bottom axis) or widening the CCA to a window of TRs (top axis). (a, b,
+d, e): earlier 2,000-participant draw.}
+\label{fig:criterion}
+\end{figure}
+
+\paragraph{Where the decoder reads from} (new; Fig.~\ref{fig:patterns}). For a linear decoder the
+interpretable map is the activation pattern, the covariance of each voxel with the decoded output, not
+the filter weights~\citep{haufe2014interpretation}. With the readout fitted on all nine datasets, for
+eight participants per dataset (six for \ds{06}) and up to 800 volumes each, we correlated every voxel
+with the decoded per-TR gaze (the decoder's pattern) and with the measured gaze (the encoding map),
+averaged within and then across datasets. The two maps agree at $r=0.98$ ($x$) and 0.97 ($y$) over the
+mask, and at 0.92--0.99 in eight datasets separately; in \ds{08}, the one dataset that decodes poorly,
+they agree at 0.52 and 0.35. Reflected about the midline plane, the horizontal pattern is
+antisymmetric ($r=-0.84$ between mirrored voxels; measured map $-0.87$) and the vertical one symmetric
+($+0.94$; $+0.94$): a conjugate horizontal rotation reflects into the opposite rotation, a vertical one
+into itself. The structure the frozen basis reads is the eyeball rotation the physics predicts, from the
+same voxels the measured gaze modulates --- even though selecting modes by mirror sign does not work,
+because each canonical direction mixes both.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig08_patterns.pdf}
+\caption{\textbf{Where the frozen decoder reads gaze from.} Three axial slices of the eye crop. Rows 1
+and 3: each voxel's correlation with the decoded horizontal and vertical gaze (the decoder's activation
+pattern); rows 2 and 4: with the measured gaze (the encoding map). 70 labelled participants, readout
+fitted on all nine datasets; template underneath.}
+\label{fig:patterns}
+\end{figure}
+
+\subsection{Temporal structure and calibration}
+\label{sec:temporal}
+
+\paragraph{The temporal envelope, revisited} (new; Fig.~\ref{fig:temporal}a). An earlier analysis, on
+twelve (dataset, axis) cells of a different state of the labelled set, found that the lag-1
+autocorrelation of the gaze predicted decoded $r$ at Spearman 0.80 ($p=0.002$) and called it an
+envelope on what any representation could reach. On the current nine datasets it does not hold:
+Spearman 0.33 ($p=0.18$) across datasets and 0.17 ($p=0.51$) inside them, over 18 cells. \ds{03}, the
+pursuit set whose gaze is least autocorrelated per TR (0.12 / 0.16), decodes at 0.87 / 0.81 at 1-TR;
+in the earlier state it decoded at 0.18 on $x$. The one dissociation that survives is \ds{06}'s:
+horizontal gaze autocorrelated at 0.76 decodes at 0.91, vertical at 0.27 decodes at 0.57 across
+datasets --- but at 0.93 inside the dataset, so that axis is a transfer failure, not a resolution limit.
+Neither the envelope nor the ``0.06--0.10 of headroom on two cells'' derived from it should be quoted.
+
+\paragraph{The corpus is aligned at sub-TR resolution} (2,000 draw; Fig.~\ref{fig:temporal}b). The sync
+verifier works at TR resolution, so a sub-TR offset would be invisible to it. Without temporal context
+the profile of decoded $r$ over the ten samples of a TR is symmetric about the TR's midpoint (centroid
+4.62 against an expected 4.5); with \pmTR{1} it ramps towards late samples, because the readout can see
+volume $t+1$ and uses it for the end of TR $t$. A shift sweep agrees: no shift is the 1-TR optimum, and
+the apparent \sub{} climb towards later shifts does not survive nested selection (1 of 9 datasets).
+
+\paragraph{The \sub{} capacity is already reached} (2,000 draw). A readout with two DCT coefficients per
+axis matches all ten samples (0.769 against 0.768), and reduced-rank ridge finds the coefficient matrix
+already rank about 4: ``a mean and a slope per TR''. DeepMReye reports, from the other side, that up to
+three positions per TR explain more gaze variance than one, and no more~\citep{frey2021deepmreye}.
+
+\paragraph{Label-free temporal stages, remeasured} (new; Fig.~\ref{fig:temporal}c,d,
+Table~\ref{tab:temporal}). The shipped readout turns volumes $t-1$, $t$, $t+1$ into the ten gaze
+samples of TR $t$ with weights learned on the training datasets. The alternative is to read each
+volume out on its own (lag 0, one value per TR) and let a temporal stage produce the ten samples. A
+Gaussian process does this by treating gaze as a continuous signal with a smoothness prior (a
+Mat\'ern or squared-exponential kernel with a length scale $\ell$), the decoded value of TR $i$ as the
+\emph{average} of that signal over the TR plus white noise, and returning the posterior mean at the ten
+sample times; for evenly spaced TRs that is one linear filter over the neighbouring decoded values. Its
+three hyperparameters (length scale, signal and noise variance) were fitted without labels: by marginal
+likelihood on the held-out dataset's decoded traces (per study or per participant); from the two orbits'
+decodings, whose cross-covariance is the signal's (``bilateral''); with the length scale taken from the
+other datasets' measured gaze; or, as a ceiling, from the held-out dataset's own measured gaze. The
+September version of these arms (deleted code, 2,000 draw) read up to 0.795 on the median.
+
+The remeasurement shows why. Fitted by marginal likelihood, the GP raises the \sub{} median to
+0.794--0.797 and lowers the mean to 0.658--0.674, against 0.771 / 0.721 for the shipped readout: it
+helps five datasets by 0.005--0.04 and over-smooths two catastrophically (\ds{06} $-0.26$, \ds{08}
+$-0.22$), where the decoded trace carries slow structure that is not gaze and the likelihood chooses
+length scales of 20--28 TRs. The median, which ignores the two, rewards it; the mean does not.
+Per-participant fits and the bilateral kernel fail the same way. Bounding the length scale at 2\,s
+removes the collapse and the gain with it ($-0.002$ on the mean); taking it from the training datasets'
+measured gaze gives $-0.001$; from the held-out dataset's own measured gaze, $+0.004$ [$-0.001$, 0.008].
+Even an oracle length scale buys nothing outside the floor. Applied on top of the shipped readout, the GP
+loses ($-0.038$); averaged with it, it ties ($-0.002$). Plain interpolation of the lag-0 readout ties the
+shipped readout (linear $+0.002$, cubic $+0.003$; chosen on the other eight datasets, the cubic spline,
+$+0.002$ [$-0.002$, 0.006], 2 datasets up, 2 down). The decoding error that remains is not white noise
+at the TR scale that a smoother can remove; it is the map-and-timing error, correlated in time and
+shared by both orbits (Section~\ref{sec:confidence}).
+
+\paragraph{The supervised decoder gains from interpolation, ours does not.} The same stages on the voxel
+ridge: read out at lag 0 and linearly interpolated, the $2\times2\times2$ ridge rises from 0.747 / 0.686
+to 0.778 / 0.711 ($+0.025$ [0.016, 0.032] on the mean, 8 datasets up, none down), and the
+$3\times3\times3$ ridge by $+0.014$ (Table~\ref{tab:temporal}). Its \pmTR{1} readout fits a separate
+2,116-column spatial map at each lag, and that temporal kernel transfers worse than interpolating; ours
+fits three 32-column maps and loses nothing to it. Giving each decoder the stage chosen for it on the
+other eight datasets, the frozen basis leads the $2\times2\times2$ ridge by $+0.015$ [0.002, 0.041] on
+the mean (5 datasets up, 1 down, 3 within 0.005) and $+0.017$ [0.001, 0.049] at 1-TR, against $+0.035$
+[0.020, 0.064] and $+0.038$ with the protocol readout; on the median the interpolated ridge (0.778) is
+above our protocol number (0.771) and below our interpolated one (0.783). The comparison with
+supervision at the full labelled set is therefore smaller than the protocol readout suggests: positive,
+excluding zero, and inside the 0.02 floor in size. The few-labelled-datasets comparison
+(Section~\ref{sec:labelled}) was measured with the protocol readout for both and has not been repeated
+with a temporal stage.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Temporal stages on each decoder's lag-0 readout} (full corpus): sub-TR median / mean,
+1-TR median; paired difference of the mean from the decoder's own $\pm$1 TR readout [95\% CI over
+participants], and datasets up / down by more than 0.005. ML: length scale by marginal likelihood on the
+held-out dataset's decoded traces.}
+\label{tab:temporal}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& sub-TR & 1-TR & $\Delta$ mean vs $\pm$1 TR & up/down \\
+\midrule
+\tabinput{tables/temporal.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Calibration is a separate problem from decoding.} Cross-dataset predictions are
+mis-calibrated in gain (0.11 to 2.27 against the training scale, earlier measurement) with offsets near
+zero: $r$ survives, $R^2$ does not. An oracle affine correction lifted mean $R^2$ from 0.04 to 0.39,
+and every unsupervised correction tried failed (matching z-scores $-0.92$, quantile matching $-0.97$,
+feature standardisation 0.003, mean shift 0.07). The required gain is about the ratio of test to
+training gaze s.d., which is exactly what differs between a fixation task and free viewing and is not
+in the BOLD. This is why $R^2$ and error are calibrated on a dataset's other participants
+(Section~\ref{sec:protocol}); calibrated, the frozen decoder reads $R^2 = 0.54$ and a median error of
+$2.84^\circ$ (\sub{} medians; Table~\ref{tab:headline}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig09_temporal.pdf}
+\caption{\textbf{Temporal structure.} \textbf{(a)} Per dataset and axis, 1-TR $r$ against the lag-1
+autocorrelation of the per-TR gaze, across datasets (filled) and inside the dataset (open).
+\textbf{(b)} Decoded $r$ for each of the ten samples of a TR, relative to the TR's mean, with and without
+temporal context (2,000 draw). \textbf{(c)} Temporal stages on the frozen basis's lag-0 readout (and two
+on the shipped one), as their difference from the shipped \pmTR{1} readout: mean over datasets with a
+paired 95\% interval over participants (grey band: the 0.02 floor), and the difference in the median
+(right). The GP fitted by marginal likelihood is ahead on the median and behind on the mean.
+\textbf{(d)} Per dataset, for the GP (marginal-likelihood and oracle length scale) and the cubic spline
+on ours, and for the supervised $2\times2\times2$ ridge with the stage chosen on the other datasets,
+against its own \pmTR{1} readout.}
+\label{fig:temporal}
+\end{figure}
+
+\subsection{Against the published DeepMReye 1.0}
+\label{sec:dme1}
+
+The released weights, not a reimplementation, scored through the same protocol code. The contamination
+structure is the design: \ds{01}--\ds{06} are the CNN's training datasets 1--6, so the six-dataset
+checkpoint is held out only on \ds{07}, \ds{08} and \ds{11}, and the five-dataset checkpoint also on
+\ds{06}. The axis conventions agree ($r_y > 0$ on every clean dataset).
+
+On the three datasets acquired after it, the CNN reads 0.483 on the mean against 0.567 for the frozen
+basis, which leads the CNN on $r$ in each of the three and, on the mean, on both axes, on calibrated
+$R^2$ and error, and at 1-TR
+(0.677 against 0.581; Table~\ref{tab:dme1}, Fig.~\ref{fig:dme1}a). The supervised voxel decoders sit
+between them on $r$. Calibrated error barely separates anyone (2.9--3.0$^\circ$), because the
+per-dataset affine absorbs most of what the CNN gets wrong, its gain; on \ds{07} the CNN's error is
+lower (2.86 against 2.92). One asymmetry to state: on these folds ours and the supervised decoders train
+on the other eight labelled datasets, including \ds{07} and \ds{11} when they are not held out ---
+acquisitions that did not exist when the CNN was trained.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Against DeepMReye 1.0}, on the three datasets its CNN never saw: sub-TR $r$ per
+dataset, then means over the three of every metric ($R^2$ and error calibrated on each dataset's other
+participants) and the 1-TR $r$. The CNN trained on its six datasets, the rest on the other eight.}
+\label{tab:dme1}
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lccc|cccccc@{}}
+\toprule
+& \ds{07} & \ds{08} & \ds{11} & $r$ & $r_x$ & $r_y$ & $R^2$ & error ($^\circ$) & 1-TR $r$ \\
+\midrule
+\tabinput{tables/dme1.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Running the CNN on all nine does not help either side.} On all nine datasets the CNN's median
+is 0.813 against our 0.770 (2,000 draw), but six of the nine are its own training data. We win every
+dataset neither model has seen and two of its six training datasets (\ds{02}, \ds{03}); it leads only
+where it was trained (Fig.~\ref{fig:dme1}b). \ds{06} measures the memorisation directly: the one
+dataset scored by two checkpoints differing only in whether it was in training reads 0.856 in-sample
+and 0.485 held out, a drop of 0.371 on identical participants (Fig.~\ref{fig:dme1}c); the frozen basis
+reads 0.667 there. That drop is why the all-nine comparison cannot be read in either direction. Held
+out, \ds{06}'s vertical axis is broken under the authors' weights as well ($r_x$ 0.884, $r_y$ 0.083).
+The 0.625 median on the three held-out datasets is consistent with two independent zero-shot
+evaluations of the same model (individual $r$ 0.24--0.37 on three movie datasets, Psychoradiology 2026;
+predictions clustering at the screen centre~\citep{park2025mocet}).
+
+No other decoder is runnable: MRGazer~\citep{wu2024mrgazer} releases code but not weights and decodes
+in individual space, which this fixed co-registered crop cannot supply; bidsMReye wraps the same model
+and weights; MoCET corrects camera eye-tracker drift and is not a decoder.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig11_dme1.pdf}
+\caption{\textbf{DeepMReye 1.0.} \textbf{(a)} Sub-TR $r$ on the three datasets its released CNN never
+saw, and their mean, for the CNN, three supervised voxel decoders and ours. \textbf{(b)} All nine
+datasets, CNN against ours; squares are the CNN's training datasets. \textbf{(c)} \ds{06} scored by the
+checkpoint trained on it and by the one that held it out, and by ours.}
+\label{fig:dme1}
+\end{figure}
+
+\subsection{A confidence with no labels}
+\label{sec:confidence}
+
+DeepMReye~1.0 had a confidence (a second output trained to predict its own error, used to keep the 80\%
+most reliable participants); the frozen basis had none. Orbit agreement (Section~\ref{sec:agreement-method})
+supplies one (Table~\ref{tab:confidence}, Fig.~\ref{fig:confidence}).
+
+\paragraph{Per participant it is as good as knowing the answer.} Within datasets, agreement correlates
+with a participant's $r$ at Spearman 0.66 and flags each dataset's worst-decoded fifth at AUROC 0.94
+(0.87--0.97 on seven datasets, 0.76 on \ds{01}, 0.62 on \ds{06} with six participants). Keeping each
+dataset's 80\% most confident participants reads 0.802 on the median and 0.745 on the mean, against an
+oracle's 0.804 and 0.747 and random selection's 0.768 and 0.721; the oracle pulls ahead below 80\% (0.775
+against 0.756 on the mean at 50\%). Two things carry it, and the controls separate them: generic data
+quality (agreement through a random bilateral basis already reaches Spearman 0.43, AUROC 0.82) and
+agreement on the readout's gaze directions (the trained basis adds 0.22 Spearman over random, and
+weighting the canonical variates by the readout adds 0.33 over their raw agreement). The s.d.\ of the
+decoded trace carries the same information; agreement is the one to ship because it is a correlation
+and does not depend on the readout's units or the paradigm's gaze range.
+
+\paragraph{On the reliable participants every arm rises, ours most.} Keeping the same 80\% for every arm
+(selected by the frozen basis's agreement): ours 0.802, corpus PCA 0.785, the supervised ridge 0.768
+(both resolutions), PLS 0.775 on the median; on the mean 0.745 against 0.707 for the supervised ridge.
+The lead over supervision holds (+0.025 to +0.038 on the mean from 100\% down to 20\% kept) rather than
+growing; the lead over corpus PCA shrinks towards zero. That the selection lifts PCA and supervision too
+says it picks participants whose eye signal is good, not only ones that suit the frozen basis.
+
+\paragraph{It does not rank datasets.} Read as a Spearman--Brown ceiling ($\sqrt{2\rho/(1+\rho)}$), it
+overestimates every dataset, and by how much is the transfer loss (\ds{02} 0.94 against 0.92; \ds{01}
+0.97 against 0.77; \ds{08} 0.78 against 0.28); across datasets it ranks their medians at Spearman 0.23.
+What fails to transfer is shared by both orbits and invisible to their agreement.
+
+\paragraph{Per volume nothing works, and the reason is structural} (Fig.~\ref{fig:confidence}d).
+Disagreement of the two orbits at a volume correlates with that volume's error at 0.02; eccentricity,
+decoded velocity, the \sub{} spread, feature step and energy, and a learned error model (ridge or
+boosted trees on six per-volume descriptors, nested LODO, as in DeepMReye) reach at most 0.15. Dropping
+half the volumes by the best score removes 12--13\% of the squared error, by an oracle 73\%. With independent
+noise in the two orbits the difference of their estimates is independent of the error of their mean,
+and the error that remains is the shared map-and-timing part.
+
+\paragraph{It tracks the eyeball QA on the unlabelled corpus.} Decoding every participant of the
+archive (Section~\ref{sec:archive}), orbit agreement has median 0.47 in datasets that passed QA ($n =
+1{,}994$ covered participants) and 0.24 in datasets that failed it ($n=74$; Mann--Whitney $p=2\times
+10^{-8}$; Fig.~\ref{fig:confidence}e). Only covered participants count: an uncovered mask decodes to a
+flat trace whose orbits ``agree'' trivially (52 such participants sit at agreement $\approx1$), so
+agreement is a confidence about decoded gaze, not a substitute for the coverage check.
+
+\paragraph{Pseudo-labels from a linear decoder are a fixed point.} The frozen decoder labels every
+participant of a held-out dataset; a student readout fitted on those labels within the dataset (no gaze
+label of that dataset anywhere) reads 0.771 / 0.835 / 0.721, the teacher to four decimals, and the same
+when trained only on the half of volumes the orbits agree on most (a richer student on both orbits'
+coordinates also reproduced the teacher). A pseudo-label is a linear function of the very features the
+student reads, so its best fit is the teacher whichever volumes it is fitted on; selection by confidence
+cannot move a linear fixed point~\citep{lee2013pseudo,xie2020noisy}. The only pseudo-labels that moved
+anything carry outside information --- other viewers' decoded gaze --- and do less as training targets
+($+0.003$ on the mean) than as a prior at test time ($+0.021$). The labelled side does not want cleaning
+either: dropping the 20\% least confident labelled participants from the readout's training (0.772 /
+0.831 / 0.719) is inside the spread of dropping a random 20\% (0.768--0.773 / 0.818--0.837 /
+0.720--0.725). Co-training with two views~\citep{blum1998cotraining}, the version of self-training that
+does work in theory, is what the cross-orbit CCA already is~\citep{kakade2007multiview}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Per-participant confidence scores}: Spearman with the participant's $r$ and AUROC for
+each dataset's worst-decoded fifth (medians over datasets); sub-TR $r$ of each dataset's most confident
+80\% and 50\% (median / mean over datasets).}
+\label{tab:confidence}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+score & Spearman & AUROC & keep 80\% & keep 50\% \\
+\midrule
+\tabinput{tables/confidence.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig10_confidence.pdf}
+\caption{\textbf{A confidence with no labels.} \textbf{(a)} Every labelled participant's orbit agreement
+against its leave-one-dataset-out $r$ (colours as in c). \textbf{(b)} Mean over datasets of each
+dataset's participants kept by agreement, against an oracle, agreement through a random basis, the s.d.\
+of the decoded gaze and random selection (200 draws). \textbf{(c)} AUROC for each dataset's worst-decoded
+fifth. \textbf{(d)} Per volume: squared error of the volumes kept by each score relative to all volumes
+(1 = random), with each score's Spearman with the volume's error. \textbf{(e)} Agreement on the
+unlabelled corpus, covered participants, by the dataset's QA label.}
+\label{fig:confidence}
+\end{figure}
+
+\subsection{Viewing priors}
+\label{sec:priors}
+
+Can what people tend to look at add to what their eyeballs say? Only three of the nine datasets share a
+stimulus clock (Fig.~\ref{fig:priors}a): the leave-one-out correlation of a participant's measured gaze
+with the others' mean at the same TR is 1.00 in \ds{01} (its labels are the target sequence), 0.70 and
+0.74 in the two films~\citep{hasson2004isc}, and $-0.01$ to 0.11 elsewhere, where pursuit, free viewing,
+sequences and calibration randomise order per participant.
+
+\paragraph{Other viewers' decoded gaze adds about 0.02 on the mean, for any decoder.} Each participant's
+decoded trace mixed with the mean of the other participants' decoded traces (label-free, after the
+readout, shared-stimulus datasets only): ours 0.721 $\to$ 0.742 on the mean, the supervised ridge 0.686
+$\to$ 0.707 (Fig.~\ref{fig:priors}b). The lead between them is unchanged. \ds{01} is the trivial part
+of the gain; the real one is the 7\,T film, our worst dataset ($0.285 \to 0.362$, and $0.391$ with the
+consensus alone).
+
+\paragraph{A stimulus-derived prior is bounded by other viewers' measured gaze} (scratch run, 2,000
+draw). Used as the prior, the mean measured gaze of the other viewers adds $+0.06$ on the well-decoded
+film (\ds{11}, 0.677 $\to$ 0.738) and dominates on the poorly decoded one (\ds{08}, 0.281 decoded, 0.614
+from the prior alone). A real saliency model~\citep{sugano2010saliency} sits below this bound. It is a
+deployment option for naturalistic datasets, not a property of the basis.
+
+\paragraph{Label-free alignments hurt.} Euclidean alignment~\citep{he2020ea}, the BCI standard
+(whiten each domain's features by its own covariance), per dataset or per participant with shrinkage
+0--0.5: 0.657 to 0.744, every setting below 0.770 --- paradigms differ in how much gaze variance they
+have, and whitening erases exactly that. In an earlier test Euclidean alignment and
+CORAL~\citep{sun2016coral} cost 0.09 to 0.13: the between-component covariance of these features is
+signal, not shift. Shared-response
+denoising across the viewers of a dataset~\citep{chen2015srm}, keeping 2--16 shared time courses of the
+features, is perfect on \ds{01} (0.77 $\to$ 0.89) and hurts both films (\ds{08} 0.28 $\to$ 0.07--0.30):
+what viewers share in their eyeball features is not mostly gaze; what they share in their decoded gaze is.
+
+\subsection{Decoding the archive}
+\label{sec:archive}
+
+With a readout fitted on all nine labelled datasets, the frozen basis decodes every participant on disk
+--- 3,676 participants, 1.5 million volumes --- with each participant's orbit agreement. The corpus
+participants among them carry no eye tracking. Archived saccade studies decode trial by trial against
+their own \texttt{events.tsv} (change in decoded horizontal gaze 0.3--1.8\,s after target onset against
+the target's horizontal position, correct trials; Fig.~\ref{fig:priors}c,d). In ds000119 the decoded
+gaze goes towards the target on visually guided saccades ($r=+0.96$, 53 trials; per participant
+0.94--1.00) and away from it on antisaccades in the same runs ($-0.87$, 42 trials; per participant $-0.87$
+to $-0.93$); ds000121's antisaccades read $-0.86$ (105 trials), and its four antisaccade errors, where
+the participant looked at the dot, $+0.97$. ds000120 shows the mirrored relation in all five participants
+($+0.73$ on antisaccades): a left--right flip of display or image orientation, unresolved (its
+registration transforms show no reflection). Task categories are a weaker signal: decoded gaze s.d.\ is
+lowest for fixation and retinotopy (0.347) and inter-subject correlation of decoded gaze is near zero
+except in the saccade tasks (0.23--0.28) and one pRF dataset (2,000 draw).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig12_priors_archive.pdf}
+\caption{\textbf{Viewing priors and the archive.} \textbf{(a)} Correlation of each participant's measured
+gaze with the other participants' mean at the same TR, median per dataset. \textbf{(b)} Sub-TR $r$ on the
+three shared-stimulus datasets without (light) and with (solid increment) the other viewers' decoded gaze
+as a prior, for ours and the supervised ridge. \textbf{(c)} ds000119: decoded horizontal gaze towards the
+target's side, around target onset, on guided saccades and on antisaccades (mean $\pm$ s.e.m.; shaded,
+the response window). \textbf{(d)} Every correct trial of ds000119 and ds000121: change in decoded
+horizontal gaze against the target's position; crosses, antisaccade errors.}
+\label{fig:priors}
+\end{figure}
+
+% =========================================================================== %
+\section{What did not work}
+\label{sec:closed}
+
+Every arm below was built, trained where it had parameters, and scored against its own untrained
+control, built from the trained model's own attributes rather than from configuration --- a control
+assembled from configuration drifted once when a field was added and inflated a reported margin by
+0.15. The numbers in Tables~\ref{tab:repr} and \ref{tab:ceiling} come from earlier protocol versions
+and are comparable within a row, not with the headline.
+
+\subsection{The one number that explains most of it}
+
+Gaze is linearly accessible from these features. A non-linear encoder in front of a linear readout only
+pays if gaze depends non-linearly on its input, and that is bounded by what a \emph{supervised}
+non-linear readout gets on the same features --- a generous bound, since it sees the labels the encoder
+never does. On the current protocol, inside a dataset (where transfer cannot confound it) the ridge on
+the frozen basis reads 0.831 and an MLP 0.812; across datasets 0.771 and 0.765. An earlier measurement
+on the canonical coordinates gave the same order (Table~\ref{tab:ceiling}): nothing non-linear wins with
+labels, and extra capacity is harmful (a ridge on 256 directions loses 0.031 to one on 32).
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{The supervised non-linear ceiling}, earlier protocol, on the $k=32$ canonical
+coordinates.}
+\label{tab:ceiling}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+supervised readout & median $r$ & vs ridge \\
+\midrule
+ridge (linear) & 0.820 & -- \\
+polynomial ridge (squares and leading cross terms) & 0.808 & $-0.012$ \\
+gradient boosting & 0.800 & $-0.020$ \\
+ridge on all 256 directions & 0.789 & $-0.031$ \\
+MLP (256, 128) & 0.777 & $-0.043$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Representation learning: eight attempts}
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Representation-learning arms}, each against its own untrained control (earlier protocol
+versions).}
+\label{tab:repr}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+arm & verdict \\
+\midrule
+JEPA, masked volume~\citep{assran2023ijepa} & the untrained control scored the same as the trained model at every configuration \\
+JEPA, cross-orbit & predict one orbit's latent from the other's: ties its control (0.823 against 0.825); no configuration in a 27-checkpoint sweep beat it \\
+next-TR prediction (causal GRU) & the objective genuinely learns (held-out $R^2$ $+0.230$ against $-0.047$ untrained) and destroys gaze: 0.530 trained against 0.686 untrained \\
+cross-orbit reconstruction & soft-argmax position bottleneck: beats untrained in 6 of 6, but only 30\% of its score is learned, and it never reaches the linear form of the same constraint \\
+cross-orbit rotation & a 2-DOF rotation of a learned canonical orbit: the best learner here (82\% of its score earned) and still far below the linear basis \\
+cross-orbit contrastive (VICReg~\citep{bardes2022vicreg}) & beats untrained by 0.08--0.14, peaks at 200 pretraining runs and then falls with more data \\
+voxel network from scratch & a 3-D CNN warm-started at the incumbent: $+0.0000$ on 8 of 9 datasets; adopting the learned branch did nothing or hurt in 9 of 9 \\
+supervised temporal models & TCN, MLP, polynomial-in-time, banded ridge: a linear ridge on a 3-TR window beats all of them; none wins more than 3 of 9 datasets \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Why next-TR prediction fails, and why it generalises.} Over corpus-PCA coordinates the next TR
+is predictable at $R^2=0.32$, but the predictability sits in components 0--8 ($R^2$ 0.59) rather than
+128--256 (0.09): global signal, motion and drift. Gaze at a 0.8--2.0\,s TR is nearly white frame to
+frame, because saccades outpace the sampling. The predictable part of an eye block is the nuisance; a
+predictive objective spends its capacity there and evicts gaze. The contrastive arm fails the same way
+from the other side: what the two orbits share is also dominated by global signal and motion, which is
+why more pretraining data made it worse at gaze while improving its own objective.
+
+\paragraph{Two traps that report a beautiful number instead of an error.} A zero-initialised branch head
+\emph{and} a zero mixing coefficient is a saddle: each gradient is proportional to the other, nothing
+trains, and the arm reports a flawless $+0.0000$ that reads exactly like a warm start working (zero the
+head only). And global pooling in a gaze encoder discards the signal, since gaze \emph{is} the eyeball's
+spatial position: the symptom is a training loss flat at 0.46--0.49 and a selection metric pinned to four
+decimals. Both were regression-tested before the network was deleted.
+
+\subsection{Seventeen ways to beat the frozen basis}
+
+Table~\ref{tab:seventeen} (2,000 draw; incumbent refit 0.769 / 0.838). The best arm is $+0.003$ \sub{}
+and negative at 1-TR. Two pieces of infrastructure made these affordable: the corpus second moment,
+per-participant and per-slab means and the lag-1 cross moment saved once, so every covariance in the family
+is a subtraction rather than a pass over 77\,GB; and the labelled participants' masked voxels as one
+22\,GB memory map, so a new basis is a matrix product. A complete arm then costs about 25\,s.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Seventeen arms against the frozen basis}, sub-TR median (2,000 draw). * screening-fold
+number; it does not survive nested selection.}
+\label{tab:seventeen}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}rl>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xc@{}}
+\toprule
+& family & what was tried & verdict & sub-TR \\
+\midrule
+1 & estimator & shrinkage $10^{-4}$--0.3, $n_\text{reduce}$ 64--512 & defaults already optimal & 0.769 \\
+2 & criterion & whitening exponent PLS (0) $\to$ CCA (1) & monotone to CCA; justifies the arm & 0.760 $\to$ 0.769 \\
+3 & covariance & within-participant, within-slab & tie (between-participant is 3.8\% of the trace) & 0.770 / 0.771 \\
+4 & covariance & temporal difference, temporal sum & worse, 1/9 and 0/9 datasets & 0.756 / 0.734 \\
+5 & symmetry & mirror-tied $w_R = M w_L$ & tie at half the parameters; same $k=32$ optimum & 0.770 \\
+6 & symmetry & modes selected by mirror-eigenvalue sign & catastrophic, 0/9 & 0.24--0.47 \\
+7 & beyond 2nd order & ICA by kurtosis; dictionary learning & beat variance, lose to bilateral & 0.760 / 0.753 \\
+8 & control & random orthogonal subspace, matched rank & the floor the shipped arm never had & 0.394 \\
+9 & corpus & participants against volumes at 96k rows & tie 2,000 $\to$ 250; $-0.050$ on 9/9 at 125 & 0.769 $\to$ 0.720 \\
+10 & corpus & more volumes per participant at $N=2{,}000$ & saturated: 8$\times$ the data buys $+0.004$ & 0.773 \\
+11 & data & per-participant registration shift (27 shifts) & agreement rule hurts; a label oracle buys only $+0.011$ & 0.761 \\
+12 & data & fold-local + corpus, hybrid and transductive & corpus alone wins; concatenation costs & 0.766 / 0.765 \\
+13 & data & cross-orbit CCA fitted on labelled voxels only & loses to the corpus and to variance on the same rows & 0.755 \\
+14 & physics & analytic eyeball-rotation basis & 3 free directions reach 0.383 against 0.161 random & 0.383 \\
+15 & temporal & lag-1 hard negatives (deflated cross-covariance) & peak dies under nested selection (2/9) & 0.774* \\
+16 & temporal & cross-orbit CCA over a 3- or 5-TR window & more agreement, less gaze, 0/9 & 0.574 / 0.505 \\
+17 & temporal & z-band (slice-timing) features; sub-TR alignment & blind under multiband; alignment verified correct & 0.742 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A few rows need more than a line. \emph{Registration} (row 11): a frozen linear filter has no translation
+tolerance, which a CNN gets for free, and the eyeball is the worst structure in the head to coregister.
+Re-reading the basis at each of 27 integer shifts and choosing a shift per participant by the agreement of
+its own orbits reads 0.761 (156 of 337 participants keep no shift, so the rule does something, just not
+gaze); choosing it with the labels, over 27 candidates, is worth only $+0.011$, much of which is the maximum
+of 27 noisy correlations. There is no alignment headroom. \emph{Labelled voxels} (rows 12, 13): the
+cross-orbit criterion fitted on the labelled training voxels alone reads 0.755, behind the corpus by 0.014
+and behind variance on the same rows (0.766) by 0.011 --- the criterion needs the corpus, which is the
+cleanest statement of what the unlabelled half is for --- and concatenating the corpus basis onto the
+labelled-scan PCA is worse than that PCA alone (0.761 against 0.766). Transductive adaptation (the held-out
+participants' own voxels in their basis, no labels) is worth $-0.004$ \sub{} / $+0.009$ 1-TR.
+\emph{Slice timing} (row 17): a volume is a sweep, not an instant, so slices carry sub-TR information. Bases
+fitted in six contiguous z bands and concatenated read 0.742 (incumbent plus bands 0.757); per band the score
+tracks only how much eyeball the band holds (0.19--0.72). The test was blind: ds006833's sidecar reports 60
+slices at multiband factor 4, so the map from z to acquisition time is periodic, and factor, slice count and
+order differ across datasets. Grouping voxels by acquisition time needs the per-dataset \texttt{SliceTiming},
+which the stored files do not keep.
+
+\subsection{Eighteen arms on top of the basis}
+
+Table~\ref{tab:eighteen} (September 2026; sub-TR / 1-TR against the incumbent's 0.770 / 0.838). None is a
+clean win; the code is deleted. The temporal rows (GP, interpolation) are superseded by their
+remeasurement in Section~\ref{sec:temporal}, which also reports the mean over datasets.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Arms tried on top of the frozen basis}, measured and deleted.}
+\label{tab:eighteen}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+arm & score & what it showed \\
+\midrule
+deep CCA~\citep{andrew2013dcca} on all participants, unregularised & 0.451 & memorises volumes (train sum-corr 17.4 $\to$ 31.6, held-out 17.9 $\to$ 11.7) \\
+same, regularised; InfoNCE & 0.772--0.775 & the run that raises held-out agreement lowers gaze; a linear control gets the same $+0.002$ \\
+same, from random weights & 0.772 & rediscovers the linear basis in 1,000 steps (untrained 0.511), then stops \\
+per-participant CCA shrunk to the corpus & 0.769 $\to$ 0.636 & a participant's strongest bilateral signal is their own motion \\
+forward model with own feature covariance & 0.749 & lifts only \ds{08}, \ds{11} \\
+$k=64$--256 with $\alpha$ to $10^6$ & 0.774, nested 0.769 & larger bases need $10\times$ the penalty and still lose \\
+row weight per dataset / sqrt / participant & 0.765 / 0.771 / 0.740 & trades minority paradigms ($+0.03$) against pursuit ($-0.02$) \\
+co-regularised L/R readouts & nested 0.760 & agreement collapses onto shared nuisance \\
+site-invariant CCA over 605 accessions & 0.769 $\to$ 0.713 & uniform agreement across sites removes gaze \\
+training sets weighted by decoded-dynamics similarity & 0.771 & tie \\
+2$\times$ decimated runs as synthetic acquisitions & 0.764 $\to$ 0.749 & loses \\
+TR-conditioned readout & 0.752 & the timing that fails to transfer is not TR \\
+cross-orbit Noise2Noise temporal filter & 0.779 / 0.828 & smooths, cannot de-bias \\
+lag-0 readout + linear interpolation & 0.784 / 0.831 & no dataset down by 0.02; the learned sub-TR kernel is worse than interpolating \\
+lag-0 readout + per-study GP & 0.793 / 0.838 & \ds{01} $+0.03$, \ds{03} $+0.04$, \ds{08} $+0.05$; \ds{06} $-0.14$ \\
+joint space-time generative decoder & 0.787 / 0.826 & dynamics are not identifiable from a new site's features \\
+bilateral GP (dynamics from the eyes' cross-covariance) & 0.794 / 0.843 & best arm; 3 up, 4 tied, \ds{07} $-0.04$, \ds{06} $-0.08$ \\
+whole-run GRU; transformer; corpus-pretrained prior & 0.771; 0.700--0.727; 0.744--0.747 & a viewing prior from eight paradigms does not reach a ninth; pretraining below its untrained control \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two lessons from them generalise. \ds{06} is three acquisitions under one name: its six participants span
+TRs of 1.25, 1.8 and 2.5\,s and two resolutions, and its decoded trace carries a periodic component at 3
+TRs in both eyes that the gaze does not have; every dynamics-adaptive arm fails there and only there.
+And agreement and predictability are nuisance in time as they are in space: more cross-orbit agreement
+(deep CCA, co-regularisation, site invariance) and more predictability (masked pretraining of decoded
+traces) each lowered gaze. A further self-supervised arm needs a target only gaze can satisfy.
+
+\subsection{Bases that lost}
+
+Six bases were fitted from the same accumulators and deleted: a PCA of temporal differences; generalised
+eigendecompositions of the two covariances selecting fast or slow directions (the slow one degrades by
+0.31--0.34 as the corpus grows, which is the control that makes the temporal axis credible: one end of an
+axis improving with data while the other degrades); selection on a lag-1 autocorrelation band (ties corpus
+PCA); and PCA after projecting out the slowest high-variance directions (ties, then degrades with data,
+$-0.131$). Nuisance projection is closed because gaze reaches lag-1 autocorrelation 0.85 while the corpus
+nuisance sits at 0.83--0.87: cutting the slow end cuts gaze.
+
+% =========================================================================== %
+\section{Protocol and data lessons}
+\label{sec:lessons}
+
+\subsection{Things that were wrong in the data, and how they were caught}
+\label{sec:data-problems}
+
+Every one of these passed the checks that existed at the time.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Gaze $y$ grows downward, and getting it wrong is invisible to a lag sweep.} Three datasets were
+  ingested flipped; each decoded with positive $r_x$ and negative $r_y$ against a readout trained on the
+  rest, and the sync verifier passed all three with healthy margins, because negating $y$ leaves every lag's
+  magnitude unchanged. The convention is now established from anatomy (looking up rotates the dark lens to
+  higher $z$), not from another dataset, which would be circular.
+\item \textbf{A dataset can be rejected on its imaging rather than its gaze.} One candidate had the
+  best-validated time anchor in the corpus (clock ratio 1.000102, residual s.d.\ 0.28\,ms) and gaze that
+  was not in the volumes (within-dataset $r$ 0.232, $r_x$ 0.071): its orbits were clipped in the raw BOLD.
+  Two of its participants were already in the corpus, labelled ``no eyes'' by a human.
+\item \textbf{Two datasets were retired, and neither had a labels problem.} One was resting state with a
+  central fixation dot (gaze s.d.\ 0.26--1.3$^\circ$ against 2.3--2.7 for pursuit): the fold measured the
+  task, not the method. The other had 37--40\% of samples at the tracker's track-loss code.
+\item \textbf{A broken dataset costs more than its own fold.} After the sign repair \ds{06} gained $+0.08$
+  purely because a retired dataset left the training pool.
+\item \textbf{Retiring a dataset means removing its labels, not renaming it}: the loader accepts any
+  participant with a labels array, and a dataset renamed out of the \texttt{dsL} prefix silently ran as its
+  own fold.
+\item \textbf{Evaluation participants under another name.} The September corpus held ds006833 sub-01/02 and
+  ds006642 sub-01/02 --- the same runs as \ds{07} and \ds{11} sub-01/02, found by a decoded-trace correlation
+  of 0.997. The labelled folders were excluded but not their source accessions; now both are, and a
+  decoded-trace search over all 337 labelled participants found no other duplicate. Removing them moved
+  nothing outside the floor (Section~\ref{sec:intro}).
+\end{itemize}
+
+\subsection{Protocol decisions that took a measurement to settle}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Aggregate per participant, then median.} Pooled correlations score participant identity.
+\item \textbf{The noise floor is about 0.02 on a nine-dataset median}, and the data said so itself
+  (Section~\ref{sec:protocol}).
+\item \textbf{Screening folds inflate the median.} A tuned arm read $+0.010$ on the folds used to screen it
+  and $-0.011$ on the six never used. Report unseen folds, and choose hyperparameters by nested selection.
+\item \textbf{\pmTR{1} for \sub{}, none for 1-TR.} Context interpolates within-TR motion and blurs the
+  per-TR mean.
+\item \textbf{Targets z-scored per training dataset}, \textbf{datasets in sorted order}, \textbf{all
+  rows}: removing the 20,000-row cap was worth at most 0.0024, but it retracted a filtering result that
+  had looked significant under the cap (9/9 folds, $p=0.004$) and was a tie without it (6/9, $p=0.25$).
+\item \textbf{Unsupervised feature alignment hurts} (Section~\ref{sec:priors}): the between-component
+  covariance of these features is signal, not shift.
+\item \textbf{Nothing in the feature path may use torch.} LightGBM and PyTorch each load their own OpenMP
+  runtime, and a threaded torch reduction after a LightGBM fit in the same process deadlocks silently.
+\item \textbf{A QA-gated corpus is not a different result.} A corpus of the 1,865 participants of the 570
+  datasets passing QA (fitted once, on 5 October) read 0.773 / 0.832 / 0.721, the same within the floor.
+\end{itemize}
+
+% =========================================================================== %
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the unlabelled corpus is for.} Not content: inside a dataset every linear basis, including
+a PCA of the study's own scans, holds the same $r\approx0.83$, and a corpus PCA fitted on ten participants
+already holds most of it. The corpus is what lets a cross-covariance between two 7,000-voxel spaces be
+estimated, and the criterion it estimates selects a compact subspace whose readout transfers to
+acquisitions it has never seen. Fitted on the labelled scans alone the same criterion loses to variance;
+fitted on the corpus it wins, and it keeps gaining until about 800 participants. In the language of
+multi-view learning~\citep{kakade2007multiview}, the two orbits are two views of one latent, the
+unlabelled data find the subspace they agree on, and least squares in that subspace needs few labels ---
+here, few labelled \emph{acquisitions}, which is where its advantage over supervision is largest.
+
+\paragraph{Where accuracy is lost.} Between 0.83 within a dataset and 0.77 across, the loss is the
+feature-to-gaze map, and mostly its timing: a labelled per-dataset temporal kernel recovers 0.81; no
+label-free one, Gaussian process or interpolation, recovers anything outside the floor. It is not the representation (non-linear readouts and nine
+self-supervised encoders lost), not registration (an oracle shift buys 0.011), not domain distance (it does
+not predict the loss), and not the corpus size (flat from 800).
+
+\paragraph{The scarce resource is independent labelled acquisitions.} The labelled-dataset curve is still
+rising at eight; at a fixed number of labelled participants more datasets help as much as more participants;
+participants per dataset stop paying at about four. A tenth well-verified gaze dataset is worth more than
+any architecture tried here. Three public ones are not in the corpus: the HCP 7\,T movie data with eye
+tracking for 176 participants~\citep{vanessen2013hcp} (our worst fold, studyforrest, is 3T), the NKI
+naturalistic-viewing EEG-fMRI set (22 participants), and the Healthy Brain Network's PEER calibration
+scans~\citep{alexander2017hbn} (target labels, three sites).
+
+\paragraph{Limitations.}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Nine folds.} Every comparison rests on nine leave-one-dataset-out folds, which is why the
+  noise floor is 0.02 and why the mean and dataset counts, not the median, carry the comparisons with
+  supervision.
+\item \textbf{\ds{01} is following-the-target}: half of the labelled participants, and its labels are a step function;
+  \ds{06} has six participants from three acquisitions.
+\item \textbf{The 7\,T film fails for everyone} (0.29 ours, 0.21 supervised, 0.10 for the CNN), and the
+  decoder's spatial pattern there diverges from the measured gaze's encoding map.
+\item \textbf{Two corpora in one report.} The closed experiments were run on the earlier 2,000 draw, which
+  contained four evaluation participants; the refit moved every rerun number by at most 0.004.
+\item \textbf{$R^2$ and error need a calibration from the study's own labelled participants.} Without labels
+  only $r$ is meaningful.
+\item \textbf{The lead over supervision depends on the temporal stage.} With the protocol's \pmTR{1}
+  readout for both it is $+0.035$ on the mean; with each decoder's best label-free temporal stage,
+  $+0.015$. The labelled-dataset and corpus-size curves have not been remeasured that way.
+\item \textbf{Two earlier claims did not survive re-measurement}: the temporal envelope, and \ds{06}'s
+  vertical axis as a resolution limit (Section~\ref{sec:temporal}).
+\end{itemize}
+
+\paragraph{What is open.}
+\begin{itemize}[leftmargin=*]
+\item \textbf{More labelled acquisitions} (above).
+\item \textbf{A stimulus-derived prior for naturalistic datasets}, bounded at $+0.06$ on a well-decoded film
+  and much more on a poor one; it needs the frames or normative eye tracking of the same film, which exists
+  for studyforrest and for the HBN and NKI films. As a prior, not as pseudo-labels.
+\item \textbf{The supervised comparison with a temporal stage for both}, along the labelled-dataset and
+  corpus-size axes. A label-free temporal stage for our own decoder is closed: GP and interpolation tie
+  the shipped readout, even with an oracle length scale; the labelled kernel's 0.812 / 0.860 is not
+  reachable without the target study's labels.
+\item \textbf{Using one or two labelled participants of a new study.} A readout fitted on them loses to the
+  frozen decoder, and refitting its output on them loses too; the ceiling is the within-dataset 0.83.
+\item \textbf{Bagged bases} (the criterion on disjoint corpus subsets, concatenated) attack selection
+  variance rather than whitening variance, which the shrinkage sweep did not test.
+\item \textbf{Two fields at ingest}: the per-participant anatomical mean and s.d.\ before z-scoring (for a
+  per-participant analytic basis) and the \texttt{SliceTiming} vector (to group voxels by acquisition time).
+  Each costs one line in the pipeline and unlocks an experiment that is otherwise a 460\,GB re-download.
+\end{itemize}
+
+% =========================================================================== %
+\appendix
+\section{Reproducing the numbers}
+\label{app:repro}
+
+\texttt{results/} is not under version control; the JSON behind every figure and table of this report is
+snapshotted in \texttt{paper\_long/data/}, and both figures and tables are written from it:
+\begin{verbatim}
+.venv/bin/python paper_long/scripts/figures.py   # figures/fig01..12
+.venv/bin/python paper_long/scripts/tables.py    # tables/*.tex
+cd paper_long && ./build.sh                       # main.pdf
+\end{verbatim}
+
+\begin{table}[h]
+\centering\small
+\caption{\textbf{Where each number comes from.} Stages of \texttt{scripts/analysis\_unlabeled.py} unless
+marked; times on a 12-core M-series Mac with 48\,GB.}
+\label{tab:repro}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+output & stage / script & used for \\
+\midrule
+\texttt{basis\_n*.npz} & \texttt{fit\_corpus\_basis.py} (+ \texttt{--seed 1..19}) & every basis; $\sim$3 min per full fit \\
+\texttt{corpus\_scaling}, \texttt{scaling\_draws} & \texttt{scaling}, \texttt{scaling-draws} & Fig.~\ref{fig:scaling}, Table~\ref{tab:scaling} \\
+\texttt{corpus\_transfer}, \texttt{transfer\_gap} & \texttt{transfer}, \texttt{gap} & Section~\ref{sec:transfer}, Fig.~\ref{fig:transfer}c \\
+\texttt{basis\_overlap}, \texttt{basis\_stats} & \texttt{overlap}, \texttt{stats} & Figs.~\ref{fig:basis}c,d, \ref{fig:transfer}d \\
+\texttt{scheme\_participants} & \texttt{schemes} & Table~\ref{tab:schemes}, Figs.~\ref{fig:datasets}c, \ref{fig:transfer}a,b \\
+\texttt{readout\_grid}, \texttt{tuning} & \texttt{readout-grid}, \texttt{tune} & Tables~\ref{tab:arms}, \ref{tab:grid}, \ref{tab:tuning} \\
+\texttt{label\_datasets*}, \texttt{label\_spread} & \texttt{datasets}, \texttt{datasets-voxels}, \texttt{datasets-supervised}, \texttt{spread} & Tables~\ref{tab:labelled}, \ref{tab:spread}; Fig.~\ref{fig:labelled}a,b \\
+\texttt{label\_budget}, \texttt{foldpca\_*} & \texttt{budget}, \texttt{foldpca}, \texttt{foldpca-budget} & Fig.~\ref{fig:labelled}c \\
+\texttt{fewshot*} & \texttt{fewshot}, \texttt{fewshot-supervised} & Table~\ref{tab:fewshot}, Fig.~\ref{fig:labelled}d \\
+\texttt{confidence}, \texttt{reliable\_participants} & \texttt{confidence}, \texttt{reliable} & Section~\ref{sec:confidence}, Fig.~\ref{fig:confidence} \\
+\texttt{viewing\_priors} & \texttt{priors} & Section~\ref{sec:priors} \\
+\texttt{temporal\_stages} & \texttt{temporal} & Section~\ref{sec:temporal}, Table~\ref{tab:temporal}, Fig.~\ref{fig:temporal}c,d \\
+\texttt{dme1\_table}, \texttt{dme1/score\_*} & \texttt{against-dme1}; \texttt{eval\_dme1.py} & Table~\ref{tab:dme1}, Fig.~\ref{fig:dme1} \\
+\texttt{corpus\_stats}, \texttt{corpus\_meta}, \texttt{saccades} & \texttt{corpus-stats}; \texttt{decode\_corpus.py}, \texttt{decode\_saccades.py} & Sections~\ref{sec:corpus}, \ref{sec:archive}; Figs.~\ref{fig:confidence}e, \ref{fig:priors}c,d \\
+\texttt{lrcca\_variants/*} & \texttt{improve\_lrcca.py}, \texttt{beyond\_cca.py}, \texttt{anatomical\_basis.py}, \texttt{temporal\_contrast.py}, \texttt{slice\_time.py}, \texttt{subtr\_align.py}, \texttt{tradeoff\_participants\_trs.py}, \texttt{shift\_lrcca.py}, \texttt{hybrid\_lrcca.py} & Section~\ref{sec:criterion}, Table~\ref{tab:seventeen}, Fig.~\ref{fig:criterion} (2,000 draw) \\
+\texttt{extras/*} & \texttt{paper\_long/scripts/extras.py}, \texttt{isc.py} (new) & Tables~\ref{tab:datasets}, \ref{tab:headline}; Figs.~\ref{fig:traces}, \ref{fig:patterns}, \ref{fig:temporal}a, \ref{fig:priors}a \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The new measurements of this report (\texttt{extras.py}) reproduce the protocol's calibration values
+exactly before anything else (0.7712 / 0.7207 for the shipped arm), use only \texttt{probe.lodo} for
+scoring, and add three things no stage wrote: every metric per dataset for five arms under LODO and
+\emph{within} (Table~\ref{tab:headline}, Fig.~\ref{fig:temporal}a), the example traces of
+Fig.~\ref{fig:traces}, and the activation patterns of Fig.~\ref{fig:patterns}.
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

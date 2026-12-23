@@ -1,0 +1,16 @@
+# LaTeX build output and PNG previews: build.sh and scripts/figures.py regenerate them.
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+/main.pdf
+/figures/*.png
+__pycache__/
+
+# The data snapshot the figures and tables are built from (the top-level data/ rule ignores it).
+!/data/
