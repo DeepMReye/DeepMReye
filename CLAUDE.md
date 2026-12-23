@@ -10,8 +10,11 @@ that was tried, the controls, the closed directions, the corpus ingestion, the
 QA labelling and the cluster scripts -- is on the **`pytorch_unsup`** branch
 (`FINDINGS.md` there). Before proposing an improvement to the method, read that
 record: almost every obvious idea (non-linear encoders, other bases, temporal
-models, self-training) has been measured and lost. `paper/`, `paper_long/` and
-the research notes in `docs/` are author-local and gitignored.
+models, self-training) has been measured and lost. The papers live on
+`pytorch_unsup` too: `paper/` (the COSYNE abstract, not accepted), `paper_long/`
+(where the full paper starts; its README says how to pick the project back up)
+and their notes in `docs/`. Here they are gitignored; edit them only on that
+branch, whose checkout overwrites ignored copies.
 
 ## Layout
 
